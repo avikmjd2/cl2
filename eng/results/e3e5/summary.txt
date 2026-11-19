@@ -1,0 +1,63 @@
+Geometry (raw vectors, frequent words)
+       model  pc1_share  top10_share  pc1_share_uncentered  mean_rand_cos
+ glove6b_50d      0.073        0.429                 0.238          0.220
+glove6b_100d      0.052        0.306                 0.194          0.177
+glove6b_200d      0.041        0.236                 0.144          0.132
+glove6b_300d      0.036        0.207                 0.091          0.081
+
+Gap = comparator rho - cosine rho (fixed comparator with paired CI; split-half best-of with split spread)
+       model   dataset preprocessing  cosine_rho  gap_fixed  gap_fixed_lo  gap_fixed_hi gap_fixed_verdict  naive_best_gap  gap_split split_winner
+ glove6b_50d simlex999           raw       0.264      0.013        -0.015         0.040               tie           0.018      0.004   braycurtis
+ glove6b_50d     ws353           raw       0.498      0.068         0.017         0.111            better           0.068      0.057 spearman_vec
+ glove6b_50d ws353_sim           raw       0.573      0.044        -0.021         0.106               tie           0.044      0.028 spearman_vec
+ glove6b_50d ws353_rel           raw       0.463      0.076         0.013         0.144            better           0.076      0.068 spearman_vec
+glove6b_100d simlex999           raw       0.297      0.032         0.012         0.051            better           0.035      0.028     canberra
+glove6b_100d     ws353           raw       0.528      0.068         0.035         0.103            better           0.068      0.060 spearman_vec
+glove6b_100d ws353_sim           raw       0.604      0.058         0.021         0.104            better           0.058      0.054 spearman_vec
+glove6b_100d ws353_rel           raw       0.493      0.098         0.054         0.144            better           0.098      0.086 spearman_vec
+glove6b_200d simlex999           raw       0.339      0.039         0.018         0.059            better           0.039      0.035 spearman_vec
+glove6b_200d     ws353           raw       0.573      0.057         0.025         0.090            better           0.057      0.052 spearman_vec
+glove6b_200d ws353_sim           raw       0.629      0.050         0.013         0.089            better           0.050      0.044 spearman_vec
+glove6b_200d ws353_rel           raw       0.541      0.049         0.007         0.093            better           0.049      0.042 spearman_vec
+glove6b_300d simlex999           raw       0.370      0.038         0.020         0.055            better           0.038      0.038 spearman_vec
+glove6b_300d     ws353           raw       0.604      0.048         0.020         0.074            better           0.048      0.041 spearman_vec
+glove6b_300d ws353_sim           raw       0.664      0.033         0.001         0.069            better           0.033      0.027 spearman_vec
+glove6b_300d ws353_rel           raw       0.570      0.053         0.014         0.097            better           0.053      0.044 spearman_vec
+
+Geometry vs gap across models (Spearman r; primary rows marked)
+  dataset      geometry_metric       gap  n_models  spearman_r  loo_min  loo_max  primary
+simlex999            pc1_share gap_fixed         4      -0.800   -1.000   -0.500     True
+simlex999          top10_share gap_fixed         4      -0.800   -1.000   -0.500    False
+simlex999 pc1_share_uncentered gap_fixed         4      -0.800   -1.000   -0.500    False
+simlex999        mean_rand_cos gap_fixed         4      -0.800   -1.000   -0.500    False
+    ws353            pc1_share gap_fixed         4       0.800    0.500    1.000     True
+    ws353          top10_share gap_fixed         4       0.800    0.500    1.000    False
+    ws353 pc1_share_uncentered gap_fixed         4       0.800    0.500    1.000    False
+    ws353        mean_rand_cos gap_fixed         4       0.800    0.500    1.000    False
+ws353_sim            pc1_share gap_fixed         4       0.400   -0.500    1.000     True
+ws353_sim          top10_share gap_fixed         4       0.400   -0.500    1.000    False
+ws353_sim pc1_share_uncentered gap_fixed         4       0.400   -0.500    1.000    False
+ws353_sim        mean_rand_cos gap_fixed         4       0.400   -0.500    1.000    False
+ws353_rel            pc1_share gap_fixed         4       0.600    0.500    0.500     True
+ws353_rel          top10_share gap_fixed         4       0.600    0.500    0.500    False
+ws353_rel pc1_share_uncentered gap_fixed         4       0.600    0.500    0.500    False
+ws353_rel        mean_rand_cos gap_fixed         4       0.600    0.500    0.500    False
+
+Norm sweep: best alpha per model and dataset (alpha 0 = cosine, 1 = dot)
+       model   dataset  alpha   rho  rho_lo  rho_hi
+glove6b_100d simlex999  0.000 0.297   0.237   0.356
+glove6b_100d     ws353  0.000 0.528   0.443   0.613
+glove6b_100d ws353_rel  0.300 0.500   0.388   0.591
+glove6b_100d ws353_sim  0.000 0.604   0.491   0.702
+glove6b_200d simlex999  0.000 0.339   0.277   0.397
+glove6b_200d     ws353  0.200 0.575   0.492   0.654
+glove6b_200d ws353_rel  0.600 0.553   0.446   0.636
+glove6b_200d ws353_sim  0.000 0.629   0.517   0.722
+glove6b_300d simlex999  0.200 0.371   0.307   0.429
+glove6b_300d     ws353  0.600 0.613   0.537   0.688
+glove6b_300d ws353_rel  1.000 0.597   0.495   0.676
+glove6b_300d ws353_sim  0.300 0.665   0.555   0.751
+ glove6b_50d simlex999  0.000 0.264   0.202   0.324
+ glove6b_50d     ws353  0.000 0.498   0.410   0.587
+ glove6b_50d ws353_rel  0.600 0.479   0.368   0.573
+ glove6b_50d ws353_sim  0.000 0.573   0.459   0.673

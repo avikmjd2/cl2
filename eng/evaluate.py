@@ -9,7 +9,7 @@ import pandas as pd
 
 from embeddings import MODELS, Embedding, EmbeddingSpec, load_embedding
 from measures import MEASURES, dense_measures
-from metrics import PairStatistics, Resampler, interval, paired_difference, stable_seed
+from metrics import PairStatistics, RankCorrelation, Resampler, interval, paired_difference, stable_seed
 from preprocess import fit_preprocessor
 
 EQUIV_TOL = 1e-6
@@ -59,6 +59,8 @@ class PairSet:
         self.key = f"{dataset.name}__{self.signature}"
         self.config = config
         self._stats = None
+        self._resampler = None
+        self._rank = None
 
     @property
     def n(self):
@@ -68,14 +70,23 @@ class PairSet:
     def use_bca(self):
         return self.n < self.config.bca_below
 
+    def resampler(self):
+        if self._resampler is None:
+            seed = stable_seed(self.config.seed, self.dataset.name, self.signature)
+            self._resampler = Resampler(self.n, self.config.n_boot, seed, jackknife=self.use_bca)
+        return self._resampler
+
     def stats(self):
         if self._stats is None:
-            seed = stable_seed(self.config.seed, self.dataset.name, self.signature)
-            rs = Resampler(self.n, self.config.n_boot, seed, jackknife=self.use_bca)
             self._stats = PairStatistics(
-                self.sub.score, rs, self.config.deltas, se=self.sub.se, se_alt=self.sub.se_alt
+                self.sub.score, self.resampler(), self.config.deltas, se=self.sub.se, se_alt=self.sub.se_alt
             )
         return self._stats
+
+    def rank_correlation(self):
+        if self._rank is None:
+            self._rank = RankCorrelation(self.sub.score, self.resampler())
+        return self._rank
 
 
 def coverage_mask(embedding, dataset):

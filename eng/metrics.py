@@ -135,6 +135,34 @@ class PairStatistics:
         return result, n_cmp
 
 
+class RankCorrelation:
+    def __init__(self, human, resampler):
+        self.h = np.asarray(human, dtype=np.float64)
+        self.n = len(self.h)
+        self.rs = resampler
+        self.views = {"point": np.arange(self.n)[None, :], "boot": resampler.idx}
+        if resampler.jackknife:
+            self.views["jack"] = resampler.jack_idx
+        self.h_ranks = {k: rank_rows(self.h[idx]) for k, idx in self.views.items()}
+
+    def __call__(self, s):
+        s = np.asarray(s, dtype=np.float64)
+        out = {k: corr_rows(rank_rows(s[idx]), self.h_ranks[k]) for k, idx in self.views.items()}
+        out["point"] = float(out["point"][0])
+        return out
+
+    def on_subset(self, s, index):
+        index = np.asarray(index)
+        a = rank_rows(np.asarray(s, dtype=np.float64)[index][None, :])
+        b = rank_rows(self.h[index][None, :])
+        return float(corr_rows(a, b)[0])
+
+
+def summarise(stat, use_bca, alpha=0.05):
+    (lo, hi), method = interval(stat, use_bca, alpha)
+    return {"value": stat["point"], "lo": lo, "hi": hi, "ci_method": method}
+
+
 def percentile_ci(boot, alpha=0.05):
     boot = np.asarray(boot, dtype=np.float64)
     boot = boot[np.isfinite(boot)]

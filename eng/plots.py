@@ -242,3 +242,121 @@ def make_all(out_dir, focus_model=None, x="dim", stat="rho", family=None):
     made = [p for p in made if p is not None]
     print(f"[plots] {len(made)} figures -> {fig_dir}")
     return made
+
+
+def family_colors(families):
+    palette = plt.get_cmap("tab10").colors
+    return {f: palette[i % len(palette)] for i, f in enumerate(ordered(families))}
+
+
+METRIC_LABELS = {
+    "pc1_share": "variance share of top PC (centred)",
+    "top10_share": "variance share of top 10 PCs (centred)",
+    "pc1_share_uncentered": "share of top direction (uncentred)",
+    "mean_rand_cos": "mean cosine of random word pairs",
+}
+
+
+def scatter_gap(geometry, gaps, correlations, dataset, out_dir, gap="gap_fixed", preprocessing="raw"):
+    geo = geometry[geometry["preprocessing"] == "raw"].set_index("model")
+    sub = gaps[(gaps["dataset"] == dataset) & (gaps["preprocessing"] == preprocessing)].set_index("model")
+    models = [m for m in sub.index if m in geo.index]
+    if len(models) < 2:
+        return None
+    lo_col, hi_col = (f"{gap}_lo", f"{gap}_hi")
+    families = geo.loc[models, "family"] if "family" in geo else pd.Series(models, index=models)
+    colors = family_colors(families)
+    metrics = list(METRIC_LABELS)
+    fig, axes = plt.subplots(1, len(metrics), figsize=(4.2 * len(metrics), 4.0), squeeze=False, sharey=True, layout="constrained")
+    for ax, metric in zip(axes[0], metrics):
+        for m in models:
+            x = geo.at[m, metric]
+            y = sub.at[m, gap]
+            err = [[y - sub.at[m, lo_col]], [sub.at[m, hi_col] - y]]
+            ax.errorbar(x, y, yerr=err, fmt="o", capsize=3, color=colors[families[m]])
+            ax.annotate(m, (x, y), textcoords="offset points", xytext=(4, 4), fontsize=7)
+        ax.axhline(0, color="black", lw=0.7)
+        c = correlations[(correlations["dataset"] == dataset) & (correlations["geometry_metric"] == metric) & (correlations["gap"] == gap)]
+        r = c["spearman_r"].iloc[0] if not c.empty else np.nan
+        n = int(c["n_models"].iloc[0]) if not c.empty else len(models)
+        star = " (primary)" if metric == "pc1_share" and gap == "gap_fixed" else ""
+        ax.set_title(f"rank r = {r:.2f}, n = {n}{star}", fontsize=9)
+        ax.set_xlabel(METRIC_LABELS[metric], fontsize=8)
+    axes[0][0].set_ylabel(f"{gap} (comparator ρ − cosine ρ)")
+    handles = [plt.Line2D([], [], marker="o", ls="", color=c, label=f) for f, c in colors.items()]
+    fig.legend(handles=handles, loc="outside lower center", ncol=min(6, len(handles)), fontsize=8)
+    fig.suptitle(f"{dataset}: does geometry predict the gap?", fontsize=11)
+    return save(fig, out_dir, f"scatter_{gap}_vs_geometry_{dataset}")
+
+
+def removal_curves(removal, removal_geo, dataset, out_dir, geometry_metric="pc1_share"):
+    sub = removal[removal["dataset"] == dataset]
+    if sub.empty:
+        return None
+    models = ordered(sub["model"])
+    fig, axes = plt.subplots(3, len(models), figsize=(3.6 * len(models), 8.2), squeeze=False, sharex=True, layout="constrained")
+    styles = {"top": {"color": "black", "marker": "D", "label": "top PCs removed"}, "random": {"color": "#d95f02", "marker": "o", "label": "random directions removed (mean, min–max band)"}}
+    for j, model in enumerate(models):
+        part = sub[sub["model"] == model]
+        geo = removal_geo[removal_geo["model"] == model]
+        panels = [("cosine_rho", part, "cosine ρ"), ("gap", part, "gap (comparator − cosine)"), (geometry_metric, geo, "top-PC share of the variance that remains")]
+        for i, (col, data, label) in enumerate(panels):
+            ax = axes[i][j]
+            for method, st in styles.items():
+                g = data[data["method"] == method].groupby("d")[col]
+                mean, lo, hi = g.mean(), g.min(), g.max()
+                if mean.empty:
+                    continue
+                ax.plot(mean.index, mean.values, marker=st["marker"], color=st["color"], label=st["label"], lw=1.6 if method == "top" else 1.0)
+                if method == "random":
+                    ax.fill_between(mean.index, lo.values, hi.values, color=st["color"], alpha=0.2)
+                if method == "top" and col == "gap":
+                    t = data[data["method"] == "top"].sort_values("d")
+                    ax.fill_between(t["d"], t["gap_lo"], t["gap_hi"], color="black", alpha=0.12)
+            if col == "gap":
+                ax.axhline(0, color="gray", lw=0.7)
+            if j == 0:
+                ax.set_ylabel(label, fontsize=8)
+            if i == 0:
+                ax.set_title(model, fontsize=9)
+            if i == 2:
+                ax.set_xlabel("directions removed (0 = mean only)")
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="outside lower center", ncol=2, fontsize=8)
+    fig.suptitle(f"{dataset}: removing top components vs random directions", fontsize=11)
+    return save(fig, out_dir, f"removal_{dataset}")
+
+
+def norm_sweep_plot(sweep, dataset, out_dir):
+    sub = sweep[sweep["dataset"] == dataset]
+    if sub.empty:
+        return None
+    fig, ax = plt.subplots(figsize=(7.0, 4.4), layout="constrained")
+    for model, g in sub.groupby("model", sort=False):
+        g = g.sort_values("alpha")
+        line = ax.plot(g["alpha"], g["rho"], marker="o", ms=3, label=model)
+        ax.fill_between(g["alpha"], g["rho_lo"], g["rho_hi"], color=line[0].get_color(), alpha=0.15)
+        best = g.loc[g["rho"].idxmax()]
+        ax.plot(best["alpha"], best["rho"], marker="*", ms=12, color=line[0].get_color())
+    ax.set_xlabel("α in cos(u,v) · (‖u‖·‖v‖)^α   (0 = cosine, 1 = dot product)")
+    ax.set_ylabel("ρ (95% CI)")
+    ax.legend(fontsize=8)
+    ax.set_title(f"{dataset}: how much should vector length count? (★ = best α)", fontsize=10)
+    return save(fig, out_dir, f"norm_sweep_{dataset}")
+
+
+def make_e3e5(out_dir):
+    out_dir = Path(out_dir)
+    read = lambda name: pd.read_csv(out_dir / name)
+    geometry, gaps, removal = read("geometry.csv"), read("gap.csv"), read("removal.csv")
+    removal_geo, sweep, corr = read("removal_geometry.csv"), read("norm_sweep.csv"), read("geometry_vs_gap.csv")
+    fig_dir = out_dir / "figures"
+    made = []
+    for ds in ordered(gaps["dataset"]):
+        made.append(scatter_gap(geometry, gaps, corr, ds, fig_dir, "gap_fixed"))
+        made.append(scatter_gap(geometry, gaps, corr, ds, fig_dir, "gap_split"))
+        made.append(removal_curves(removal, removal_geo, ds, fig_dir))
+        made.append(norm_sweep_plot(sweep, ds, fig_dir))
+    made = [p for p in made if p is not None]
+    print(f"[plots] {len(made)} figures -> {fig_dir}")
+    return made
