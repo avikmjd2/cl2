@@ -1,0 +1,209 @@
+model,dataset,a,b,expected,max_abs_diff,pass
+glove6b_50d,simlex999,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_50d,simlex999,cosine@raw,angular@raw,equal,0.0,True
+glove6b_50d,simlex999,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_50d,simlex999,cosine@l2,angular@l2,equal,0.0,True
+glove6b_50d,simlex999,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_50d,simlex999,cosine@center,angular@center,equal,0.0,True
+glove6b_50d,simlex999,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_50d,simlex999,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_50d,simlex999,cosine@l2,dot@l2,equal,0.0,True
+glove6b_50d,simlex999,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_50d,simlex999,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_50d,simlex999,cosine@raw,pearson@raw,differs (info only),0.0015258803936143983,True
+glove6b_50d,simlex999,cosine@raw,dot@raw,differs (info only),0.06950922238393367,True
+glove6b_50d,ws353,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_50d,ws353,cosine@raw,angular@raw,equal,0.0,True
+glove6b_50d,ws353,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_50d,ws353,cosine@l2,angular@l2,equal,0.0,True
+glove6b_50d,ws353,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_50d,ws353,cosine@center,angular@center,equal,0.0,True
+glove6b_50d,ws353,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_50d,ws353,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_50d,ws353,cosine@l2,dot@l2,equal,0.0,True
+glove6b_50d,ws353,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_50d,ws353,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_50d,ws353,cosine@raw,pearson@raw,differs (info only),0.004665276182043376,True
+glove6b_50d,ws353,cosine@raw,dot@raw,differs (info only),0.038081879536253416,True
+glove6b_50d,ws353_sim,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_50d,ws353_sim,cosine@raw,angular@raw,equal,0.0,True
+glove6b_50d,ws353_sim,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_50d,ws353_sim,cosine@l2,angular@l2,equal,0.0,True
+glove6b_50d,ws353_sim,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_50d,ws353_sim,cosine@center,angular@center,equal,0.0,True
+glove6b_50d,ws353_sim,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_50d,ws353_sim,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_50d,ws353_sim,cosine@l2,dot@l2,equal,0.0,True
+glove6b_50d,ws353_sim,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_50d,ws353_sim,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_50d,ws353_sim,cosine@raw,pearson@raw,differs (info only),0.0005814436414984803,True
+glove6b_50d,ws353_sim,cosine@raw,dot@raw,differs (info only),0.0669545832526619,True
+glove6b_50d,ws353_rel,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_50d,ws353_rel,cosine@raw,angular@raw,equal,0.0,True
+glove6b_50d,ws353_rel,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_50d,ws353_rel,cosine@l2,angular@l2,equal,0.0,True
+glove6b_50d,ws353_rel,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_50d,ws353_rel,cosine@center,angular@center,equal,0.0,True
+glove6b_50d,ws353_rel,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_50d,ws353_rel,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_50d,ws353_rel,cosine@l2,dot@l2,equal,0.0,True
+glove6b_50d,ws353_rel,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_50d,ws353_rel,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_50d,ws353_rel,cosine@raw,pearson@raw,differs (info only),0.004509708206416274,True
+glove6b_50d,ws353_rel,cosine@raw,dot@raw,differs (info only),0.008920760616983325,True
+glove6b_100d,simlex999,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_100d,simlex999,cosine@raw,angular@raw,equal,0.0,True
+glove6b_100d,simlex999,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_100d,simlex999,cosine@l2,angular@l2,equal,0.0,True
+glove6b_100d,simlex999,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_100d,simlex999,cosine@center,angular@center,equal,0.0,True
+glove6b_100d,simlex999,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_100d,simlex999,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_100d,simlex999,cosine@l2,dot@l2,equal,0.0,True
+glove6b_100d,simlex999,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_100d,simlex999,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_100d,simlex999,cosine@raw,pearson@raw,differs (info only),0.0012311482408092767,True
+glove6b_100d,simlex999,cosine@raw,dot@raw,differs (info only),0.06639578315778039,True
+glove6b_100d,ws353,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_100d,ws353,cosine@raw,angular@raw,equal,0.0,True
+glove6b_100d,ws353,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_100d,ws353,cosine@l2,angular@l2,equal,0.0,True
+glove6b_100d,ws353,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_100d,ws353,cosine@center,angular@center,equal,0.0,True
+glove6b_100d,ws353,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_100d,ws353,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_100d,ws353,cosine@l2,dot@l2,equal,0.0,True
+glove6b_100d,ws353,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_100d,ws353,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_100d,ws353,cosine@raw,pearson@raw,differs (info only),0.004069889092933265,True
+glove6b_100d,ws353,cosine@raw,dot@raw,differs (info only),0.0416006435958739,True
+glove6b_100d,ws353_sim,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_100d,ws353_sim,cosine@raw,angular@raw,equal,0.0,True
+glove6b_100d,ws353_sim,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_100d,ws353_sim,cosine@l2,angular@l2,equal,0.0,True
+glove6b_100d,ws353_sim,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_100d,ws353_sim,cosine@center,angular@center,equal,0.0,True
+glove6b_100d,ws353_sim,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_100d,ws353_sim,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_100d,ws353_sim,cosine@l2,dot@l2,equal,0.0,True
+glove6b_100d,ws353_sim,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_100d,ws353_sim,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_100d,ws353_sim,cosine@raw,pearson@raw,differs (info only),0.005410449638168391,True
+glove6b_100d,ws353_sim,cosine@raw,dot@raw,differs (info only),0.06043378282039502,True
+glove6b_100d,ws353_rel,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_100d,ws353_rel,cosine@raw,angular@raw,equal,0.0,True
+glove6b_100d,ws353_rel,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_100d,ws353_rel,cosine@l2,angular@l2,equal,0.0,True
+glove6b_100d,ws353_rel,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_100d,ws353_rel,cosine@center,angular@center,equal,0.0,True
+glove6b_100d,ws353_rel,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_100d,ws353_rel,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_100d,ws353_rel,cosine@l2,dot@l2,equal,0.0,True
+glove6b_100d,ws353_rel,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_100d,ws353_rel,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_100d,ws353_rel,cosine@raw,pearson@raw,differs (info only),0.003653679454739822,True
+glove6b_100d,ws353_rel,cosine@raw,dot@raw,differs (info only),0.007001905387715612,True
+glove6b_200d,simlex999,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_200d,simlex999,cosine@raw,angular@raw,equal,0.0,True
+glove6b_200d,simlex999,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_200d,simlex999,cosine@l2,angular@l2,equal,0.0,True
+glove6b_200d,simlex999,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_200d,simlex999,cosine@center,angular@center,equal,0.0,True
+glove6b_200d,simlex999,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_200d,simlex999,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_200d,simlex999,cosine@l2,dot@l2,equal,0.0,True
+glove6b_200d,simlex999,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_200d,simlex999,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_200d,simlex999,cosine@raw,pearson@raw,differs (info only),0.0013528934389563374,True
+glove6b_200d,simlex999,cosine@raw,dot@raw,differs (info only),0.027875563832019445,True
+glove6b_200d,ws353,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_200d,ws353,cosine@raw,angular@raw,equal,0.0,True
+glove6b_200d,ws353,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_200d,ws353,cosine@l2,angular@l2,equal,0.0,True
+glove6b_200d,ws353,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_200d,ws353,cosine@center,angular@center,equal,0.0,True
+glove6b_200d,ws353,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_200d,ws353,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_200d,ws353,cosine@l2,dot@l2,equal,0.0,True
+glove6b_200d,ws353,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_200d,ws353,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_200d,ws353,cosine@raw,pearson@raw,differs (info only),0.0005543152581979904,True
+glove6b_200d,ws353,cosine@raw,dot@raw,differs (info only),0.013531813656009417,True
+glove6b_200d,ws353_sim,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_200d,ws353_sim,cosine@raw,angular@raw,equal,0.0,True
+glove6b_200d,ws353_sim,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_200d,ws353_sim,cosine@l2,angular@l2,equal,0.0,True
+glove6b_200d,ws353_sim,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_200d,ws353_sim,cosine@center,angular@center,equal,0.0,True
+glove6b_200d,ws353_sim,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_200d,ws353_sim,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_200d,ws353_sim,cosine@l2,dot@l2,equal,0.0,True
+glove6b_200d,ws353_sim,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_200d,ws353_sim,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_200d,ws353_sim,cosine@raw,pearson@raw,differs (info only),0.0004963583653204706,True
+glove6b_200d,ws353_sim,cosine@raw,dot@raw,differs (info only),0.02237806798141123,True
+glove6b_200d,ws353_rel,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_200d,ws353_rel,cosine@raw,angular@raw,equal,0.0,True
+glove6b_200d,ws353_rel,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_200d,ws353_rel,cosine@l2,angular@l2,equal,0.0,True
+glove6b_200d,ws353_rel,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_200d,ws353_rel,cosine@center,angular@center,equal,0.0,True
+glove6b_200d,ws353_rel,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_200d,ws353_rel,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_200d,ws353_rel,cosine@l2,dot@l2,equal,0.0,True
+glove6b_200d,ws353_rel,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_200d,ws353_rel,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_200d,ws353_rel,cosine@raw,pearson@raw,differs (info only),0.0008169458787053996,True
+glove6b_200d,ws353_rel,cosine@raw,dot@raw,differs (info only),0.007602946851658743,True
+glove6b_300d,simlex999,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_300d,simlex999,cosine@raw,angular@raw,equal,0.0,True
+glove6b_300d,simlex999,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_300d,simlex999,cosine@l2,angular@l2,equal,0.0,True
+glove6b_300d,simlex999,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_300d,simlex999,cosine@center,angular@center,equal,0.0,True
+glove6b_300d,simlex999,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_300d,simlex999,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_300d,simlex999,cosine@l2,dot@l2,equal,0.0,True
+glove6b_300d,simlex999,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_300d,simlex999,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_300d,simlex999,cosine@raw,pearson@raw,differs (info only),0.0003671430505676754,True
+glove6b_300d,simlex999,cosine@raw,dot@raw,differs (info only),0.011981953106954518,True
+glove6b_300d,ws353,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_300d,ws353,cosine@raw,angular@raw,equal,0.0,True
+glove6b_300d,ws353,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_300d,ws353,cosine@l2,angular@l2,equal,0.0,True
+glove6b_300d,ws353,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_300d,ws353,cosine@center,angular@center,equal,0.0,True
+glove6b_300d,ws353,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_300d,ws353,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_300d,ws353,cosine@l2,dot@l2,equal,0.0,True
+glove6b_300d,ws353,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_300d,ws353,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_300d,ws353,cosine@raw,pearson@raw,differs (info only),0.00043249162357394955,True
+glove6b_300d,ws353,cosine@raw,dot@raw,differs (info only),0.007894324967354427,True
+glove6b_300d,ws353_sim,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@raw,angular@raw,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@l2,angular@l2,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@center,angular@center,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@l2,dot@l2,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@raw,pearson@raw,differs (info only),0.0005863249252771041,True
+glove6b_300d,ws353_sim,cosine@raw,dot@raw,differs (info only),0.00918575716267539,True
+glove6b_300d,ws353_rel,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@raw,angular@raw,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@l2,angular@l2,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@center,angular@center,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@l2,dot@l2,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@raw,pearson@raw,differs (info only),0.0008301284897193617,True
+glove6b_300d,ws353_rel,cosine@raw,dot@raw,differs (info only),0.02758150440186735,True

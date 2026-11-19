@@ -1,0 +1,48 @@
+{
+  "simlex999": {
+    "kind": "similarity",
+    "n_pairs": 998,
+    "n_original": "999",
+    "n_dropped_words": "0",
+    "n_duplicates": "1",
+    "n_clean": "998",
+    "source_scale": "(0.0, 10.0)",
+    "se_method": "SD/sqrt(36) with SD rescaled to 0-10; SD assumed on 0-6 scale",
+    "se_alt_method": "SD/sqrt(18)",
+    "sd_max_raw": "2.18",
+    "sd_median_raw": "1.31"
+  },
+  "ws353": {
+    "kind": "mixed",
+    "n_pairs": 351,
+    "n_original": "353",
+    "n_dropped_words": "0",
+    "n_duplicates": "2",
+    "n_clean": "351",
+    "source_scale": "(0.0, 10.0)",
+    "se_method": "std(individual raters, ddof=1)/sqrt(k) from set1/set2",
+    "n_se_missing": "0"
+  },
+  "ws353_sim": {
+    "kind": "similarity",
+    "n_pairs": 203,
+    "n_original": "203",
+    "n_dropped_words": "0",
+    "n_duplicates": "0",
+    "n_clean": "203",
+    "source_scale": "(0.0, 10.0)",
+    "se_method": "std(individual raters, ddof=1)/sqrt(k) from set1/set2",
+    "n_se_missing": "0"
+  },
+  "ws353_rel": {
+    "kind": "relatedness",
+    "n_pairs": 251,
+    "n_original": "252",
+    "n_dropped_words": "0",
+    "n_duplicates": "1",
+    "n_clean": "251",
+    "source_scale": "(0.0, 10.0)",
+    "se_method": "std(individual raters, ddof=1)/sqrt(k) from set1/set2",
+    "n_se_missing": "0"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "preprocessings": [
+    "raw",
+    "l2",
+    "center",
+    "abtt"
+  ],
+  "measures": [
+    "cosine",
+    "cosine_distance",
+    "angular",
+    "dot",
+    "pearson",
+    "euclidean",
+    "manhattan",
+    "chebyshev",
+    "spearman_vec",
+    "canberra",
+    "braycurtis"
+  ],
+  "n_boot": 1000,
+  "seed": 2025,
+  "n_stats": 10000,
+  "deltas": [
+    0.0,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "bca_below": 100,
+  "pairs": "intersection",
+  "reference": "cosine",
+  "group": "main",
+  "alpha": 0.05
+}

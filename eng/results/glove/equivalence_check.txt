@@ -1,0 +1,211 @@
+EQUIVALENCE CHECK: PASS  (tolerance 1e-06)
+
+       model   dataset             a                      b            expected  max_abs_diff  pass
+ glove6b_50d simlex999    cosine@raw    cosine_distance@raw               equal      0.000000  True
+ glove6b_50d simlex999    cosine@raw            angular@raw               equal      0.000000  True
+ glove6b_50d simlex999     cosine@l2     cosine_distance@l2               equal      0.000000  True
+ glove6b_50d simlex999     cosine@l2             angular@l2               equal      0.000000  True
+ glove6b_50d simlex999 cosine@center cosine_distance@center               equal      0.000000  True
+ glove6b_50d simlex999 cosine@center         angular@center               equal      0.000000  True
+ glove6b_50d simlex999   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+ glove6b_50d simlex999   cosine@abtt           angular@abtt               equal      0.000000  True
+ glove6b_50d simlex999     cosine@l2                 dot@l2               equal      0.000000  True
+ glove6b_50d simlex999     cosine@l2           euclidean@l2               equal      0.000000  True
+ glove6b_50d simlex999    cosine@raw              cosine@l2               equal      0.000000  True
+ glove6b_50d simlex999    cosine@raw            pearson@raw differs (info only)      0.001526  True
+ glove6b_50d simlex999    cosine@raw                dot@raw differs (info only)      0.069509  True
+ glove6b_50d     ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+ glove6b_50d     ws353    cosine@raw            angular@raw               equal      0.000000  True
+ glove6b_50d     ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+ glove6b_50d     ws353     cosine@l2             angular@l2               equal      0.000000  True
+ glove6b_50d     ws353 cosine@center cosine_distance@center               equal      0.000000  True
+ glove6b_50d     ws353 cosine@center         angular@center               equal      0.000000  True
+ glove6b_50d     ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+ glove6b_50d     ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+ glove6b_50d     ws353     cosine@l2                 dot@l2               equal      0.000000  True
+ glove6b_50d     ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+ glove6b_50d     ws353    cosine@raw              cosine@l2               equal      0.000000  True
+ glove6b_50d     ws353    cosine@raw            pearson@raw differs (info only)      0.004665  True
+ glove6b_50d     ws353    cosine@raw                dot@raw differs (info only)      0.038082  True
+ glove6b_50d ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+ glove6b_50d ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+ glove6b_50d ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+ glove6b_50d ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+ glove6b_50d ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+ glove6b_50d ws353_sim cosine@center         angular@center               equal      0.000000  True
+ glove6b_50d ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+ glove6b_50d ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+ glove6b_50d ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+ glove6b_50d ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+ glove6b_50d ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+ glove6b_50d ws353_sim    cosine@raw            pearson@raw differs (info only)      0.000581  True
+ glove6b_50d ws353_sim    cosine@raw                dot@raw differs (info only)      0.066955  True
+ glove6b_50d ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+ glove6b_50d ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+ glove6b_50d ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+ glove6b_50d ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+ glove6b_50d ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+ glove6b_50d ws353_rel cosine@center         angular@center               equal      0.000000  True
+ glove6b_50d ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+ glove6b_50d ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+ glove6b_50d ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+ glove6b_50d ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+ glove6b_50d ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+ glove6b_50d ws353_rel    cosine@raw            pearson@raw differs (info only)      0.004510  True
+ glove6b_50d ws353_rel    cosine@raw                dot@raw differs (info only)      0.008921  True
+glove6b_100d simlex999    cosine@raw    cosine_distance@raw               equal      0.000000  True
+glove6b_100d simlex999    cosine@raw            angular@raw               equal      0.000000  True
+glove6b_100d simlex999     cosine@l2     cosine_distance@l2               equal      0.000000  True
+glove6b_100d simlex999     cosine@l2             angular@l2               equal      0.000000  True
+glove6b_100d simlex999 cosine@center cosine_distance@center               equal      0.000000  True
+glove6b_100d simlex999 cosine@center         angular@center               equal      0.000000  True
+glove6b_100d simlex999   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+glove6b_100d simlex999   cosine@abtt           angular@abtt               equal      0.000000  True
+glove6b_100d simlex999     cosine@l2                 dot@l2               equal      0.000000  True
+glove6b_100d simlex999     cosine@l2           euclidean@l2               equal      0.000000  True
+glove6b_100d simlex999    cosine@raw              cosine@l2               equal      0.000000  True
+glove6b_100d simlex999    cosine@raw            pearson@raw differs (info only)      0.001231  True
+glove6b_100d simlex999    cosine@raw                dot@raw differs (info only)      0.066396  True
+glove6b_100d     ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+glove6b_100d     ws353    cosine@raw            angular@raw               equal      0.000000  True
+glove6b_100d     ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+glove6b_100d     ws353     cosine@l2             angular@l2               equal      0.000000  True
+glove6b_100d     ws353 cosine@center cosine_distance@center               equal      0.000000  True
+glove6b_100d     ws353 cosine@center         angular@center               equal      0.000000  True
+glove6b_100d     ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+glove6b_100d     ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+glove6b_100d     ws353     cosine@l2                 dot@l2               equal      0.000000  True
+glove6b_100d     ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+glove6b_100d     ws353    cosine@raw              cosine@l2               equal      0.000000  True
+glove6b_100d     ws353    cosine@raw            pearson@raw differs (info only)      0.004070  True
+glove6b_100d     ws353    cosine@raw                dot@raw differs (info only)      0.041601  True
+glove6b_100d ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+glove6b_100d ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+glove6b_100d ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+glove6b_100d ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+glove6b_100d ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+glove6b_100d ws353_sim cosine@center         angular@center               equal      0.000000  True
+glove6b_100d ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+glove6b_100d ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+glove6b_100d ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+glove6b_100d ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+glove6b_100d ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+glove6b_100d ws353_sim    cosine@raw            pearson@raw differs (info only)      0.005410  True
+glove6b_100d ws353_sim    cosine@raw                dot@raw differs (info only)      0.060434  True
+glove6b_100d ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+glove6b_100d ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+glove6b_100d ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+glove6b_100d ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+glove6b_100d ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+glove6b_100d ws353_rel cosine@center         angular@center               equal      0.000000  True
+glove6b_100d ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+glove6b_100d ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+glove6b_100d ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+glove6b_100d ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+glove6b_100d ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+glove6b_100d ws353_rel    cosine@raw            pearson@raw differs (info only)      0.003654  True
+glove6b_100d ws353_rel    cosine@raw                dot@raw differs (info only)      0.007002  True
+glove6b_200d simlex999    cosine@raw    cosine_distance@raw               equal      0.000000  True
+glove6b_200d simlex999    cosine@raw            angular@raw               equal      0.000000  True
+glove6b_200d simlex999     cosine@l2     cosine_distance@l2               equal      0.000000  True
+glove6b_200d simlex999     cosine@l2             angular@l2               equal      0.000000  True
+glove6b_200d simlex999 cosine@center cosine_distance@center               equal      0.000000  True
+glove6b_200d simlex999 cosine@center         angular@center               equal      0.000000  True
+glove6b_200d simlex999   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+glove6b_200d simlex999   cosine@abtt           angular@abtt               equal      0.000000  True
+glove6b_200d simlex999     cosine@l2                 dot@l2               equal      0.000000  True
+glove6b_200d simlex999     cosine@l2           euclidean@l2               equal      0.000000  True
+glove6b_200d simlex999    cosine@raw              cosine@l2               equal      0.000000  True
+glove6b_200d simlex999    cosine@raw            pearson@raw differs (info only)      0.001353  True
+glove6b_200d simlex999    cosine@raw                dot@raw differs (info only)      0.027876  True
+glove6b_200d     ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+glove6b_200d     ws353    cosine@raw            angular@raw               equal      0.000000  True
+glove6b_200d     ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+glove6b_200d     ws353     cosine@l2             angular@l2               equal      0.000000  True
+glove6b_200d     ws353 cosine@center cosine_distance@center               equal      0.000000  True
+glove6b_200d     ws353 cosine@center         angular@center               equal      0.000000  True
+glove6b_200d     ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+glove6b_200d     ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+glove6b_200d     ws353     cosine@l2                 dot@l2               equal      0.000000  True
+glove6b_200d     ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+glove6b_200d     ws353    cosine@raw              cosine@l2               equal      0.000000  True
+glove6b_200d     ws353    cosine@raw            pearson@raw differs (info only)      0.000554  True
+glove6b_200d     ws353    cosine@raw                dot@raw differs (info only)      0.013532  True
+glove6b_200d ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+glove6b_200d ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+glove6b_200d ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+glove6b_200d ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+glove6b_200d ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+glove6b_200d ws353_sim cosine@center         angular@center               equal      0.000000  True
+glove6b_200d ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+glove6b_200d ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+glove6b_200d ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+glove6b_200d ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+glove6b_200d ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+glove6b_200d ws353_sim    cosine@raw            pearson@raw differs (info only)      0.000496  True
+glove6b_200d ws353_sim    cosine@raw                dot@raw differs (info only)      0.022378  True
+glove6b_200d ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+glove6b_200d ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+glove6b_200d ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+glove6b_200d ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+glove6b_200d ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+glove6b_200d ws353_rel cosine@center         angular@center               equal      0.000000  True
+glove6b_200d ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+glove6b_200d ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+glove6b_200d ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+glove6b_200d ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+glove6b_200d ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+glove6b_200d ws353_rel    cosine@raw            pearson@raw differs (info only)      0.000817  True
+glove6b_200d ws353_rel    cosine@raw                dot@raw differs (info only)      0.007603  True
+glove6b_300d simlex999    cosine@raw    cosine_distance@raw               equal      0.000000  True
+glove6b_300d simlex999    cosine@raw            angular@raw               equal      0.000000  True
+glove6b_300d simlex999     cosine@l2     cosine_distance@l2               equal      0.000000  True
+glove6b_300d simlex999     cosine@l2             angular@l2               equal      0.000000  True
+glove6b_300d simlex999 cosine@center cosine_distance@center               equal      0.000000  True
+glove6b_300d simlex999 cosine@center         angular@center               equal      0.000000  True
+glove6b_300d simlex999   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+glove6b_300d simlex999   cosine@abtt           angular@abtt               equal      0.000000  True
+glove6b_300d simlex999     cosine@l2                 dot@l2               equal      0.000000  True
+glove6b_300d simlex999     cosine@l2           euclidean@l2               equal      0.000000  True
+glove6b_300d simlex999    cosine@raw              cosine@l2               equal      0.000000  True
+glove6b_300d simlex999    cosine@raw            pearson@raw differs (info only)      0.000367  True
+glove6b_300d simlex999    cosine@raw                dot@raw differs (info only)      0.011982  True
+glove6b_300d     ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+glove6b_300d     ws353    cosine@raw            angular@raw               equal      0.000000  True
+glove6b_300d     ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+glove6b_300d     ws353     cosine@l2             angular@l2               equal      0.000000  True
+glove6b_300d     ws353 cosine@center cosine_distance@center               equal      0.000000  True
+glove6b_300d     ws353 cosine@center         angular@center               equal      0.000000  True
+glove6b_300d     ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+glove6b_300d     ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+glove6b_300d     ws353     cosine@l2                 dot@l2               equal      0.000000  True
+glove6b_300d     ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+glove6b_300d     ws353    cosine@raw              cosine@l2               equal      0.000000  True
+glove6b_300d     ws353    cosine@raw            pearson@raw differs (info only)      0.000432  True
+glove6b_300d     ws353    cosine@raw                dot@raw differs (info only)      0.007894  True
+glove6b_300d ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+glove6b_300d ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+glove6b_300d ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+glove6b_300d ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+glove6b_300d ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+glove6b_300d ws353_sim cosine@center         angular@center               equal      0.000000  True
+glove6b_300d ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+glove6b_300d ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+glove6b_300d ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+glove6b_300d ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+glove6b_300d ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+glove6b_300d ws353_sim    cosine@raw            pearson@raw differs (info only)      0.000586  True
+glove6b_300d ws353_sim    cosine@raw                dot@raw differs (info only)      0.009186  True
+glove6b_300d ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+glove6b_300d ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+glove6b_300d ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+glove6b_300d ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+glove6b_300d ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+glove6b_300d ws353_rel cosine@center         angular@center               equal      0.000000  True
+glove6b_300d ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+glove6b_300d ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+glove6b_300d ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+glove6b_300d ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+glove6b_300d ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+glove6b_300d ws353_rel    cosine@raw            pearson@raw differs (info only)      0.000830  True
+glove6b_300d ws353_rel    cosine@raw                dot@raw differs (info only)      0.027582  True

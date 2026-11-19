@@ -1,0 +1,17 @@
+model,dataset,n_total,n_covered,missing_words,n_used,pairset
+glove6b_50d,simlex999,998,998,,998,simlex999__92e9e085f0
+glove6b_50d,ws353,351,351,,351,ws353__73ce4cfe9f
+glove6b_50d,ws353_sim,203,203,,203,ws353_sim__571f85f834
+glove6b_50d,ws353_rel,251,251,,251,ws353_rel__aeea19da9a
+glove6b_100d,simlex999,998,998,,998,simlex999__92e9e085f0
+glove6b_100d,ws353,351,351,,351,ws353__73ce4cfe9f
+glove6b_100d,ws353_sim,203,203,,203,ws353_sim__571f85f834
+glove6b_100d,ws353_rel,251,251,,251,ws353_rel__aeea19da9a
+glove6b_200d,simlex999,998,998,,998,simlex999__92e9e085f0
+glove6b_200d,ws353,351,351,,351,ws353__73ce4cfe9f
+glove6b_200d,ws353_sim,203,203,,203,ws353_sim__571f85f834
+glove6b_200d,ws353_rel,251,251,,251,ws353_rel__aeea19da9a
+glove6b_300d,simlex999,998,998,,998,simlex999__92e9e085f0
+glove6b_300d,ws353,351,351,,351,ws353__73ce4cfe9f
+glove6b_300d,ws353_sim,203,203,,203,ws353_sim__571f85f834
+glove6b_300d,ws353_rel,251,251,,251,ws353_rel__aeea19da9a
