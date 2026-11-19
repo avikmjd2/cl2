@@ -54,4 +54,7 @@ $$
 
 ## Vector Embeddings:
 
-### GloVe
+### FastText
+
+    pip install numpy scipy
+    python FastText/main.py --download
