@@ -49,6 +49,35 @@ def duplicate_note(duplicates):
     return "identical lines merged: " + "; ".join(parts)
 
 
+REFERENCE_STYLE = {"color": "black", "lw": 2.4, "marker": "D", "ms": 6, "zorder": 10}
+
+
+def measure_color(measure, reference="cosine"):
+    from measures import MEASURES
+    names = [m for m in MEASURES if m != reference]
+    palette = plt.get_cmap("tab10").colors + plt.get_cmap("Dark2").colors
+    if measure in names:
+        return palette[names.index(measure) % len(palette)]
+    return palette[hash(measure) % len(palette)]
+
+
+def line_style(measure, reference="cosine"):
+    if measure == reference:
+        return dict(REFERENCE_STYLE)
+    return {"color": measure_color(measure, reference), "lw": 1.0, "marker": "o", "ms": 4, "alpha": 0.85, "zorder": 3}
+
+
+def dodge(kept, width):
+    if len(kept) < 2:
+        return {m: 0.0 for m in kept}
+    steps = np.linspace(-width / 2, width / 2, len(kept))
+    return dict(zip(kept, steps))
+
+
+def reference_first(kept, reference="cosine"):
+    return [m for m in kept if m != reference] + [m for m in kept if m == reference]
+
+
 def ordered(values):
     return list(dict.fromkeys(values))
 
@@ -116,14 +145,19 @@ def trend(results, dataset, out_dir, x="dim", stat="rho", preprocessing="raw", f
     xs = ordered(sub[x])
     series = {m: g.set_index(x).reindex(xs)[stat].to_numpy() for m, g in sub.groupby("measure", sort=False)}
     kept, dups = distinct_series(series)
+    span = (max(xs) - min(xs)) if len(xs) > 1 else 1.0
+    shift = dodge(kept, 0.06 * span)
     fig, ax = plt.subplots(figsize=(7.0, 4.6), layout="constrained")
-    for m in kept:
+    for m in reference_first(kept):
         g = sub[sub["measure"] == m].set_index(x).reindex(xs)
-        ax.errorbar(xs, g[stat], yerr=[g[stat] - g[f"{stat}_lo"], g[f"{stat}_hi"] - g[stat]], marker="o", capsize=2, label=m, lw=1.4 if m == "cosine" else 1.0)
+        xv = np.asarray(xs, dtype=float) + shift[m]
+        ax.errorbar(xv, g[stat], yerr=[g[stat] - g[f"{stat}_lo"], g[f"{stat}_hi"] - g[stat]], capsize=2, elinewidth=0.8, label=m, **line_style(m))
     ax.set_xlabel(x)
     ax.set_ylabel(f"{stat} (95% CI)")
     ax.set_xticks(xs)
-    ax.legend(fontsize=7, ncol=2)
+    handles, labels_ = ax.get_legend_handles_labels()
+    order = sorted(range(len(labels_)), key=lambda i: labels_[i] != "cosine")
+    ax.legend([handles[i] for i in order], [labels_[i] for i in order], fontsize=7, ncol=2)
     title = f"{dataset} | {preprocessing}: {stat} vs {x}"
     note = duplicate_note(dups)
     ax.set_title(title + (f"\n{note}" if note else ""), fontsize=9)
@@ -143,15 +177,19 @@ def tolerance(results, dataset, model, out_dir, preprocessing="raw"):
     xd = np.arange(len(dcols))
     xn = len(dcols) + 0.6 + np.arange(len(ncols))
     fig, ax = plt.subplots(figsize=(7.0, 4.6), layout="constrained")
-    for m in kept:
+    shift = dodge(kept, 0.35)
+    for m in reference_first(kept):
         r = sub[sub["measure"] == m].iloc[0]
         y = np.array([r[c] for c in cols], dtype=float)
         lo = np.array([r[f"{c}_lo"] for c in cols], dtype=float)
         hi = np.array([r[f"{c}_hi"] for c in cols], dtype=float)
-        line = ax.errorbar(xd, y[: len(dcols)], yerr=[y[: len(dcols)] - lo[: len(dcols)], hi[: len(dcols)] - y[: len(dcols)]], marker="o", capsize=2, label=m, lw=1.4 if m == "cosine" else 1.0)
+        k = len(dcols)
+        style = line_style(m)
+        line = ax.errorbar(xd + shift[m], y[:k], yerr=[y[:k] - lo[:k], hi[:k] - y[:k]], capsize=2, elinewidth=0.8, label=m, **style)
         if ncols:
-            k = len(dcols)
-            ax.errorbar(xn, y[k:], yerr=[y[k:] - lo[k:], hi[k:] - y[k:]], fmt="s", capsize=2, color=line[0].get_color())
+            point = {key: v for key, v in style.items() if key not in ("lw", "marker")}
+            point["color"] = line[0].get_color()
+            ax.errorbar(xn + shift[m], y[k:], yerr=[y[k:] - lo[k:], hi[k:] - y[k:]], fmt="s", capsize=2, elinewidth=0.8, **point)
     if ncols:
         ax.axvline(len(dcols) - 0.2, color="gray", lw=0.6, ls=":")
     labels = [f"δ={delta_value(c):g}" for c in dcols] + ["noise" if c == "acc_noise" else "noise (n/2)" for c in ncols]
@@ -159,7 +197,9 @@ def tolerance(results, dataset, model, out_dir, preprocessing="raw"):
     ax.set_ylabel("pairwise accuracy (95% CI)")
     note = duplicate_note(dups)
     ax.set_title(f"{dataset} | {model} | {preprocessing}: accuracy when near-ties are ignored" + (f"\n{note}" if note else ""), fontsize=9)
-    ax.legend(fontsize=7, ncol=2)
+    handles, labels_ = ax.get_legend_handles_labels()
+    order = sorted(range(len(labels_)), key=lambda i: labels_[i] != "cosine")
+    ax.legend([handles[i] for i in order], [labels_[i] for i in order], fontsize=7, ncol=2)
     return save(fig, out_dir, f"tolerance_{dataset}_{model}_{preprocessing}")
 
 
