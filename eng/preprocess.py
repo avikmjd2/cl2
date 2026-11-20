@@ -91,6 +91,23 @@ class ABTT(RemoveDirections):
         return vt[:d]
 
 
+class TopUncentered(RemoveDirections):
+    """Remove the top d directions of the raw (uncentred) vectors, without subtracting the mean.
+
+    On raw vectors the top direction is close to the shared mean vector, so this curve shows
+    whether removing one direction does the same job as centring.
+    """
+
+    name = "pcu"
+
+    def fit(self, sample):
+        self.mu = np.zeros(sample.shape[1])
+        self.d_used = min(self.resolve_d(sample.shape[1]), sample.shape[1] - 1)
+        _, _, vt = np.linalg.svd(sample, full_matrices=False)
+        self.P = vt[: self.d_used]
+        return self
+
+
 class RandomRemoval(RemoveDirections):
     name = "random"
 
@@ -112,7 +129,7 @@ def register_preprocessor(cls):
     return cls
 
 
-for _cls in (Raw, L2, Center, ABTT, RandomRemoval):
+for _cls in (Raw, L2, Center, ABTT, TopUncentered, RandomRemoval):
     register_preprocessor(_cls)
 
 

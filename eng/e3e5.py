@@ -8,7 +8,7 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 from evaluate import EvalConfig, ModelSource, build_pairsets, collect_coverage, score_matrix
-from geometry import GEOMETRY_METRICS, geometry_stats
+from geometry import GEOMETRY_METRICS, PRIMARY_METRIC, geometry_stats
 from measures import MEASURES, dense_measures
 from metrics import paired_difference, stable_seed, summarise
 from preprocess import fit_preprocessor
@@ -27,8 +27,10 @@ class GeometryConfig:
     candidates: tuple = field(default_factory=default_candidates)
     geometry_preprocessings: tuple = ("raw", "l2", "center", "abtt")
     gap_preprocessings: tuple = ("raw",)
-    removal_d: tuple = (0, 1, 2, 3, 5, 10)
+    removal_d: tuple = (1, 2, 3, 5, 10)
+    uncentered_removal: bool = True
     random_seeds: int = 5
+    primary_metric: str = PRIMARY_METRIC
     alphas: tuple = tuple(round(0.1 * i, 1) for i in range(11))
     splits: int = 100
     geometry_pairs: int = 20000
@@ -92,17 +94,62 @@ def split_half_gap(scores, rc, cfg, n, seed):
     }
 
 
+REMOVAL_PREFIX = {"top": "abtt", "random": "random", "top_uncentered": "pcu"}
+
+
 def removal_specs(cfg):
+    """Steps of the removal curve as (method, stage, d, preprocessing spec, seed).
+
+    Every curve starts from the raw vectors. "top" and "random" then subtract the mean
+    (stage "centred") before removing d directions, so the raw -> centred step shows the
+    effect of the shared offset and the centred -> removed steps show the effect of the
+    dominant directions. "top_uncentered" removes the top directions of the raw vectors
+    without centring.
+    """
+    methods = ["top", "random"] + (["top_uncentered"] if cfg.uncentered_removal else [])
+    ds = sorted(d for d in set(cfg.removal_d) if d > 0)
     specs = []
-    for d in cfg.removal_d:
-        if d == 0:
-            specs.append(("top", 0, "center", 0))
-            specs.append(("random", 0, "center", 0))
-        else:
-            specs.append(("top", d, f"abtt:{d}", 0))
-            for r in range(cfg.random_seeds):
-                specs.append(("random", d, f"random:{d}", r))
+    for method in methods:
+        specs.append((method, "raw", 0, "raw", 0))
+        if method != "top_uncentered":
+            specs.append((method, "centred", 0, "center", 0))
+        seeds = range(cfg.random_seeds) if method == "random" else (0,)
+        for d in ds:
+            for r in seeds:
+                specs.append((method, "removed", d, f"{REMOVAL_PREFIX[method]}:{d}", r))
     return specs
+
+
+def decomposition_row(base, steps, d_top):
+    """Split the raw gap into the part closed by centring and the part closed by top-PC removal."""
+    raw, cen, top = steps["raw"], steps["center"], steps["abtt"]
+    g_raw, g_cen, g_top = raw["diff"]["diff"], cen["diff"]["diff"], top["diff"]["diff"]
+    by_centring, by_top = g_raw - g_cen, g_cen - g_top
+    share = lambda x: x / g_raw if g_raw > 0 else np.nan
+    row = dict(base)
+    row.update(
+        {
+            "d_top": d_top,
+            "cosine_rho_raw": raw["rhos"]["cosine"],
+            "cosine_rho_centred": cen["rhos"]["cosine"],
+            "cosine_rho_top_removed": top["rhos"]["cosine"],
+        }
+    )
+    for stage, step in (("raw", raw), ("centred", cen), ("top_removed", top)):
+        row[f"gap_{stage}"] = step["diff"]["diff"]
+        row[f"gap_{stage}_lo"] = step["diff"]["lo"]
+        row[f"gap_{stage}_hi"] = step["diff"]["hi"]
+    row.update(
+        {
+            "closed_by_centring": by_centring,
+            "closed_by_top_pcs": by_top,
+            "remaining": g_top,
+            "share_centring": share(by_centring),
+            "share_top_pcs": share(by_top),
+            "share_remaining": share(g_top),
+        }
+    )
+    return row
 
 
 def norm_sweep_rows(base, U, V, rc, alphas, use_bca, alpha_ci):
@@ -144,7 +191,7 @@ def correlate(geometry, gaps, cfg, geometry_pre="raw", gap_pre="raw"):
                         "spearman_r": r,
                         "loo_min": float(np.nanmin(loo)) if loo else np.nan,
                         "loo_max": float(np.nanmax(loo)) if loo else np.nan,
-                        "primary": metric == "pc1_share" and gap_col == "gap_fixed",
+                        "primary": metric == cfg.primary_metric and gap_col == "gap_fixed",
                     }
                 )
     return pd.DataFrame(rows)
@@ -162,7 +209,8 @@ def run_e3e5(models, datasets, cfg=None, out_dir="results/e3e5", data_root="data
     pairsets = build_pairsets(sources, datasets, masks, ev)
     needed = sorted(set((cfg.reference, cfg.comparator) + tuple(cfg.candidates)))
 
-    geometry_rows, gap_rows, removal_rows, removal_geo_rows, sweep_rows = [], [], [], [], []
+    geometry_rows, gap_rows, removal_rows, removal_geo_rows, sweep_rows, decomp_rows = [], [], [], [], [], []
+    specs = removal_specs(cfg)
     for src in sources:
         emb = src.load()
         meta = metas[src.name]
@@ -175,16 +223,20 @@ def run_e3e5(models, datasets, cfg=None, out_dir="results/e3e5", data_root="data
             row.update(geometry_stats(pre.transform(sample), cfg.geometry_pairs, geo_seed))
             geometry_rows.append(row)
 
-        fitted = {}
-        for kind, d, spec, r in removal_specs(cfg):
+        fitted, geo_cache = {}, {}
+        # ("abtt", 0) is the default all-but-the-top (d = dim/100), used for the gap decomposition.
+        for method, stage, d, spec, r in specs + [(None, None, None, "abtt", 0)]:
             key = (spec, r)
             if key not in fitted:
                 fitted[key] = fit_preprocessor(spec, emb, ev.n_stats, seed=stable_seed(ev.seed, emb.name, spec, r))
-                g = geometry_stats(fitted[key].transform(sample), cfg.geometry_pairs, geo_seed)
-                row = model_columns(src.name, meta)
-                row.update({"method": kind, "d": d, "seed": r})
-                row.update({k: g[k] for k in GEOMETRY_METRICS})
-                removal_geo_rows.append(row)
+                geo_cache[key] = geometry_stats(fitted[key].transform(sample), cfg.geometry_pairs, geo_seed)
+            if method is None:
+                continue
+            row = model_columns(src.name, meta)
+            row.update({"method": method, "stage": stage, "d": d, "seed": r})
+            row.update({k: geo_cache[key][k] for k in GEOMETRY_METRICS})
+            removal_geo_rows.append(row)
+        d_top = fitted[("abtt", 0)].param_value()
 
         for ds in datasets:
             ps = pairsets[(src.name, ds.name)]
@@ -203,24 +255,37 @@ def run_e3e5(models, datasets, cfg=None, out_dir="results/e3e5", data_root="data
                 row.update(split_half_gap(scores, rc, cfg, ps.n, stable_seed(ev.seed, "split", ps.key)))
                 gap_rows.append(row)
 
-            for kind, d, spec, r in removal_specs(cfg):
-                U, V = score_matrix(fitted[(spec, r)], emb, ps.sub)
-                _, rhos = rhos_for((cfg.reference, cfg.comparator), U, V, rc)
-                diff = paired_difference(rhos[cfg.comparator], rhos[cfg.reference], ps.use_bca, ev.alpha)
+            step_cache = {}
+
+            def step(key):
+                if key not in step_cache:
+                    U, V = score_matrix(fitted[key], emb, ps.sub)
+                    _, rhos = rhos_for((cfg.reference, cfg.comparator), U, V, rc)
+                    diff = paired_difference(rhos[cfg.comparator], rhos[cfg.reference], ps.use_bca, ev.alpha)
+                    points = {"cosine": rhos[cfg.reference]["point"], "comparator": rhos[cfg.comparator]["point"]}
+                    step_cache[key] = {"rhos": points, "diff": diff}
+                return step_cache[key]
+
+            for method, stage, d, spec, r in specs:
+                s = step((spec, r))
                 row = dict(base)
                 row.update(
                     {
-                        "method": kind,
+                        "method": method,
+                        "stage": stage,
                         "d": d,
                         "seed": r,
-                        "cosine_rho": rhos[cfg.reference]["point"],
-                        "comparator_rho": rhos[cfg.comparator]["point"],
-                        "gap": diff["diff"],
-                        "gap_lo": diff["lo"],
-                        "gap_hi": diff["hi"],
+                        "cosine_rho": s["rhos"]["cosine"],
+                        "comparator_rho": s["rhos"]["comparator"],
+                        "gap": s["diff"]["diff"],
+                        "gap_lo": s["diff"]["lo"],
+                        "gap_hi": s["diff"]["hi"],
                     }
                 )
                 removal_rows.append(row)
+
+            steps = {name: step((name, 0)) for name in ("raw", "center", "abtt")}
+            decomp_rows.append(decomposition_row(base, steps, d_top))
 
             raw = fit_preprocessor("raw", emb, ev.n_stats)
             U, V = score_matrix(raw, emb, ps.sub)
@@ -233,6 +298,7 @@ def run_e3e5(models, datasets, cfg=None, out_dir="results/e3e5", data_root="data
     removal = pd.DataFrame(removal_rows)
     removal_geo = pd.DataFrame(removal_geo_rows)
     sweep = pd.DataFrame(sweep_rows)
+    decomposition = pd.DataFrame(decomp_rows)
     correlations = correlate(geometry, gaps, cfg)
 
     geometry.to_csv(out_dir / "geometry.csv", index=False)
@@ -240,6 +306,7 @@ def run_e3e5(models, datasets, cfg=None, out_dir="results/e3e5", data_root="data
     removal.to_csv(out_dir / "removal.csv", index=False)
     removal_geo.to_csv(out_dir / "removal_geometry.csv", index=False)
     sweep.to_csv(out_dir / "norm_sweep.csv", index=False)
+    decomposition.to_csv(out_dir / "gap_decomposition.csv", index=False)
     correlations.to_csv(out_dir / "geometry_vs_gap.csv", index=False)
     coverage.to_csv(out_dir / "coverage.csv", index=False)
     (out_dir / "config.json").write_text(json.dumps(asdict(cfg), indent=2, default=str))
@@ -250,6 +317,7 @@ def run_e3e5(models, datasets, cfg=None, out_dir="results/e3e5", data_root="data
         "removal": removal,
         "removal_geometry": removal_geo,
         "sweep": sweep,
+        "decomposition": decomposition,
         "correlations": correlations,
     }
 
@@ -260,12 +328,20 @@ def summary_tables(out):
     raw = geo[geo["preprocessing"] == "raw"]
     if not raw.empty:
         lines.append("Geometry (raw vectors, frequent words)")
-        lines.append(raw[["model", "pc1_share", "top10_share", "pc1_share_uncentered", "mean_rand_cos"]].to_string(index=False, float_format="%.3f"))
+        lines.append("  dimension-adjusted: pc1_share_x_d, top10_share_x_d (1 = even, larger = lopsided), eff_rank_ratio (1 = even, smaller = lopsided), mean_rand_cos")
+        lines.append("  raw shares (shrink with dimension, do not compare across dims): pc1_share, top10_share, pc1_share_uncentered")
+        cols = ["model", "dim"] + [m for m in GEOMETRY_METRICS if m in raw]
+        lines.append(raw[[c for c in cols if c in raw]].to_string(index=False, float_format="%.3f"))
     gaps = out["gaps"]
     if not gaps.empty:
         lines.append("\nGap = comparator rho - cosine rho (fixed comparator with paired CI; split-half best-of with split spread)")
         cols = ["model", "dataset", "preprocessing", "cosine_rho", "gap_fixed", "gap_fixed_lo", "gap_fixed_hi", "gap_fixed_verdict", "naive_best_gap", "gap_split", "split_winner"]
         lines.append(gaps[cols].to_string(index=False, float_format="%.3f"))
+    dec = out.get("decomposition")
+    if dec is not None and not dec.empty:
+        lines.append("\nGap decomposition: raw gap = closed by centring + closed by removing top d PCs (d = dim/100) + remaining")
+        cols = ["model", "dataset", "d_top", "gap_raw", "gap_centred", "gap_top_removed", "closed_by_centring", "closed_by_top_pcs", "share_centring", "share_top_pcs"]
+        lines.append(dec[cols].to_string(index=False, float_format="%.3f"))
     corr = out["correlations"]
     if not corr.empty:
         lines.append("\nGeometry vs gap across models (Spearman r; primary rows marked)")

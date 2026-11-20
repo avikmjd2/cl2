@@ -250,11 +250,22 @@ def family_colors(families):
 
 
 METRIC_LABELS = {
-    "pc1_share": "variance share of top PC (centred)",
-    "top10_share": "variance share of top 10 PCs (centred)",
-    "pc1_share_uncentered": "share of top direction (uncentred)",
+    "pc1_share_x_d": "top-PC share × dim (1 = even, higher = lopsided)",
+    "top10_share_x_d": "top-10 share × dim/10 (1 = even, higher = lopsided)",
+    "eff_rank_ratio": "effective rank / dim (1 = even, lower = lopsided)",
     "mean_rand_cos": "mean cosine of random word pairs",
+    "pc1_share": "top-PC share, centred (not dim-adjusted)",
+    "top10_share": "top-10 share, centred (not dim-adjusted)",
+    "pc1_share_uncentered": "top-direction share, uncentred (not dim-adjusted)",
 }
+
+
+def primary_metric(correlations, default="pc1_share_x_d"):
+    if correlations is not None and "primary" in correlations:
+        rows = correlations[correlations["primary"].astype(bool)]
+        if not rows.empty:
+            return rows["geometry_metric"].iloc[0]
+    return default
 
 
 def scatter_gap(geometry, gaps, correlations, dataset, out_dir, gap="gap_fixed", preprocessing="raw"):
@@ -266,9 +277,15 @@ def scatter_gap(geometry, gaps, correlations, dataset, out_dir, gap="gap_fixed",
     lo_col, hi_col = (f"{gap}_lo", f"{gap}_hi")
     families = geo.loc[models, "family"] if "family" in geo else pd.Series(models, index=models)
     colors = family_colors(families)
-    metrics = list(METRIC_LABELS)
-    fig, axes = plt.subplots(1, len(metrics), figsize=(4.2 * len(metrics), 4.0), squeeze=False, sharey=True, layout="constrained")
-    for ax, metric in zip(axes[0], metrics):
+    primary = primary_metric(correlations)
+    metrics = [m for m in METRIC_LABELS if m in geo]
+    ncols = min(4, len(metrics))
+    nrows = int(np.ceil(len(metrics) / ncols))
+    fig, axes = plt.subplots(nrows, ncols, figsize=(4.2 * ncols, 3.8 * nrows), squeeze=False, sharey=True, layout="constrained")
+    flat = axes.ravel()
+    for ax in flat[len(metrics):]:
+        ax.set_visible(False)
+    for ax, metric in zip(flat, metrics):
         for m in models:
             x = geo.at[m, metric]
             y = sub.at[m, gap]
@@ -279,52 +296,125 @@ def scatter_gap(geometry, gaps, correlations, dataset, out_dir, gap="gap_fixed",
         c = correlations[(correlations["dataset"] == dataset) & (correlations["geometry_metric"] == metric) & (correlations["gap"] == gap)]
         r = c["spearman_r"].iloc[0] if not c.empty else np.nan
         n = int(c["n_models"].iloc[0]) if not c.empty else len(models)
-        star = " (primary)" if metric == "pc1_share" and gap == "gap_fixed" else ""
-        ax.set_title(f"rank r = {r:.2f}, n = {n}{star}", fontsize=9)
+        star = " (primary)" if metric == primary else ""
+        ax.set_title(f"rank r = {r:.2f}, n = {n}{star}", fontsize=9, fontweight="bold" if star else "normal")
         ax.set_xlabel(METRIC_LABELS[metric], fontsize=8)
-    axes[0][0].set_ylabel(f"{gap} (comparator ρ − cosine ρ)")
+    for row in axes:
+        row[0].set_ylabel(f"{gap} (comparator ρ − cosine ρ)")
     handles = [plt.Line2D([], [], marker="o", ls="", color=c, label=f) for f, c in colors.items()]
     fig.legend(handles=handles, loc="outside lower center", ncol=min(6, len(handles)), fontsize=8)
     fig.suptitle(f"{dataset}: does geometry predict the gap?", fontsize=11)
     return save(fig, out_dir, f"scatter_{gap}_vs_geometry_{dataset}")
 
 
-def removal_curves(removal, removal_geo, dataset, out_dir, geometry_metric="pc1_share"):
+REMOVAL_STYLES = {
+    "top": {"color": "black", "marker": "D", "ls": "-", "lw": 1.6, "label": "centre, then remove top PCs"},
+    "random": {"color": "#d95f02", "marker": "o", "ls": "-", "lw": 1.0, "label": "centre, then remove random directions (mean, min–max band)"},
+    "top_uncentered": {"color": "#1f78b4", "marker": "s", "ls": "--", "lw": 1.2, "label": "remove top PCs without centring"},
+}
+
+
+def removal_positions(data):
+    """Map each removal row to an x position: raw = 0, centred = 1, then one slot per d."""
+    ds = sorted(int(d) for d in data.loc[data["stage"] == "removed", "d"].unique())
+    slot = {d: 2 + i for i, d in enumerate(ds)}
+    labels = ["raw", "centred"] + [str(d) for d in ds]
+
+    def pos(row):
+        if row["stage"] == "raw":
+            return 0
+        if row["stage"] == "centred":
+            return 1
+        return slot[int(row["d"])]
+
+    return pos, labels
+
+
+REMOVAL_PANELS = (
+    ("cosine_rho", "removal", "cosine ρ"),
+    ("gap", "removal", "gap (comparator − cosine)"),
+    (None, "geo", None),
+    ("mean_rand_cos", "geo", "mean cosine of random word pairs"),
+)
+
+
+def removal_curves(removal, removal_geo, dataset, out_dir, geometry_metric="pc1_share_x_d"):
     sub = removal[removal["dataset"] == dataset]
     if sub.empty:
         return None
+    if "stage" not in sub:
+        print("[plots] removal.csv has no 'stage' column (old format); rerun run_e3e5.py")
+        return None
+    pos, labels = removal_positions(sub)
     models = ordered(sub["model"])
-    fig, axes = plt.subplots(3, len(models), figsize=(3.6 * len(models), 8.2), squeeze=False, sharex=True, layout="constrained")
-    styles = {"top": {"color": "black", "marker": "D", "label": "top PCs removed"}, "random": {"color": "#d95f02", "marker": "o", "label": "random directions removed (mean, min–max band)"}}
+    panels = [(col or geometry_metric, src, label or METRIC_LABELS.get(geometry_metric, geometry_metric)) for col, src, label in REMOVAL_PANELS]
+    panels = list(dict((p[0], p) for p in panels).values())
+    fig, axes = plt.subplots(len(panels), len(models), figsize=(3.8 * len(models), 2.6 * len(panels) + 1.0), squeeze=False, sharex=True, layout="constrained")
     for j, model in enumerate(models):
-        part = sub[sub["model"] == model]
-        geo = removal_geo[removal_geo["model"] == model]
-        panels = [("cosine_rho", part, "cosine ρ"), ("gap", part, "gap (comparator − cosine)"), (geometry_metric, geo, "top-PC share of the variance that remains")]
-        for i, (col, data, label) in enumerate(panels):
+        frames = {"removal": sub[sub["model"] == model], "geo": removal_geo[removal_geo["model"] == model]}
+        for i, (col, src, label) in enumerate(panels):
             ax = axes[i][j]
-            for method, st in styles.items():
-                g = data[data["method"] == method].groupby("d")[col]
-                mean, lo, hi = g.mean(), g.min(), g.max()
-                if mean.empty:
+            data = frames[src]
+            if col not in data:
+                ax.set_visible(False)
+                continue
+            data = data.assign(x=data.apply(pos, axis=1))
+            for method, st in REMOVAL_STYLES.items():
+                part = data[data["method"] == method]
+                if part.empty:
                     continue
-                ax.plot(mean.index, mean.values, marker=st["marker"], color=st["color"], label=st["label"], lw=1.6 if method == "top" else 1.0)
+                g = part.groupby("x")[col]
+                mean, lo, hi = g.mean(), g.min(), g.max()
+                ax.plot(mean.index, mean.values, marker=st["marker"], color=st["color"], ls=st["ls"], lw=st["lw"], ms=4, label=st["label"])
                 if method == "random":
                     ax.fill_between(mean.index, lo.values, hi.values, color=st["color"], alpha=0.2)
                 if method == "top" and col == "gap":
-                    t = data[data["method"] == "top"].sort_values("d")
-                    ax.fill_between(t["d"], t["gap_lo"], t["gap_hi"], color="black", alpha=0.12)
-            if col == "gap":
+                    t = part.sort_values("x")
+                    ax.fill_between(t["x"], t["gap_lo"], t["gap_hi"], color="black", alpha=0.12)
+            ax.axvline(1.5, color="gray", lw=0.8, ls=":")
+            if col in ("gap", "mean_rand_cos"):
                 ax.axhline(0, color="gray", lw=0.7)
             if j == 0:
                 ax.set_ylabel(label, fontsize=8)
             if i == 0:
                 ax.set_title(model, fontsize=9)
-            if i == 2:
-                ax.set_xlabel("directions removed (0 = mean only)")
-    handles, labels = axes[0][0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="outside lower center", ncol=2, fontsize=8)
-    fig.suptitle(f"{dataset}: removing top components vs random directions", fontsize=11)
+            if i == len(panels) - 1:
+                ax.set_xticks(range(len(labels)), labels, fontsize=8)
+                ax.set_xlabel("step 1: subtract mean ┊ step 2: directions removed", fontsize=8)
+    handles, labels_ = axes[0][0].get_legend_handles_labels()
+    fig.legend(handles, labels_, loc="outside lower center", ncol=3, fontsize=8)
+    fig.suptitle(f"{dataset}: raw → centred (shared offset) → top PCs removed (dominant directions)", fontsize=11)
     return save(fig, out_dir, f"removal_{dataset}")
+
+
+def gap_decomposition_plot(decomposition, dataset, out_dir):
+    sub = decomposition[decomposition["dataset"] == dataset]
+    if sub.empty:
+        return None
+    models = ordered(sub["model"])
+    stages = [("raw", "raw vectors", "#bdbdbd"), ("centred", "after centring", "#6baed6"), ("top_removed", "after centring + top-d PC removal", "#08519c")]
+    fig, ax = plt.subplots(figsize=(1.6 * len(models) + 3.0, 4.4), layout="constrained")
+    width = 0.8 / len(stages)
+    x = np.arange(len(models))
+    for k, (stage, label, color) in enumerate(stages):
+        part = sub.set_index("model").reindex(models)
+        y = part[f"gap_{stage}"].to_numpy(dtype=float)
+        err = [y - part[f"gap_{stage}_lo"].to_numpy(dtype=float), part[f"gap_{stage}_hi"].to_numpy(dtype=float) - y]
+        ax.bar(x + (k - 1) * width, y, width, yerr=err, capsize=2, color=color, label=label, error_kw={"lw": 0.8})
+    for xi, model in zip(x, models):
+        r = sub[sub["model"] == model].iloc[0]
+        if np.isfinite(r["share_centring"]):
+            note = f"centring {100 * r['share_centring']:.0f}%\ntop-{int(r['d_top'])} PCs {100 * r['share_top_pcs']:.0f}%"
+        else:
+            note = "raw gap ≤ 0"
+        ax.annotate(note, (xi, 1.0), xycoords=("data", "axes fraction"), ha="center", va="top", fontsize=7)
+    ax.axhline(0, color="black", lw=0.7)
+    ax.set_xticks(x, models, fontsize=8)
+    ax.set_ylabel("gap: comparator ρ − cosine ρ (95% CI)")
+    ax.set_ylim(top=ax.get_ylim()[1] + 0.35 * (ax.get_ylim()[1] - ax.get_ylim()[0]))
+    ax.legend(fontsize=8, loc="lower right")
+    ax.set_title(f"{dataset}: how much of the raw gap does each step close? (d = dim/100)", fontsize=10)
+    return save(fig, out_dir, f"gap_decomposition_{dataset}")
 
 
 def norm_sweep_plot(sweep, dataset, out_dir):
@@ -350,12 +440,17 @@ def make_e3e5(out_dir):
     read = lambda name: pd.read_csv(out_dir / name)
     geometry, gaps, removal = read("geometry.csv"), read("gap.csv"), read("removal.csv")
     removal_geo, sweep, corr = read("removal_geometry.csv"), read("norm_sweep.csv"), read("geometry_vs_gap.csv")
+    dec_path = out_dir / "gap_decomposition.csv"
+    decomposition = pd.read_csv(dec_path) if dec_path.exists() else pd.DataFrame()
+    primary = primary_metric(corr)
     fig_dir = out_dir / "figures"
     made = []
     for ds in ordered(gaps["dataset"]):
         made.append(scatter_gap(geometry, gaps, corr, ds, fig_dir, "gap_fixed"))
         made.append(scatter_gap(geometry, gaps, corr, ds, fig_dir, "gap_split"))
-        made.append(removal_curves(removal, removal_geo, ds, fig_dir))
+        made.append(removal_curves(removal, removal_geo, ds, fig_dir, geometry_metric=primary))
+        if not decomposition.empty:
+            made.append(gap_decomposition_plot(decomposition, ds, fig_dir))
         made.append(norm_sweep_plot(sweep, ds, fig_dir))
     made = [p for p in made if p is not None]
     print(f"[plots] {len(made)} figures -> {fig_dir}")
