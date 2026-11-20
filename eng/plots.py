@@ -309,7 +309,7 @@ def scatter_gap(geometry, gaps, correlations, dataset, out_dir, gap="gap_fixed",
 
 REMOVAL_STYLES = {
     "top": {"color": "black", "marker": "D", "ls": "-", "lw": 1.6, "label": "centre, then remove top PCs"},
-    "random": {"color": "#d95f02", "marker": "o", "ls": "-", "lw": 1.0, "label": "centre, then remove random directions (mean, min–max band)"},
+    "random": {"color": "#d95f02", "marker": "o", "ls": "-", "lw": 1.0, "label": "centre, then remove random directions (mean, band = range over seeds)"},
     "top_uncentered": {"color": "#1f78b4", "marker": "s", "ls": "--", "lw": 1.2, "label": "remove top PCs without centring"},
 }
 

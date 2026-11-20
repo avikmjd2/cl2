@@ -15,6 +15,7 @@
     "manhattan",
     "chebyshev",
     "spearman_vec",
+    "kendall_vec",
     "canberra",
     "braycurtis"
   ],
