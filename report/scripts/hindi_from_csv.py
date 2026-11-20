@@ -1,10 +1,13 @@
-"""Recompute the Hindi numbers reported in Section 6 of the report.
+"""Hindi numbers used in the report that hn/hindi_pipeline.py does not compute.
 
-Reads the per-pair scores already written by hn/FastText/main.py
-(hn/FastText/hin_rg63_fasttext_results.csv) and adds what that script does not:
-percentile-bootstrap 95% intervals, paired differences against cosine, and a
-norm sweep. The norm product is recovered as dot / cosine, because
-dot(u, v) = cos(u, v) * |u| * |v|.
+The main Hindi results (Spearman rho with BCa intervals, paired differences,
+geometry, removal) come straight from hn/<Model>/results/ and
+hn/comparison/. This script adds, for raw vectors:
+  - Kendall tau-b with the human ratings, with a percentile bootstrap interval;
+  - the norm sweep cos(u, v) * (|u||v|)^alpha, using |u||v| = dot / cos.
+
+It reads hn/<Model>/results/pair_scores.csv, where distances are stored as
+distances (larger = less similar), so they are negated here.
 
 Run from the repository root:
     python report/scripts/hindi_from_csv.py
@@ -15,59 +18,43 @@ import numpy as np
 import pandas as pd
 from scipy.stats import kendalltau, spearmanr
 
-CSV = Path("hn/FastText/hin_rg63_fasttext_results.csv")
+MODELS = {"fastText cc.hi.300": Path("hn/FastText/results/pair_scores.csv"),
+          "word2vec (HF)": Path("hn/Word2Vec/results/pair_scores.csv")}
+SIGN = {"cosine": 1, "dot": 1, "spearman_vec": 1, "euclidean": -1, "manhattan": -1}
+ALPHAS = (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)
 N_BOOT = 2000
 SEED = 2025
 
 
-def rho(scores, human, idx):
-    return spearmanr(np.asarray(scores)[idx], np.asarray(human)[idx]).statistic
+def ci(values):
+    return np.percentile(values, 2.5), np.percentile(values, 97.5)
 
 
 def main():
-    h = pd.read_csv(CSV, encoding="utf-8-sig")
-    n = len(h)
-    human = h["human"].to_numpy()
-    rng = np.random.default_rng(SEED)
-    boot_idx = rng.integers(0, n, size=(N_BOOT, n))
-    full = np.arange(n)
+    for label, path in MODELS.items():
+        h = pd.read_csv(path, encoding="utf-8-sig")
+        human = h["human"].to_numpy()
+        n = len(h)
+        boot_idx = np.random.default_rng(SEED).integers(0, n, size=(N_BOOT, n))
+        print(f"\n== {label} ({n} pairs, {N_BOOT} resamples)")
 
-    # Higher score = more similar for every entry.
-    scores = {
-        "cosine": h["cosine"],
-        "dot": h["dot"],
-        "euclidean": -h["euclidean"],
-        "manhattan": -h["manhattan"],
-        "kl": -h["kl"],
-        "js": -h["js"],
-    }
-    norm_product = h["dot"] / h["cosine"]
-    for a in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0):
-        scores[f"alpha={a:.1f}"] = h["cosine"] * norm_product**a
+        print("Kendall tau-b with human ratings")
+        for m, s in SIGN.items():
+            x = s * h[m].to_numpy()
+            point = kendalltau(x, human).statistic
+            lo, hi = ci([kendalltau(x[i], human[i]).statistic for i in boot_idx])
+            print(f"  {m:13s} tau_b={point:.3f}  95% CI [{lo:.3f}, {hi:.3f}]")
 
-    print(f"pairs: {n}, bootstrap resamples: {N_BOOT}, seed: {SEED}")
-    boots = {}
-    for name, s in scores.items():
-        b = np.array([rho(s, human, i) for i in boot_idx])
-        boots[name] = b
-        print(f"{name:12s} rho={rho(s, human, full):.3f}  95% CI [{np.percentile(b, 2.5):.3f}, {np.percentile(b, 97.5):.3f}]")
-
-    print("\nKendall tau-b with human scores")
-    for name in ("cosine", "dot", "euclidean", "manhattan", "kl", "js"):
-        t = np.array([kendalltau(np.asarray(scores[name])[i], human[i]).statistic for i in boot_idx])
-        point = kendalltau(scores[name], human).statistic
-        print(f"{name:12s} tau_b={point:.3f}  95% CI [{np.percentile(t, 2.5):.3f}, {np.percentile(t, 97.5):.3f}]")
-
-    print("\npaired difference vs cosine")
-    for name in ("dot", "euclidean", "manhattan"):
-        d = boots[name] - boots["cosine"]
-        point = rho(scores[name], human, full) - rho(scores["cosine"], human, full)
-        print(f"{name:12s} diff={point:+.3f}  95% CI [{np.percentile(d, 2.5):+.3f}, {np.percentile(d, 97.5):+.3f}]")
-
-    print("\nnorm product |u||v|: range", round(norm_product.min(), 3), "-", round(norm_product.max(), 3),
-          " Spearman with human:", round(spearmanr(norm_product, human).statistic, 3))
-    print("rank agreement JS vs Euclidean:", round(spearmanr(h["js"], h["euclidean"]).statistic, 4),
-          " KL vs Euclidean:", round(spearmanr(h["kl"], h["euclidean"]).statistic, 4))
+        print("Norm sweep: rho of cos * (|u||v|)^alpha")
+        cos = h["cosine"].to_numpy()
+        norm_product = h["dot"].to_numpy() / cos
+        for a in ALPHAS:
+            x = cos * norm_product**a
+            point = spearmanr(x, human).statistic
+            lo, hi = ci([spearmanr(x[i], human[i]).statistic for i in boot_idx])
+            print(f"  alpha={a:.1f}  rho={point:.3f}  95% CI [{lo:.3f}, {hi:.3f}]")
+        print(f"  norm product range {norm_product.min():.2f} to {norm_product.max():.2f}; "
+              f"Spearman with human ratings {spearmanr(norm_product, human).statistic:.3f}")
 
 
 if __name__ == "__main__":

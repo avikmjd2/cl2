@@ -1,6 +1,6 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[10pt,a4paper]{article}
 
-\usepackage[margin=2.5cm]{geometry}
+\usepackage[margin=2cm]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -12,6 +12,7 @@
 \usepackage{caption}
 \usepackage{subcaption}
 \usepackage{rotating}
+\usepackage[section]{placeins}
 \usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning}
@@ -51,16 +52,7 @@
 
 Cosine similarity is the default way to compare word vectors, usually chosen without much thought. Earlier work found that correlation-based and rank-based measures can beat cosine on some pretrained vectors \citep{zhelezniak2019,santus2018}. Other work found that embedding spaces are \emph{anisotropic}: word vectors share a common direction, and a few directions carry much of the variance \citep{mimno2017,mu2018,ethayarajh2019}. We ask whether these two findings are connected. Does the shape of an embedding space explain when cosine stops being the best measure, and what produces that shape?
 
-The project plan has six research questions. This report covers the parts that are finished:
-
-\begin{description}
-  \item[RQ1] Which measures agree best with human ratings, and which are just cosine in another form? (\Cref{sec:e1,sec:e2})
-  \item[RQ2] Does the geometry of an embedding space predict how much other measures beat cosine? (\Cref{sec:e3}. The removal experiments are done; the comparison across models needs more models.)
-  \item[RQ4, in part] Does the best measure differ between similarity and relatedness data? (\Cref{sec:e5})
-  \item[RQ6, first look] Do the answers hold in Hindi? (\Cref{sec:hindi})
-\end{description}
-
-\noindent RQ3 (which training choices produce the geometry) and RQ5 (transformer models) are not addressed yet. \Cref{sec:status} describes the remaining work.
+This report covers which measures agree best with human ratings and which are just cosine in another form (\Cref{sec:e1,sec:e2}), whether geometry explains when other measures beat cosine (\Cref{sec:e3}), whether vector length helps for similarity or relatedness (\Cref{sec:e5}), and a first look at Hindi (\Cref{sec:hindi}). Trained models and transformer models are left for the final submission (\Cref{sec:status}).
 
 \paragraph{Main findings so far.}
 \begin{enumerate}
@@ -68,6 +60,7 @@ The project plan has six research questions. This report covers the parts that a
   \item The advantage comes from a few specific directions. Removing them, but not random directions, lets cosine match or beat every other measure (\Cref{sec:e3}).
   \item Whether this direction shows up as the mean vector or as the top principal component depends on the word sample used to estimate it (\Cref{sec:sample}).
   \item The usual anisotropy number falls with dimension and has to be corrected before models of different sizes are compared (\Cref{sec:geometry}).
+  \item In Hindi (two models, 63 pairs), vector Spearman does not beat cosine, and removing the top directions helps one model and hurts the other. Euclidean distance fails in both because vector lengths vary a lot (\Cref{sec:hindi}).
 \end{enumerate}
 
 \section{Related work}
@@ -156,7 +149,7 @@ As robustness checks we also report two statistics based on comparing pairs of w
 
 \paragraph{English models.} GloVe 6B in 50, 100, 200 and 300 dimensions, which share the corpus and algorithm and differ only in dimension. As a sanity check, cosine on raw GloVe 300d gives $\rho = 0.370$ on SimLex-999 and $0.604$ on WordSim-353, in line with values commonly reported for this model.\verify
 
-\paragraph{Hindi.} Hin-RG63: 63 word pairs from RG-65, translated into Hindi and rated again by Hindi speakers on a 0 to 4 scale.\verify\ Vectors: fastText \model{cc.hi.300}, which covers all 63 pairs.
+\paragraph{Hindi.} Hin-RG63: 63 word pairs from RG-65, translated into Hindi and rated again by Hindi speakers on a 0 to 4 scale.\verify\ Two models: fastText \model{cc.hi.300} and a community word2vec model (details in \Cref{sec:hindi}). Both cover all 63 pairs.
 
 \section{English results}
 
@@ -282,7 +275,7 @@ An earlier run estimated the mean and principal components from the 10{,}000 mos
 \begin{table}[t]
 \centering
 \small
-\caption{Effect of the word sample used to estimate the mean and principal components (GloVe 300d). The output of the 10K run was overwritten; it can be reproduced with \texttt{run\_e3e5.py --n-stats 10000 --out results/e3e5\_10k}.\protect\verify}
+\caption{Effect of the word sample used to estimate the mean and principal components (GloVe 300d). The output of the 10K run was overwritten; it can be reproduced with \texttt{run\_e3e5.py -{}-n-stats 10000 -{}-out results/e3e5\_10k}.\protect\verify}
 \label{tab:sample}
 \begin{tabular}{lcc}
 \toprule
@@ -346,90 +339,118 @@ GloVe 300d & 0.2 (.371) & 0.3 (.665) & 0.6 (.613) & 1.0 (.597) \\
 
 The similarity datasets do best with $\alpha$ near 0, which is plain cosine. The relatedness subset does best with $\alpha$ between 0.3 and 1.0. This fits the idea that vector length carries frequency or association information, which helps with relatedness but not with strict similarity. The gains over cosine are small (at most $0.03$) and well within the confidence intervals, so we treat this as a tendency only.
 
-\section{Hindi: first results}
+\section{Hindi results}
 \label{sec:hindi}
 
-\paragraph{What was run.} The Hindi script (\texttt{hn/FastText/main.py}) loads Hin-RG63 and normalises the Unicode text. If a word is missing, it tries the spelling without a nukta. It then scores each pair with cosine, Euclidean, Manhattan, dot product, and KL and Jensen-Shannon divergence between the softmax of the two vectors, and saves the scores for each pair. From those scores we computed $\rho$, $\tau_b$, percentile bootstrap intervals (2{,}000 resamples) and a norm sweep, using \texttt{report/scripts/hindi\_from\_csv.py}. Centring, ABTT and the geometry analysis have not been run for Hindi yet.
+\paragraph{What was run.} The Hindi script imports the English code, so measures, preprocessing, geometry, removal steps and bootstrap are the same as in \Cref{sec:method} ($N = 50{,}000$, 1{,}000 resamples, BCa intervals since there are fewer than 100 pairs). Missing words are looked up again without the nukta. We use two models, both covering all 63 pairs: fastText \model{cc.hi.300} (Common Crawl and Wikipedia), and a community skip-gram word2vec model from Hugging Face (300d, about 82M tokens from Hindi Wikipedia and a few other corpora; not a published model, and its corpus is far smaller). Kendall $\tau_b$ and the norm sweep come from the per-pair scores. KL and Jensen-Shannon divergence between the softmax of the two vectors, used in an earlier version, rank pairs the same way as Euclidean distance (rank correlation 0.999) and are no longer used.
 
 \begin{table}[t]
 \centering
 \small
-\caption{Hin-RG63 (63 pairs), fastText \model{cc.hi.300}, raw vectors, with 95\% bootstrap intervals. The fourth column is the paired difference from cosine.}
+\caption{Hin-RG63 (63 pairs): Spearman $\rho$ with 95\% BCa interval, on raw vectors and after ABTT. $+$, $-$ and $=$ compare each measure with cosine in the same column (paired bootstrap).}
 \label{tab:hindi}
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lcccc}
 \toprule
-Measure & $\rho$ & $\tau_b$ & $\rho - \rho_{\cos}$ & Verdict \\
+& \multicolumn{2}{c}{fastText \model{cc.hi.300}} & \multicolumn{2}{c}{word2vec (Hugging Face)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Measure & raw & ABTT & raw & ABTT \\
 \midrule
-cosine     & \textbf{0.754} [0.610, 0.846] & \textbf{0.555} [0.437, 0.655] & & \\
-dot        & 0.640 [0.463, 0.763] & 0.458 [0.322, 0.576] & $-0.114$ [$-0.281$, $+0.038$] & tie \\
-euclidean  & 0.113 [$-0.141$, 0.362] & 0.082 [$-0.092$, 0.253] & $-0.641$ [$-0.886$, $-0.386$] & worse \\
-manhattan  & 0.114 [$-0.136$, 0.363] & 0.082 [$-0.094$, 0.254] & $-0.639$ [$-0.883$, $-0.388$] & worse \\
-KL (softmax)  & 0.116 [$-0.137$, 0.366] & 0.086 [$-0.089$, 0.257] & \multicolumn{2}{c}{same ranking as Euclidean} \\
-JS (softmax)  & 0.117 [$-0.134$, 0.365] & 0.086 [$-0.087$, 0.255] & \multicolumn{2}{c}{same ranking as Euclidean} \\
+cosine        & \textbf{.754} [.61, .84]     & .782 [.64, .87]     & \textbf{.452} [.21, .63]     & .380 [.10, .57] \\
+dot           & .640 [.45, .77] $=$          & .723 [.57, .82] $=$ & .395 [.15, .58] $=$          & .308 [.05, .51] $=$ \\
+euclidean     & .113 [$-$.16, .34] $-$       & .107 [$-$.17, .33] $-$ & .126 [$-$.14, .36] $-$    & .132 [$-$.13, .37] $-$ \\
+manhattan     & .114 [$-$.16, .34] $-$       & .113 [$-$.16, .33] $-$ & .108 [$-$.16, .34] $-$    & .121 [$-$.15, .36] $-$ \\
+spearman\_vec & .742 [.60, .84] $=$          & \textbf{.802} [.67, .88] $=$ & \textbf{.454} [.20, .62] $=$ & .386 [.12, .59] $=$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Geometry of the two Hindi spaces and of English GloVe 300d (raw vectors, 50{,}000 most frequent words). Length CV is the coefficient of variation of the vector lengths.}
+\label{tab:hindi-geometry}
+\begin{tabular}{lccccc}
+\toprule
+Model & pc1\_share$\times d$ & top10$\times d/10$ & eff.\ rank$/d$ & mean rand.\ cos & length CV \\
+\midrule
+fastText \model{cc.hi.300} & 25.07 & 5.81 & 0.718 & 0.068 & 0.60 \\
+word2vec (Hugging Face)    & 8.83  & 4.52 & 0.849 & 0.020 & 0.39 \\
+GloVe 300d (English)       & 9.52  & 4.54 & 0.694 & 0.010 & 0.14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Hindi removal experiment: cosine $\rho$ and gap (vector Spearman minus cosine) after each step. Random directions: mean over 5 seeds.}
+\label{tab:hindi-removal}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{fastText \model{cc.hi.300}} & \multicolumn{2}{c}{word2vec (Hugging Face)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Step & cosine $\rho$ & gap & cosine $\rho$ & gap \\
+\midrule
+Raw                          & 0.754 & $-0.012$ & 0.452 & $+0.002$ \\
+Centred                      & 0.754 & $+0.029$ & 0.489 & $+0.002$ \\
+Centred, top 1 PC removed    & 0.799 & $+0.023$ & 0.415 & $+0.010$ \\
+Centred, top 5 PCs removed   & 0.784 & $+0.020$ & 0.382 & $-0.027$ \\
+Centred, top 10 PCs removed  & 0.775 & $+0.016$ & 0.307 & $-0.016$ \\
+Centred, 10 random removed   & 0.751 & $+0.035$ & 0.485 & $-0.009$ \\
+Not centred, top 1 removed   & 0.745 & $+0.002$ & 0.500 & $+0.003$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[t]
 \centering
-\begin{subfigure}[b]{0.48\linewidth}
+\pgfplotsset{
+  hindiremoval/.style={
+    width=0.95\linewidth, height=5cm,
+    xtick={0,1,2,3,4,5,6}, xticklabels={raw,centred,1,2,3,5,10},
+    x tick label style={font=\small, rotate=40, anchor=north east}, y tick label style={font=\small},
+    ylabel={cosine $\rho$}, ylabel style={font=\small},
+    legend style={font=\scriptsize, at={(0.03,0.03)}, anchor=south west},
+  }
+}
+\begin{subfigure}[b]{0.49\linewidth}
 \centering
 \begin{tikzpicture}
-\begin{axis}[
-  width=0.82\linewidth, height=5.2cm,
-  xbar, xmin=-0.2, xmax=1,
-  symbolic y coords={JS,KL,manhattan,euclidean,dot,cosine},
-  ytick=data, y tick label style={font=\small},
-  xlabel={Spearman $\rho$ (95\% CI)}, xlabel style={font=\small},
-  bar width=7pt, enlarge y limits=0.12,
-  error bars/x dir=both, error bars/x explicit,
-  extra x ticks={0}, extra x tick style={grid=major, tick label style={opacity=0}},
-]
-\addplot[fill=blue!35, draw=blue!60!black] coordinates {
-  (0.754,cosine)    += (0.092,0) -= (0.144,0)
-  (0.640,dot)       += (0.123,0) -= (0.177,0)
-  (0.113,euclidean) += (0.249,0) -= (0.254,0)
-  (0.114,manhattan) += (0.249,0) -= (0.250,0)
-  (0.116,KL)        += (0.250,0) -= (0.253,0)
-  (0.117,JS)        += (0.248,0) -= (0.251,0)
-};
+\begin{axis}[hindiremoval, ymin=0.70, ymax=0.82]
+\addplot[thick, black, mark=diamond*] coordinates {(0,0.754) (1,0.754) (2,0.799) (3,0.778) (4,0.782) (5,0.784) (6,0.775)};
+\addplot[thick, orange!80!black, mark=*] coordinates {(0,0.754) (1,0.754) (2,0.749) (3,0.751) (4,0.754) (5,0.743) (6,0.751)};
+\legend{top PCs removed, random directions removed}
 \end{axis}
 \end{tikzpicture}
-\caption{Measures on Hin-RG63.}
-\label{fig:hindi-bars}
+\caption{fastText \model{cc.hi.300}.}
 \end{subfigure}\hfill
-\begin{subfigure}[b]{0.48\linewidth}
+\begin{subfigure}[b]{0.49\linewidth}
 \centering
 \begin{tikzpicture}
-\begin{axis}[
-  width=0.88\linewidth, height=5.2cm,
-  xmin=-0.05, xmax=1.05, ymin=0.4, ymax=0.9,
-  xlabel={$\alpha$ in $\cos\cdot(\|u\|\|v\|)^\alpha$}, ylabel={$\rho$},
-  xlabel style={font=\small}, ylabel style={font=\small},
-  xtick={0,0.2,0.4,0.6,0.8,1.0},
-]
-\addplot[name path=hi, draw=none] coordinates {(0,0.846) (0.2,0.870) (0.4,0.856) (0.6,0.835) (0.8,0.794) (1.0,0.763)};
-\addplot[name path=lo, draw=none] coordinates {(0,0.610) (0.2,0.639) (0.4,0.609) (0.6,0.585) (0.8,0.510) (1.0,0.463)};
-\addplot[blue!15] fill between[of=hi and lo];
-\addplot[thick, blue!70!black, mark=*] coordinates {(0,0.754) (0.2,0.780) (0.4,0.759) (0.6,0.737) (0.8,0.679) (1.0,0.640)};
+\begin{axis}[hindiremoval, ymin=0.28, ymax=0.52]
+\addplot[thick, black, mark=diamond*] coordinates {(0,0.452) (1,0.489) (2,0.415) (3,0.428) (4,0.380) (5,0.382) (6,0.307)};
+\addplot[thick, orange!80!black, mark=*] coordinates {(0,0.452) (1,0.489) (2,0.492) (3,0.492) (4,0.489) (5,0.489) (6,0.485)};
+\legend{top PCs removed, random directions removed}
 \end{axis}
 \end{tikzpicture}
-\caption{Norm sweep, with 95\% band.}
-\label{fig:hindi-sweep}
+\caption{word2vec (Hugging Face).}
 \end{subfigure}
-\caption{Hindi results (Hin-RG63, fastText \model{cc.hi.300}).}
+\caption{Cosine $\rho$ on Hin-RG63 as the mean is subtracted and directions are removed. Removing the top directions helps fastText and hurts the word2vec model; removing random directions does neither.}
 \label{fig:hindi}
 \end{figure}
 
-\paragraph{Findings, and how sure we are.}
+\paragraph{Findings, and how sure we are.} With 63 pairs the intervals are wide (about $\pm 0.12$ for fastText and $\pm 0.2$ for word2vec), so only large differences can be trusted.
 \begin{itemize}
-  \item \textbf{Clear:} cosine reaches $\rho = 0.754$, and Euclidean and Manhattan are far worse, by about $0.64$, with the interval well below zero. This holds even with only 63 pairs.
-  \item \textbf{Clear:} KL and JS, as implemented here, rank the pairs the same way as Euclidean distance (rank correlation $0.999$ over the 63 pairs). The embedding values are small, so the softmax is close to uniform and the divergence comes down to a scaled squared distance between the centred vectors. These two should not be presented as separate probabilistic measures. The project plan uses Jensen-Shannon only on sparse PPMI vectors, which are real probability distributions.
-  \item \textbf{Not significant:} dot product is $0.11$ below cosine, but the interval includes zero.
-  \item \textbf{Uncertain:} the norm sweep peaks at $\alpha = 0.2$ ($\rho = 0.780$), a small gain over cosine that is not significant. The norm product $\|u\|\|v\|$ on its own has no relation to the human ratings ($\rho = 0.04$).
-  \item \textbf{Possible explanation:} Euclidean distance loses far more to cosine in Hindi fastText ($0.64$) than in English GloVe ($0.04$ to $0.15$ on WordSim-353). Euclidean distance depends on vector length as well as angle, and in \model{cc.hi.300} the norm product varies by a factor of about 13 across the test pairs (0.27 to 3.59) without following similarity. The two setups differ in model and corpus as well as language, so we cannot yet say this is caused by Hindi itself.
+  \item \textbf{Clear: fastText is much better than the word2vec model.} Cosine gives $0.754$ against $0.452$, a difference of $0.30$ (paired interval $0.09$ to $0.56$). Kendall $\tau_b$ shows the same ($0.555$ against $0.314$). The two models differ in algorithm, corpus size (billions of tokens against about 82M) and training code, so this does not tell us which of these matters.
+  \item \textbf{Clear: Euclidean and Manhattan fail because of vector length.} In both models they are far below cosine on raw vectors ($\rho \approx 0.11$). Centring does not help, but after L2 normalisation Euclidean gives exactly the cosine result ($0.754$ and $0.452$). The size of the failure follows how much vector lengths vary: the length CV is 0.60 for fastText, 0.39 for word2vec and 0.14 for GloVe 300d, and Euclidean loses to cosine by $0.64$, $0.33$ and $0.05$ to $0.20$ respectively. This is three models, so it is a pattern to test, not a result.
+  \item \textbf{Clear for fastText, open for word2vec: the English rank-measure advantage does not appear in Hindi.} On raw vectors, vector Spearman ties with cosine in both models, while in English it won in 14 of 16 cases. For fastText the gap is $-0.012$ with interval $-0.049$ to $+0.025$, which rules out a gap as large as the English ones ($0.03$ to $0.05$ for GloVe 300d). For word2vec the gap is $+0.002$ with interval $-0.036$ to $+0.043$, which is too wide to rule an English-sized gap in or out. The only case where vector Spearman is ahead is fastText after centring ($0.783$ against $0.754$), and there the interval just touches zero.
+  \item \textbf{Mixed: removing the top directions.} For fastText, removing the top principal component raises cosine from $0.754$ to $0.799$ while random directions change nothing, as in English. Vector Spearman rises by about as much, though, so the gap stays near $+0.02$ instead of closing. For the word2vec model, removing the top directions lowers cosine steadily (from $0.489$ after centring to $0.307$ with 10 removed), and ABTT lowers it from $0.452$ to $0.380$. In that model the top directions seem to carry useful information.
+  \item \textbf{Does not fit a simple geometry rule.} fastText \model{cc.hi.300} is by far the most lopsided space we have measured (top-PC share $\times d$ of 25, against 9.5 for GloVe 300d), yet it shows no gap on raw vectors. So a lopsided space does not on its own make cosine lose. Language, dataset and model all differ here, so this is one observation, not a test.
+  \item \textbf{Uncertain: vector length.} In the norm sweep, fastText peaks at $\alpha = 0.2$ ($\rho = 0.780$) and word2vec is flat up to $\alpha = 0.6$. Neither gain is significant, and the norm product $\|u\|\|v\|$ on its own is unrelated to the human ratings ($\rho = 0.04$ and $-0.07$).
 \end{itemize}
+
+\noindent\textbf{Important:} none of the differences between the English and Hindi results can yet be put down to language, because the dataset and the model also differ. Separating them needs English RG-65 with \model{cc.en.300}, planned for the final submission (\Cref{sec:status}).
 
 \paragraph{Data problem.}
 The Hindi WordSim-353 file in \texttt{hn/Dataset/} has lost its Devanagari text: every word is stored as question marks, most likely because it was saved in a non-UTF-8 encoding. It has to be downloaded again before it can be used.
@@ -449,11 +470,12 @@ Hypothesis & Status & Evidence \\
 H1 Equivalences & Supported & Exact ties (\Cref{tab:equiv}). \\
 H1 Raw dot product is the worst geometric measure & Not supported & Chebyshev is worst; raw dot product ties with cosine in 10 of 16 cases (\Cref{tab:verdicts}). \\
 H2 Cosine family beats $L_1$ and $L_\infty$ on dense vectors & Supported & Manhattan is worse in 10 of 16 cases and Chebyshev in 13 of 16 (raw). The sparse-vector part is not tested. \\
-H3 Removing top PCs closes the gap & Supported & \Cref{tab:removal} and \Cref{fig:removal}; removing random directions has no effect. \\
+H3 Removing top PCs closes the gap & Supported in English & \Cref{tab:removal} and \Cref{fig:removal}; removing random directions has no effect. In Hindi there is no gap on raw vectors to close (\Cref{tab:hindi-removal}). \\
 H3 Geometry predicts the gap across models & Open & Four models from one family are not enough (\Cref{sec:e3geo}). \\
 H4, H5 Training choices and algorithms & Not tested & Needs trained models. \\
 H6 Task type & Partly & Relatedness prefers some vector length (\Cref{tab:normsweep}); WordNet measures not run. \\
-H6a, H7, H8 & Not tested & \\
+H7 Subword models help more in Hindi & Not tested cleanly & fastText beats the Hindi word2vec model by $0.30$, but their corpora differ by more than an order of magnitude. \\
+H6a, H8 & Not tested & \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -461,77 +483,44 @@ H6a, H7, H8 & Not tested & \\
 \section{Limitations}
 
 \begin{itemize}
-  \item \textbf{One model family.} All English results come from GloVe 6B. The removal result has to be repeated on word2vec, fastText and GloVe 840B before we can state it in general.
-  \item \textbf{Word sample.} The geometry numbers and the split between centring and PC removal depend on how many frequent words are used (\Cref{sec:sample}). Models with small vocabularies, such as ones trained on 1M or 5M tokens, will need a common $N$ smaller than the smallest vocabulary.
-  \item \textbf{Multiple comparisons.} The verdicts use uncorrected 95\% intervals over many comparisons, so a few borderline ``better'' or ``worse'' calls may be false positives.
-  \item \textbf{Order of steps.} How much of the gain we credit to centring and how much to PC removal depends on which step comes first.
-  \item \textbf{Hindi.} Only 63 pairs; no centring, ABTT or geometry yet; the second Hindi dataset is unusable for now; and the Hindi intervals use a different bootstrap (percentile, 2{,}000 resamples) from the English ones.
+  \item \textbf{One model family.} All English results come from GloVe 6B, so the removal result has to be repeated on other models before we state it in general.
+  \item \textbf{Word sample and order of steps.} The geometry numbers, and how the effect splits between centring and PC removal, depend on how many frequent words are used (\Cref{sec:sample}) and on which step comes first.
+  \item \textbf{Multiple comparisons.} The verdicts use uncorrected 95\% intervals, so a few borderline ``better'' or ``worse'' calls may be false positives.
+  \item \textbf{Hindi.} Only 63 pairs; the second Hindi dataset is unusable for now; the word2vec model is a community model with a much smaller corpus; and the Hindi Kendall $\tau_b$ and norm sweep use a separate percentile bootstrap (2{,}000 resamples).
 \end{itemize}
 
 \section{Future work for the final submission}
 \label{sec:status}
 
-Our results so far come from one English model family and one small Hindi dataset. The plan below first checks whether the main claim, that a few dominant directions explain why cosine loses, holds more generally, and then completes the remaining experiments. \Cref{tab:future} summarises it.
+The plan first checks whether the main claim, that a few dominant directions explain why cosine loses, holds beyond GloVe and English, and then completes the remaining experiments (\Cref{tab:future}).
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
 \small
-\caption{Planned work for the final submission. EN is English, HI is Hindi.}
+\caption{Planned work for the final submission.}
 \label{tab:future}
-\begin{tabular}{clp{0.36\linewidth}lp{0.2\linewidth}}
+\begin{tabular}{cp{0.85\linewidth}}
 \toprule
-Priority & Track & Work & Experiment & Answers \\
+Priority & Work \\
 \midrule
-1 & EN & Five more pretrained static models, with the removal experiment on each & E1, E2, E3, E5 & RQ1, RQ2; H3 \\
-1 & EN & Test whether the dominant direction encodes word frequency & E3 & why H3 holds \\
-1 & HI & Fix the Hindi data; run intervals, centring, removal and geometry on \model{cc.hi.300} and IndicFastText & E9 & RQ6 \\
-1 & both & RG-65 and Hin-RG63 on the same translated pairs & E10 & RQ6 \\
-2 & EN & More datasets: SimVerb-3500, RG-65, MEN, Rare Words & E1, E6 & RQ4; H6, H7 \\
-2 & EN & Association versus similarity (SimAssoc333, USF association) & E6a & H6a \\
-2 & EN & Results by part of speech and frequency; WordNet measures & E6 & RQ4; H6 \\
-2 & EN, HI & Word vectors from transformer models, input layer first & E11 & RQ5; H8 \\
-3 & EN & Error analysis of the best and worst measures & E8 & examples \\
-3 & EN, HI & Train our own models, changing one setting at a time & E4, E7 & RQ3; H4, H5 \\
-3 & HI & Extra Hindi data from translation or LLM ratings, only if it passes validation & E12 & RQ6 \\
+1 & English RG-65 with \model{cc.en.300}, to compare with Hin-RG63 on the same translated pairs (see below) \\
+1 & Five more English pretrained models (word2vec GoogleNews, GloVe 840B, fastText wiki-news with and without subwords, \model{cc.en.300}), with the removal experiment on each; then test whether geometry predicts the gap across the nine models \\
+1 & Test whether the dominant direction encodes word frequency: cosine between the 10K mean and the 50K top component, and correlation of each word's position along it with frequency rank; rerun the 10K setting \\
+1 & Hindi: download Hindi WordSim-353 again in UTF-8 (about 200 pairs); add IndicFastText; check whether the Euclidean failure follows the spread of vector lengths and why removing top directions helps one model and hurts the other \\
+2 & More English datasets: SimVerb-3500 (verbs), MEN (relatedness), Rare Words (does subword information help most for rare words?) \\
+2 & Association versus similarity: drop of each measure on SimAssoc333, correlation with SimLex controlling for USF association, and whether the best measure for association differs from the best for similarity \\
+2 & Results by part of speech and word frequency; WordNet measures (path, Wu-Palmer, Resnik, Lin) and their rank average with vector measures; IndoWordNet for Hindi \\
+2 & Transformer models (BERT-base, GPT-2 small, a sentence-transformer, multilingual BERT), input embedding layer first: do they follow the same geometry and gap relation, and does removing top directions help them more \citep{ethayarajh2019,timkey2021}? \\
+3 & Error analysis: the 20 pairs where the best and worst measures disagree most with humans, labelled by likely cause \\
+3 & Train our own models, changing one setting at a time, to see which training choices create the dominant directions; PPMI vectors would also allow the probabilistic and set-based measures \\
+3 & Extra Hindi data from translation or LLM ratings, built only if it matches the real Hin-RG63 ratings at $\rho \ge 0.85$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Priority 1: check that the main finding holds more widely}
+\paragraph{The same pairs in both languages (needed before any claim about Hindi).} The English and Hindi results differ in language, dataset (SimLex-999 and WordSim-353 against the easier RG-style pairs of Hin-RG63) and model (GloVe against fastText) at once, so we cannot yet say that the Hindi results differ \emph{because} the language is Hindi. Hin-RG63 is a translated and re-rated subset of RG-65, and \model{cc.en.300} was trained the same way as \model{cc.hi.300}, so running \model{cc.en.300} on English RG-65 leaves language as the only difference. If English RG-65 also shows no gap, the difference comes from the dataset or model; if it shows a gap like GloVe's, it comes from the language. The Hindi half is done; we did not have time for the English half before this report, and it is the first item for the final submission.
 
-\paragraph{More English models.} We will add word2vec GoogleNews (300d), GloVe 840B (300d), fastText wiki-news with and without subword information, and fastText \model{cc.en.300}, with the same code and settings ($N = 50{,}000$, 1{,}000 resamples). Unlike the four GloVe 6B models, these differ in algorithm, corpus and size. We will run the removal experiment (\Cref{sec:e3}) on each. If removing the top directions does not close the gap for word2vec or fastText, our explanation only holds for GloVe, and we will say so. With nine models the correlation between geometry and gap across models (\Cref{sec:e3geo}) can be tested properly. We will keep the corrected top-PC share as the main geometry number, fixed before we see the new results.
-
-\paragraph{What the dominant direction encodes.} \Cref{sec:sample} suggests that centring with 10K words and removing the top PC with 50K words remove the same direction, and that it may be related to word frequency \citep{zhou2022}. We will test this in two ways: by computing the cosine between the 10K mean vector and the 50K top component, and by correlating each word's position along that direction with its frequency rank (GloVe files are sorted by frequency). We will also rerun the 10K setting, whose output was overwritten (\Cref{tab:sample}). If the link to frequency is strong, we can explain the result rather than only describe it: cosine is distorted by frequency information concentrated in a few directions.
-
-\paragraph{Hindi analysed the same way as English.} The Hindi numbers in \Cref{sec:hindi} come from a separate script without centring, PC removal or geometry. We will download Hindi WordSim-353 again in UTF-8; compute $\rho$, $\tau_b$ and paired intervals with the same bootstrap as for English; load the 50{,}000 most frequent \model{cc.hi.300} words so the mean, principal components and geometry numbers can be estimated; and add AI4Bharat IndicFastText as a second Hindi model. The main question is whether removing a few directions also closes the gap in Hindi, and whether it removes the large Euclidean penalty in \Cref{tab:hindi}. With 63 pairs, only large effects can be shown.
-
-\paragraph{The same pairs in both languages.} Hin-RG63 is a translated and re-rated subset of RG-65. Comparing English RG-65 and Hin-RG63 on their shared pairs, using English and Hindi fastText models trained the same way (\model{cc.en.300} and \model{cc.hi.300}), is the cleanest comparison between the two languages we have. It is the main cross-language comparison in the project plan (E10).
-
-\subsection{Priority 2: the remaining planned experiments}
-
-\begin{itemize}
-  \item \textbf{More datasets.} SimVerb-3500 (verbs), RG-65, MEN (relatedness) and Stanford Rare Words. Rare Words tests whether subword information (fastText) helps most for rare words (H7).
-  \item \textbf{Association versus similarity (E6a).} SimLex-999 already contains association strength from the USF norms and marks the 333 most strongly associated pairs (SimAssoc333). We will measure how much each measure drops on those pairs, compute the correlation with SimLex while controlling for association, and check whether the measure that best predicts association is different from the one that best predicts similarity.
-  \item \textbf{Breakdowns (E6).} Results by part of speech (using SimLex's labels) and by word frequency, and WordNet measures (path, Wu-Palmer, Resnik, Lin) combined with vector measures by averaging their ranks. For Hindi, WordNet measures through IndoWordNet.
-  \item \textbf{Transformer models (E11).} BERT-base, GPT-2 small, a sentence-transformer and multilingual BERT, starting with the input embedding layer, which needs no extra text. We will check whether these models follow the same relation between geometry and gap as the static models, and whether removing top directions helps them more, as earlier work on contextual models suggests \citep{ethayarajh2019,timkey2021}. This is also where vector Kendall and vector Spearman might differ (\Cref{sec:e1}).
-\end{itemize}
-
-\subsection{Priority 3: if time allows}
-
-\begin{itemize}
-  \item \textbf{Error analysis (E8).} For the best and worst measure on each model, the 20 pairs where the measure disagrees most with humans, labelled by likely cause: antonyms, frequency mismatch, multiple word senses, or relatedness instead of similarity.
-  \item \textbf{Training our own models (E4, E7).} Training word2vec, fastText, GloVe and PPMI+SVD models on Wikipedia while changing one setting at a time would show which training choices create the dominant directions. Pretrained models cannot show this. PPMI vectors would also let us test the probabilistic and set-based measures (Jensen-Shannon, Hellinger, weighted Jaccard), which need real probability distributions. This is the most original part of the project but also the most expensive, so we would start with corpus size and algorithm.
-  \item \textbf{Extra Hindi data (E12).} A translated subset of SimLex, scored with the English ratings or with ratings from LLMs. We would build it only if one of these methods matches the real Hindi ratings in Hin-RG63 at $\rho \ge 0.85$.
-\end{itemize}
-
-\subsection{Changes to the method}
-
-\begin{itemize}
-  \item Report Holm-corrected $p$-values next to the current better, tied and worse verdicts.
-  \item Use the same word sample size $N$ for every model, smaller than the smallest vocabulary.
-  \item Use one statistics pipeline for both languages, so that English and Hindi intervals can be compared directly.
-  \item Save the checks of each measure against \texttt{scipy} as tests in the repository.
-\end{itemize}
+\paragraph{Changes to the method.} Report Holm-corrected $p$-values next to the verdicts; use the same word sample size $N$ for every model; compute all Hindi numbers in the shared pipeline; and save the checks of each measure against \texttt{scipy} as tests.
 
 \begin{thebibliography}{99}
 \small
@@ -751,12 +740,13 @@ All English results use the 50{,}000 most frequent words, 1{,}000 bootstrap resa
 \toprule
 Tables and figures & Source \\
 \midrule
-\Cref{tab:e1,tab:verdicts,tab:prep,tab:robust}, \Cref{fig:forest} & \texttt{eng/results/glove/results.csv} and \texttt{diff\_vs\_cosine.csv}, from \texttt{python run\_eval.py --n-stats 50000} \\
+\Cref{tab:e1,tab:verdicts,tab:prep,tab:robust}, \Cref{fig:forest} & \texttt{eng/results/glove/results.csv} and \texttt{diff\_vs\_cosine.csv}, from \texttt{python run\_eval.py -{}-n-stats 50000} \\
 \Cref{tab:equiv} & \texttt{eng/results/glove/equivalence\_check.csv} \\
-\Cref{tab:removal}, \Cref{fig:removal} & \texttt{eng/results/e3e5/removal.csv} and \texttt{removal\_geometry.csv}, from \texttt{python run\_e3e5.py --n-stats 50000} \\
+\Cref{tab:removal}, \Cref{fig:removal} & \texttt{eng/results/e3e5/removal.csv} and \texttt{removal\_geometry.csv}, from \texttt{python run\_e3e5.py -{}-n-stats 50000} \\
 \Cref{tab:gap,tab:decomp,tab:geometry,tab:normsweep} & \texttt{eng/results/e3e5/}: \texttt{gap.csv}, \texttt{gap\_decomposition.csv}, \texttt{geometry.csv}, \texttt{norm\_sweep.csv} \\
-\Cref{tab:sample}, 10K column & rerun with \texttt{--n-stats 10000 --out results/e3e5\_10k} \\
-\Cref{tab:hindi}, \Cref{fig:hindi} & \texttt{hn/FastText/hin\_rg63\_fasttext\_results.csv}, processed by \texttt{report/scripts/hindi\_from\_csv.py} \\
+\Cref{tab:sample}, 10K column & rerun with \texttt{-{}-n-stats 10000 -{}-out results/e3e5\_10k} \\
+\Cref{tab:hindi,tab:hindi-geometry,tab:hindi-removal}, \Cref{fig:hindi} & \texttt{hn/FastText/results/} and \texttt{hn/Word2Vec/results/} (\texttt{correlations.csv}, \texttt{geometry.csv}, \texttt{removal.csv}), from \texttt{hn/FastText/main.py} and \texttt{hn/Word2Vec/main.py}; model difference from \texttt{hn/comparison/model\_difference.csv} \\
+Hindi Kendall $\tau_b$ and norm sweep & \texttt{report/scripts/hindi\_from\_csv.py}, reading \texttt{pair\_scores.csv} of each model \\
 \bottomrule
 \end{tabular}
 \end{table}
