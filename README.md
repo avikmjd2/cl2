@@ -36,25 +36,26 @@ $$
 \mathbf{u}\cdot\mathbf{v} = \sum_{i=1}^{n} u_i v_i
 $$
 
-### Kullback–Leibler (KL) Divergence
+### Vector Spearman
+Spearman correlation between the coordinates of the two vectors, where $r(\cdot)$ ranks the coordinates and $\bar{r}$ is the mean rank:
 $$
-D_{KL}(P\,\|\,Q) = \sum_{i=1}^{n} p_i \log\frac{p_i}{q_i}
-$$
-
-where $P$ and $Q$ are probability distributions obtained from the embeddings, e.g. via softmax:
-
-$$
-p_i = \frac{e^{u_i}}{\sum_{j=1}^{n} e^{u_j}}, \qquad q_i = \frac{e^{v_i}}{\sum_{j=1}^{n} e^{v_j}}
+\rho_{vec}(\mathbf{u},\mathbf{v}) = \cos\big(r(\mathbf{u}) - \bar{r},\; r(\mathbf{v}) - \bar{r}\big)
 $$
 
-### Jensen–Shannon (JS) Divergence
-$$
-D_{JS}(P\,\|\,Q) = \frac{1}{2} D_{KL}(P\,\|\,M) + \frac{1}{2} D_{KL}(Q\,\|\,M), \qquad M = \frac{1}{2}(P + Q)
-$$
+KL and Jensen–Shannon divergence (on the softmax of the vectors) are not used: on these embeddings they rank word pairs the same way as Euclidean distance (rank correlation 0.999), so they are not separate measures.
 
 ## Vector Embeddings:
 
 ### FastText
 
-    pip install numpy scipy
-    python FastText/main.py --download
+    pip install numpy scipy pandas
+    python FastText/main.py --download # or python FastText/main.py (If already downloaded)
+
+## Word2Vec
+
+    python Word2Vec/convert_hf_checkpoint.py --download # once: gets the Hugging Face model and converts it
+    python Word2Vec/main.py
+
+## Comparison (run after both models)
+
+    python compare_models.py

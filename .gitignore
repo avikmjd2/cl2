@@ -1,1 +1,4 @@
 eng/data
+*.vec.gz
+hn/Dataset/word2vec-hindi/
+__pycache__/
