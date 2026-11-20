@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.1) (preloaded format=pdflatex 2026.3.4)  20 NOV 2026 22:42
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (MiKTeX 26.1) (preloaded format=pdflatex 2026.3.4)  20 NOV 2026 22:45
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -821,7 +821,7 @@ LaTeX Info: Redefining \labelcref on input line 2370.
 LaTeX Info: Redefining \labelcpageref on input line 2370.
 )
 ==> First Aid for cleveref.sty applied!
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 48
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 49
 .
 (C:\ApplicationU\Mikitex\tex/latex/lm\t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
@@ -832,24 +832,24 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 48.
-LaTeX Font Info:    ... okay on input line 48.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 49.
+LaTeX Font Info:    ... okay on input line 49.
 
 *geometry* driver: auto-detecting
 *geometry* detected driver: pdftex
@@ -914,60 +914,66 @@ Package caption Info: End \AtBeginDocument code.
 Package pgfplots notification 'compat/show suggested version=true': you might b
 enefit from \pgfplotsset{compat=1.18} (current compat level: 1.17).
 
-Package hyperref Info: Link coloring OFF on input line 48.
+Package hyperref Info: Link coloring OFF on input line 49.
 (main.out) (main.out)
 \@outlinefile=\write4
 \openout4 = `main.out'.
 
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 5
-0.
+1.
  (C:\ApplicationU\Mikitex\tex/latex/lm\ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 5
-0.
+1.
 
 (C:\ApplicationU\Mikitex\tex/latex/lm\omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-50.
+51.
 
 (C:\ApplicationU\Mikitex\tex/latex/lm\omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-50.
+51.
 
 (C:\ApplicationU\Mikitex\tex/latex/lm\omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 50.
+(Font)              <12> on input line 51.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 50.
+(Font)              <8> on input line 51.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 50.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 50.
+(Font)              <6> on input line 51.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 51.
 
 
 (C:\ApplicationU\Mikitex\tex/latex/amsfonts\umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 50.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 51.
 
 
 (C:\ApplicationU\Mikitex\tex/latex/amsfonts\umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 )
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 5
+1.
+
+(C:\ApplicationU\Mikitex\tex/latex/lm\t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 70.
+(Font)              <9> on input line 51.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 70.
+(Font)              <5> on input line 51.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 70.
+(Font)              <10> on input line 71.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <9> on input line 87.
+(Font)              <7> on input line 71.
  [1
 
 {C:/Users/Avik's Laptop/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Ap
@@ -975,51 +981,45 @@ plicationU/Mikitex/fonts/enc/dvips/lm/lm-ec.enc}{C:/ApplicationU/Mikitex/fonts/
 enc/dvips/lm/lm-mathit.enc}{C:/ApplicationU/Mikitex/fonts/enc/dvips/lm/lm-maths
 y.enc}{C:/ApplicationU/Mikitex/fonts/enc/dvips/lm/lm-rm.enc}]
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 1
-13.
+14.
 
 (C:\ApplicationU\Mikitex\tex/latex/lm\ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 1
-18.
-
-(C:\ApplicationU\Mikitex\tex/latex/lm\t1lmtt.fd
-File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)
 LaTeX Font Info:    Trying to load font information for T1+lmss on input line 1
-38.
+39.
 
 (C:\ApplicationU\Mikitex\tex/latex/lm\t1lmss.fd
 File: t1lmss.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) [2{C:/ApplicationU/Mikitex/fonts/enc/dvips/lm/lm-ts1.enc}{C:/ApplicationU/Mik
 itex/fonts/enc/dvips/lm/lm-mathex.enc}]
-<figures/diff_vs_cosine_ws353_glove6b_300d_rho.pdf, id=193, 875.67104pt x 338.8
+<figures/diff_vs_cosine_ws353_glove6b_300d_rho.pdf, id=195, 875.67104pt x 338.8
 6577pt>
 File: figures/diff_vs_cosine_ws353_glove6b_300d_rho.pdf Graphic file (type pdf)
 
 <use figures/diff_vs_cosine_ws353_glove6b_300d_rho.pdf>
 Package pdftex.def Info: figures/diff_vs_cosine_ws353_glove6b_300d_rho.pdf  use
-d on input line 190.
+d on input line 191.
 (pdftex.def)             Requested size: 483.69687pt x 187.17819pt.
  [3] [4 <./figures/diff_vs_cosine_ws353_glove6b_300d_rho.pdf>]
-<figures/removal_ws353.pdf, id=267, 1106.93506pt x 831.30551pt>
+<figures/removal_ws353.pdf, id=269, 1106.93506pt x 831.30551pt>
 File: figures/removal_ws353.pdf Graphic file (type pdf)
 <use figures/removal_ws353.pdf>
-Package pdftex.def Info: figures/removal_ws353.pdf  used on input line 234.
+Package pdftex.def Info: figures/removal_ws353.pdf  used on input line 235.
 (pdftex.def)             Requested size: 731.27191pt x 549.18341pt.
  [5]
 [6 <./figures/removal_ws353.pdf>] [7] [8] [9]
-Underfull \hbox (badness 10000) in paragraph at lines 473--473
+Underfull \hbox (badness 10000) in paragraph at lines 474--474
 []|\T1/lmr/m/n/9 Supported in
  []
 
 
-Underfull \hbox (badness 4608) in paragraph at lines 474--474
+Underfull \hbox (badness 4608) in paragraph at lines 475--475
 []|\T1/lmr/m/n/9 H3 Ge-om-e-try pre-dicts the gap
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 477--477
+Underfull \hbox (badness 10000) in paragraph at lines 478--478
 []|\T1/lmr/m/n/9 Not tested
  []
 
@@ -1028,100 +1028,100 @@ Underfull \hbox (badness 10000) in paragraph at lines 477--477
 ] [11] [12
 
 ]
-<figures/removal_simlex999.pdf, id=457, 1106.93506pt x 831.30551pt>
+<figures/removal_simlex999.pdf, id=458, 1106.93506pt x 831.30551pt>
 File: figures/removal_simlex999.pdf Graphic file (type pdf)
 <use figures/removal_simlex999.pdf>
-Package pdftex.def Info: figures/removal_simlex999.pdf  used on input line 676.
+Package pdftex.def Info: figures/removal_simlex999.pdf  used on input line 677.
 
 (pdftex.def)             Requested size: 483.69687pt x 363.2513pt.
  [13]
-<figures/scatter_gap_fixed_vs_geometry_ws353.pdf, id=466, 1222.56702pt x 556.67
+<figures/scatter_gap_fixed_vs_geometry_ws353.pdf, id=467, 1222.56702pt x 556.67
 947pt>
 File: figures/scatter_gap_fixed_vs_geometry_ws353.pdf Graphic file (type pdf)
 <use figures/scatter_gap_fixed_vs_geometry_ws353.pdf>
 Package pdftex.def Info: figures/scatter_gap_fixed_vs_geometry_ws353.pdf  used 
-on input line 683.
+on input line 684.
 (pdftex.def)             Requested size: 483.69687pt x 220.2385pt.
-<figures/scatter_gap_fixed_vs_geometry_simlex999.pdf, id=467, 1222.56702pt x 55
+<figures/scatter_gap_fixed_vs_geometry_simlex999.pdf, id=468, 1222.56702pt x 55
 6.67947pt>
 File: figures/scatter_gap_fixed_vs_geometry_simlex999.pdf Graphic file (type pd
 f)
 <use figures/scatter_gap_fixed_vs_geometry_simlex999.pdf>
 Package pdftex.def Info: figures/scatter_gap_fixed_vs_geometry_simlex999.pdf  u
-sed on input line 690.
+sed on input line 691.
 (pdftex.def)             Requested size: 483.69687pt x 220.2385pt.
  [14 <./figures/removal_simlex999.pdf> <./figures/scatter_gap_fixed_vs_geometry
 _ws353.pdf>]
-<figures/diff_vs_cosine_simlex999_glove6b_300d_rho.pdf, id=651, 875.67104pt x 3
+<figures/diff_vs_cosine_simlex999_glove6b_300d_rho.pdf, id=652, 875.67104pt x 3
 38.86577pt>
 File: figures/diff_vs_cosine_simlex999_glove6b_300d_rho.pdf Graphic file (type 
 pdf)
 <use figures/diff_vs_cosine_simlex999_glove6b_300d_rho.pdf>
 Package pdftex.def Info: figures/diff_vs_cosine_simlex999_glove6b_300d_rho.pdf 
- used on input line 696.
+ used on input line 697.
 (pdftex.def)             Requested size: 483.69687pt x 187.17819pt.
-<figures/sim_vs_rel_glove6b_300d_raw_rho.pdf, id=652, 514.32103pt x 398.68903pt
+<figures/sim_vs_rel_glove6b_300d_raw_rho.pdf, id=653, 514.32103pt x 398.68903pt
 >
 File: figures/sim_vs_rel_glove6b_300d_raw_rho.pdf Graphic file (type pdf)
 <use figures/sim_vs_rel_glove6b_300d_raw_rho.pdf>
 Package pdftex.def Info: figures/sim_vs_rel_glove6b_300d_raw_rho.pdf  used on i
-nput line 702.
+nput line 703.
 (pdftex.def)             Requested size: 362.77264pt x 281.21571pt.
  [15 <./figures/scatter_gap_fixed_vs_geometry_simlex999.pdf> <./figures/diff_vs
 _cosine_simlex999_glove6b_300d_rho.pdf>]
-<figures/norm_sweep_ws353_sim.pdf, id=782, 514.32103pt x 326.41902pt>
+<figures/norm_sweep_ws353_sim.pdf, id=783, 514.32103pt x 326.41902pt>
 File: figures/norm_sweep_ws353_sim.pdf Graphic file (type pdf)
 <use figures/norm_sweep_ws353_sim.pdf>
 Package pdftex.def Info: figures/norm_sweep_ws353_sim.pdf  used on input line 7
-09.
+10.
 (pdftex.def)             Requested size: 237.01411pt x 150.42352pt.
-<figures/norm_sweep_ws353_rel.pdf, id=783, 514.32103pt x 326.41902pt>
+<figures/norm_sweep_ws353_rel.pdf, id=784, 514.32103pt x 326.41902pt>
 File: figures/norm_sweep_ws353_rel.pdf Graphic file (type pdf)
 <use figures/norm_sweep_ws353_rel.pdf>
 Package pdftex.def Info: figures/norm_sweep_ws353_rel.pdf  used on input line 7
-13.
+14.
 (pdftex.def)             Requested size: 237.01411pt x 150.42352pt.
-<figures/heatmap_simlex999_rho.pdf, id=784, 1407.36018pt x 488.30382pt>
+<figures/heatmap_simlex999_rho.pdf, id=785, 1407.36018pt x 488.30382pt>
 File: figures/heatmap_simlex999_rho.pdf Graphic file (type pdf)
 <use figures/heatmap_simlex999_rho.pdf>
 Package pdftex.def Info: figures/heatmap_simlex999_rho.pdf  used on input line 
-721.
+722.
 (pdftex.def)             Requested size: 483.69687pt x 167.82422pt.
 
 [16 <./figures/sim_vs_rel_glove6b_300d_raw_rho.pdf> <./figures/norm_sweep_ws353
 _sim.pdf> <./figures/norm_sweep_ws353_rel.pdf>]
-<figures/heatmap_ws353_rho.pdf, id=952, 1407.34425pt x 488.30382pt>
+<figures/heatmap_ws353_rho.pdf, id=953, 1407.34425pt x 488.30382pt>
 File: figures/heatmap_ws353_rho.pdf Graphic file (type pdf)
 <use figures/heatmap_ws353_rho.pdf>
-Package pdftex.def Info: figures/heatmap_ws353_rho.pdf  used on input line 727.
+Package pdftex.def Info: figures/heatmap_ws353_rho.pdf  used on input line 728.
 
 (pdftex.def)             Requested size: 483.69687pt x 167.82422pt.
 
-Underfull \hbox (badness 10000) in paragraph at lines 745--746
+Underfull \hbox (badness 10000) in paragraph at lines 746--747
 []|\T1/lmtt/m/n/9 eng/results/e3e5/removal.csv \T1/lmr/m/n/9 and \T1/lmtt/m/n/9
  removal_geometry.csv\T1/lmr/m/n/9 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 746--747
+Underfull \hbox (badness 10000) in paragraph at lines 747--748
 []|\T1/lmtt/m/n/9 eng/results/e3e5/\T1/lmr/m/n/9 : \T1/lmtt/m/n/9 gap.csv\T1/lm
 r/m/n/9 , \T1/lmtt/m/n/9 gap_decomposition.csv\T1/lmr/m/n/9 ,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 748--749
+Underfull \hbox (badness 10000) in paragraph at lines 749--750
 []|\T1/lmtt/m/n/9 hn/FastText/results/ \T1/lmr/m/n/9 and \T1/lmtt/m/n/9 hn/Word
 2Vec/results/
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 748--749
+Underfull \hbox (badness 10000) in paragraph at lines 749--750
 \T1/lmr/m/n/9 (\T1/lmtt/m/n/9 correlations.csv\T1/lmr/m/n/9 , \T1/lmtt/m/n/9 ge
 ometry.csv\T1/lmr/m/n/9 , \T1/lmtt/m/n/9 removal.csv\T1/lmr/m/n/9 ), from
  []
 
 
-Underfull \hbox (badness 1939) in paragraph at lines 748--749
+Underfull \hbox (badness 1939) in paragraph at lines 749--750
 \T1/lmtt/m/n/9 hn/FastText/main.py \T1/lmr/m/n/9 and \T1/lmtt/m/n/9 hn/Word2Vec
 /main.py\T1/lmr/m/n/9 ; model dif-
  []
@@ -1163,9 +1163,9 @@ ApplicationU/Mikitex/fonts/type1/public/lm/lmsy9.pfb><C:/ApplicationU/Mikitex/f
 onts/type1/public/lm/lmtt10.pfb><C:/ApplicationU/Mikitex/fonts/type1/public/lm/
 lmtt9.pfb><C:/ApplicationU/Mikitex/fonts/type1/public/amsfonts/symbols/msbm10.p
 fb>
-Output written on main.pdf (17 pages, 932686 bytes).
+Output written on main.pdf (17 pages, 933389 bytes).
 PDF statistics:
- 1222 PDF objects out of 1440 (max. 8388607)
+ 1223 PDF objects out of 1440 (max. 8388607)
  101 named destinations out of 1000 (max. 500000)
  252 words of extra memory for PDF output out of 10000 (max. 10000000)
 
