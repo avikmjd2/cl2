@@ -10,16 +10,20 @@ It reads hn/<Model>/results/pair_scores.csv, where distances are stored as
 distances (larger = less similar), so they are negated here.
 
 Run from the repository root:
-    python report/scripts/hindi_from_csv.py
+    python report/scripts/hindi_from_csv.py                       # Hin-RG63
+    python report/scripts/hindi_from_csv.py --dataset hin_ws353   # Hindi WordSim-353
+Models whose results folder is missing are skipped.
 """
+import argparse
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 from scipy.stats import kendalltau, spearmanr
 
-MODELS = {"fastText cc.hi.300": Path("hn/FastText/results/pair_scores.csv"),
-          "word2vec (HF)": Path("hn/Word2Vec/results/pair_scores.csv")}
+MODELS = {"fastText cc.hi.300": Path("hn/FastText/results"),
+          "word2vec (HF)": Path("hn/Word2Vec/results"),
+          "GloVe (CFILT)": Path("hn/GloVe/results")}
 SIGN = {"cosine": 1, "dot": 1, "spearman_vec": 1, "euclidean": -1, "manhattan": -1}
 ALPHAS = (0.0, 0.2, 0.4, 0.6, 0.8, 1.0)
 N_BOOT = 2000
@@ -31,7 +35,16 @@ def ci(values):
 
 
 def main():
-    for label, path in MODELS.items():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--dataset", default="hin_rg63", help="hin_rg63 (default) or another dataset subfolder")
+    args = p.parse_args()
+    sub = [] if args.dataset == "hin_rg63" else [args.dataset]
+    print(f"Dataset: {args.dataset}")
+    for label, folder in MODELS.items():
+        path = folder.joinpath(*sub, "pair_scores.csv")
+        if not path.exists():
+            print(f"\n== {label}: no {path}, skipped")
+            continue
         h = pd.read_csv(path, encoding="utf-8-sig")
         human = h["human"].to_numpy()
         n = len(h)

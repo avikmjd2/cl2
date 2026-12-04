@@ -1,0 +1,38 @@
+{
+  "hin_rg63": {
+    "kind": "similarity",
+    "n_pairs": 63,
+    "n_original": "63",
+    "n_dropped_words": "0",
+    "n_duplicates": "0",
+    "n_clean": "63",
+    "source_scale": "(0.0, 4.0)"
+  },
+  "hin_ws353": {
+    "kind": "mixed",
+    "n_pairs": 234,
+    "n_original": "235",
+    "n_dropped_words": "0",
+    "n_duplicates": "1",
+    "n_clean": "234",
+    "source_scale": "(0.0, 10.0)"
+  },
+  "hin_ws353_sim": {
+    "kind": "similarity",
+    "n_pairs": 127,
+    "n_original": "127",
+    "n_dropped_words": "0",
+    "n_duplicates": "0",
+    "n_clean": "127",
+    "source_scale": "(0.0, 10.0)"
+  },
+  "hin_ws353_rel": {
+    "kind": "relatedness",
+    "n_pairs": 178,
+    "n_original": "179",
+    "n_dropped_words": "0",
+    "n_duplicates": "1",
+    "n_clean": "178",
+    "source_scale": "(0.0, 10.0)"
+  }
+}

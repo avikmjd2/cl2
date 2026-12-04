@@ -1,0 +1,35 @@
+Dataset: hin_ws353
+
+== fastText cc.hi.300 (235 pairs, 2000 resamples)
+Kendall tau-b with human ratings
+  cosine        tau_b=0.394  95% CI [0.322, 0.466]
+  dot           tau_b=0.234  95% CI [0.159, 0.307]
+  spearman_vec  tau_b=0.428  95% CI [0.359, 0.499]
+  euclidean     tau_b=0.063  95% CI [-0.025, 0.149]
+  manhattan     tau_b=0.063  95% CI [-0.026, 0.148]
+Norm sweep: rho of cos * (|u||v|)^alpha
+  alpha=0.0  rho=0.551  95% CI [0.455, 0.642]
+  alpha=0.2  rho=0.556  95% CI [0.462, 0.642]
+  alpha=0.4  rho=0.513  95% CI [0.418, 0.595]
+  alpha=0.6  rho=0.460  95% CI [0.363, 0.546]
+  alpha=0.8  rho=0.398  95% CI [0.293, 0.494]
+  alpha=1.0  rho=0.348  95% CI [0.242, 0.448]
+  norm product range 0.18 to 6.64; Spearman with human ratings 0.021
+
+== word2vec (HF) (235 pairs, 2000 resamples)
+Kendall tau-b with human ratings
+  cosine        tau_b=0.288  95% CI [0.207, 0.370]
+  dot           tau_b=0.328  95% CI [0.254, 0.394]
+  spearman_vec  tau_b=0.302  95% CI [0.223, 0.384]
+  euclidean     tau_b=0.120  95% CI [0.027, 0.211]
+  manhattan     tau_b=0.125  95% CI [0.033, 0.215]
+Norm sweep: rho of cos * (|u||v|)^alpha
+  alpha=0.0  rho=0.416  95% CI [0.303, 0.522]
+  alpha=0.2  rho=0.444  95% CI [0.334, 0.543]
+  alpha=0.4  rho=0.465  95% CI [0.358, 0.559]
+  alpha=0.6  rho=0.483  95% CI [0.377, 0.572]
+  alpha=0.8  rho=0.485  95% CI [0.380, 0.573]
+  alpha=1.0  rho=0.480  95% CI [0.377, 0.567]
+  norm product range 3.12 to 109.82; Spearman with human ratings 0.101
+
+== GloVe (CFILT): no hn\GloVe\results\hin_ws353\pair_scores.csv, skipped

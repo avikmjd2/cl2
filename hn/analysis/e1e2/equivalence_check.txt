@@ -1,0 +1,419 @@
+EQUIVALENCE CHECK: PASS  (tolerance 1e-06)
+
+           model       dataset             a                      b            expected  max_abs_diff  pass
+ fasttext_hi_50d      hin_rg63    cosine@raw    cosine_distance@raw               equal      0.000000  True
+ fasttext_hi_50d      hin_rg63    cosine@raw            angular@raw               equal      0.000000  True
+ fasttext_hi_50d      hin_rg63     cosine@l2     cosine_distance@l2               equal      0.000000  True
+ fasttext_hi_50d      hin_rg63     cosine@l2             angular@l2               equal      0.000000  True
+ fasttext_hi_50d      hin_rg63 cosine@center cosine_distance@center               equal      0.000000  True
+ fasttext_hi_50d      hin_rg63 cosine@center         angular@center               equal      0.000000  True
+ fasttext_hi_50d      hin_rg63   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+ fasttext_hi_50d      hin_rg63   cosine@abtt           angular@abtt               equal      0.000000  True
+ fasttext_hi_50d      hin_rg63     cosine@l2                 dot@l2               equal      0.000000  True
+ fasttext_hi_50d      hin_rg63     cosine@l2           euclidean@l2               equal      0.000000  True
+ fasttext_hi_50d      hin_rg63    cosine@raw              cosine@l2               equal      0.000000  True
+ fasttext_hi_50d      hin_rg63    cosine@raw            pearson@raw differs (info only)      0.023457  True
+ fasttext_hi_50d      hin_rg63    cosine@raw                dot@raw differs (info only)      0.101200  True
+ fasttext_hi_50d     hin_ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+ fasttext_hi_50d     hin_ws353    cosine@raw            angular@raw               equal      0.000000  True
+ fasttext_hi_50d     hin_ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+ fasttext_hi_50d     hin_ws353     cosine@l2             angular@l2               equal      0.000000  True
+ fasttext_hi_50d     hin_ws353 cosine@center cosine_distance@center               equal      0.000000  True
+ fasttext_hi_50d     hin_ws353 cosine@center         angular@center               equal      0.000000  True
+ fasttext_hi_50d     hin_ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+ fasttext_hi_50d     hin_ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+ fasttext_hi_50d     hin_ws353     cosine@l2                 dot@l2               equal      0.000000  True
+ fasttext_hi_50d     hin_ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+ fasttext_hi_50d     hin_ws353    cosine@raw              cosine@l2               equal      0.000000  True
+ fasttext_hi_50d     hin_ws353    cosine@raw            pearson@raw differs (info only)      0.010329  True
+ fasttext_hi_50d     hin_ws353    cosine@raw                dot@raw differs (info only)      0.248736  True
+ fasttext_hi_50d hin_ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_sim cosine@center         angular@center               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_sim    cosine@raw            pearson@raw differs (info only)      0.011377  True
+ fasttext_hi_50d hin_ws353_sim    cosine@raw                dot@raw differs (info only)      0.173961  True
+ fasttext_hi_50d hin_ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_rel cosine@center         angular@center               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+ fasttext_hi_50d hin_ws353_rel    cosine@raw            pearson@raw differs (info only)      0.006955  True
+ fasttext_hi_50d hin_ws353_rel    cosine@raw                dot@raw differs (info only)      0.377631  True
+fasttext_hi_100d      hin_rg63    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_hi_100d      hin_rg63    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_hi_100d      hin_rg63     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_hi_100d      hin_rg63     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_hi_100d      hin_rg63 cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_hi_100d      hin_rg63 cosine@center         angular@center               equal      0.000000  True
+fasttext_hi_100d      hin_rg63   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_hi_100d      hin_rg63   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_hi_100d      hin_rg63     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_hi_100d      hin_rg63     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_hi_100d      hin_rg63    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_hi_100d      hin_rg63    cosine@raw            pearson@raw differs (info only)      0.015990  True
+fasttext_hi_100d      hin_rg63    cosine@raw                dot@raw differs (info only)      0.099592  True
+fasttext_hi_100d     hin_ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_hi_100d     hin_ws353    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_hi_100d     hin_ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_hi_100d     hin_ws353     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_hi_100d     hin_ws353 cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_hi_100d     hin_ws353 cosine@center         angular@center               equal      0.000000  True
+fasttext_hi_100d     hin_ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_hi_100d     hin_ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_hi_100d     hin_ws353     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_hi_100d     hin_ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_hi_100d     hin_ws353    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_hi_100d     hin_ws353    cosine@raw            pearson@raw differs (info only)      0.010476  True
+fasttext_hi_100d     hin_ws353    cosine@raw                dot@raw differs (info only)      0.240108  True
+fasttext_hi_100d hin_ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_hi_100d hin_ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_hi_100d hin_ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_hi_100d hin_ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_hi_100d hin_ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_hi_100d hin_ws353_sim cosine@center         angular@center               equal      0.000000  True
+fasttext_hi_100d hin_ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_hi_100d hin_ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_hi_100d hin_ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_hi_100d hin_ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_hi_100d hin_ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_hi_100d hin_ws353_sim    cosine@raw            pearson@raw differs (info only)      0.015756  True
+fasttext_hi_100d hin_ws353_sim    cosine@raw                dot@raw differs (info only)      0.143893  True
+fasttext_hi_100d hin_ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_hi_100d hin_ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_hi_100d hin_ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_hi_100d hin_ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_hi_100d hin_ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_hi_100d hin_ws353_rel cosine@center         angular@center               equal      0.000000  True
+fasttext_hi_100d hin_ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_hi_100d hin_ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_hi_100d hin_ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_hi_100d hin_ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_hi_100d hin_ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_hi_100d hin_ws353_rel    cosine@raw            pearson@raw differs (info only)      0.010484  True
+fasttext_hi_100d hin_ws353_rel    cosine@raw                dot@raw differs (info only)      0.354963  True
+fasttext_hi_200d      hin_rg63    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_hi_200d      hin_rg63    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_hi_200d      hin_rg63     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_hi_200d      hin_rg63     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_hi_200d      hin_rg63 cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_hi_200d      hin_rg63 cosine@center         angular@center               equal      0.000000  True
+fasttext_hi_200d      hin_rg63   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_hi_200d      hin_rg63   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_hi_200d      hin_rg63     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_hi_200d      hin_rg63     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_hi_200d      hin_rg63    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_hi_200d      hin_rg63    cosine@raw            pearson@raw differs (info only)      0.002617  True
+fasttext_hi_200d      hin_rg63    cosine@raw                dot@raw differs (info only)      0.107755  True
+fasttext_hi_200d     hin_ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_hi_200d     hin_ws353    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_hi_200d     hin_ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_hi_200d     hin_ws353     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_hi_200d     hin_ws353 cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_hi_200d     hin_ws353 cosine@center         angular@center               equal      0.000000  True
+fasttext_hi_200d     hin_ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_hi_200d     hin_ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_hi_200d     hin_ws353     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_hi_200d     hin_ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_hi_200d     hin_ws353    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_hi_200d     hin_ws353    cosine@raw            pearson@raw differs (info only)      0.001789  True
+fasttext_hi_200d     hin_ws353    cosine@raw                dot@raw differs (info only)      0.217201  True
+fasttext_hi_200d hin_ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_hi_200d hin_ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_hi_200d hin_ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_hi_200d hin_ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_hi_200d hin_ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_hi_200d hin_ws353_sim cosine@center         angular@center               equal      0.000000  True
+fasttext_hi_200d hin_ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_hi_200d hin_ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_hi_200d hin_ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_hi_200d hin_ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_hi_200d hin_ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_hi_200d hin_ws353_sim    cosine@raw            pearson@raw differs (info only)      0.001064  True
+fasttext_hi_200d hin_ws353_sim    cosine@raw                dot@raw differs (info only)      0.116147  True
+fasttext_hi_200d hin_ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_hi_200d hin_ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_hi_200d hin_ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_hi_200d hin_ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_hi_200d hin_ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_hi_200d hin_ws353_rel cosine@center         angular@center               equal      0.000000  True
+fasttext_hi_200d hin_ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_hi_200d hin_ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_hi_200d hin_ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_hi_200d hin_ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_hi_200d hin_ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_hi_200d hin_ws353_rel    cosine@raw            pearson@raw differs (info only)      0.001663  True
+fasttext_hi_200d hin_ws353_rel    cosine@raw                dot@raw differs (info only)      0.324859  True
+fasttext_hi_300d      hin_rg63    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_hi_300d      hin_rg63    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_hi_300d      hin_rg63     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_hi_300d      hin_rg63     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_hi_300d      hin_rg63 cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_hi_300d      hin_rg63 cosine@center         angular@center               equal      0.000000  True
+fasttext_hi_300d      hin_rg63   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_hi_300d      hin_rg63   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_hi_300d      hin_rg63     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_hi_300d      hin_rg63     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_hi_300d      hin_rg63    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_hi_300d      hin_rg63    cosine@raw            pearson@raw differs (info only)      0.008237  True
+fasttext_hi_300d      hin_rg63    cosine@raw                dot@raw differs (info only)      0.114214  True
+fasttext_hi_300d     hin_ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_hi_300d     hin_ws353    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_hi_300d     hin_ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_hi_300d     hin_ws353     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_hi_300d     hin_ws353 cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_hi_300d     hin_ws353 cosine@center         angular@center               equal      0.000000  True
+fasttext_hi_300d     hin_ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_hi_300d     hin_ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_hi_300d     hin_ws353     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_hi_300d     hin_ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_hi_300d     hin_ws353    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_hi_300d     hin_ws353    cosine@raw            pearson@raw differs (info only)      0.000557  True
+fasttext_hi_300d     hin_ws353    cosine@raw                dot@raw differs (info only)      0.205597  True
+fasttext_hi_300d hin_ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_hi_300d hin_ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_hi_300d hin_ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_hi_300d hin_ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_hi_300d hin_ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_hi_300d hin_ws353_sim cosine@center         angular@center               equal      0.000000  True
+fasttext_hi_300d hin_ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_hi_300d hin_ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_hi_300d hin_ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_hi_300d hin_ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_hi_300d hin_ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_hi_300d hin_ws353_sim    cosine@raw            pearson@raw differs (info only)      0.002528  True
+fasttext_hi_300d hin_ws353_sim    cosine@raw                dot@raw differs (info only)      0.105385  True
+fasttext_hi_300d hin_ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_hi_300d hin_ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_hi_300d hin_ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_hi_300d hin_ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_hi_300d hin_ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_hi_300d hin_ws353_rel cosine@center         angular@center               equal      0.000000  True
+fasttext_hi_300d hin_ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_hi_300d hin_ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_hi_300d hin_ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_hi_300d hin_ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_hi_300d hin_ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_hi_300d hin_ws353_rel    cosine@raw            pearson@raw differs (info only)      0.001468  True
+fasttext_hi_300d hin_ws353_rel    cosine@raw                dot@raw differs (info only)      0.302572  True
+      w2v_hi_50d      hin_rg63    cosine@raw    cosine_distance@raw               equal      0.000000  True
+      w2v_hi_50d      hin_rg63    cosine@raw            angular@raw               equal      0.000000  True
+      w2v_hi_50d      hin_rg63     cosine@l2     cosine_distance@l2               equal      0.000000  True
+      w2v_hi_50d      hin_rg63     cosine@l2             angular@l2               equal      0.000000  True
+      w2v_hi_50d      hin_rg63 cosine@center cosine_distance@center               equal      0.000000  True
+      w2v_hi_50d      hin_rg63 cosine@center         angular@center               equal      0.000000  True
+      w2v_hi_50d      hin_rg63   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+      w2v_hi_50d      hin_rg63   cosine@abtt           angular@abtt               equal      0.000000  True
+      w2v_hi_50d      hin_rg63     cosine@l2                 dot@l2               equal      0.000000  True
+      w2v_hi_50d      hin_rg63     cosine@l2           euclidean@l2               equal      0.000000  True
+      w2v_hi_50d      hin_rg63    cosine@raw              cosine@l2               equal      0.000000  True
+      w2v_hi_50d      hin_rg63    cosine@raw            pearson@raw differs (info only)      0.009916  True
+      w2v_hi_50d      hin_rg63    cosine@raw                dot@raw differs (info only)      0.029412  True
+      w2v_hi_50d     hin_ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+      w2v_hi_50d     hin_ws353    cosine@raw            angular@raw               equal      0.000000  True
+      w2v_hi_50d     hin_ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+      w2v_hi_50d     hin_ws353     cosine@l2             angular@l2               equal      0.000000  True
+      w2v_hi_50d     hin_ws353 cosine@center cosine_distance@center               equal      0.000000  True
+      w2v_hi_50d     hin_ws353 cosine@center         angular@center               equal      0.000000  True
+      w2v_hi_50d     hin_ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+      w2v_hi_50d     hin_ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+      w2v_hi_50d     hin_ws353     cosine@l2                 dot@l2               equal      0.000000  True
+      w2v_hi_50d     hin_ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+      w2v_hi_50d     hin_ws353    cosine@raw              cosine@l2               equal      0.000000  True
+      w2v_hi_50d     hin_ws353    cosine@raw            pearson@raw differs (info only)      0.000779  True
+      w2v_hi_50d     hin_ws353    cosine@raw                dot@raw differs (info only)      0.028440  True
+      w2v_hi_50d hin_ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+      w2v_hi_50d hin_ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+      w2v_hi_50d hin_ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+      w2v_hi_50d hin_ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+      w2v_hi_50d hin_ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+      w2v_hi_50d hin_ws353_sim cosine@center         angular@center               equal      0.000000  True
+      w2v_hi_50d hin_ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+      w2v_hi_50d hin_ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+      w2v_hi_50d hin_ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+      w2v_hi_50d hin_ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+      w2v_hi_50d hin_ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+      w2v_hi_50d hin_ws353_sim    cosine@raw            pearson@raw differs (info only)      0.002383  True
+      w2v_hi_50d hin_ws353_sim    cosine@raw                dot@raw differs (info only)      0.055710  True
+      w2v_hi_50d hin_ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+      w2v_hi_50d hin_ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+      w2v_hi_50d hin_ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+      w2v_hi_50d hin_ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+      w2v_hi_50d hin_ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+      w2v_hi_50d hin_ws353_rel cosine@center         angular@center               equal      0.000000  True
+      w2v_hi_50d hin_ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+      w2v_hi_50d hin_ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+      w2v_hi_50d hin_ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+      w2v_hi_50d hin_ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+      w2v_hi_50d hin_ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+      w2v_hi_50d hin_ws353_rel    cosine@raw            pearson@raw differs (info only)      0.001450  True
+      w2v_hi_50d hin_ws353_rel    cosine@raw                dot@raw differs (info only)      0.001018  True
+     w2v_hi_100d      hin_rg63    cosine@raw    cosine_distance@raw               equal      0.000000  True
+     w2v_hi_100d      hin_rg63    cosine@raw            angular@raw               equal      0.000000  True
+     w2v_hi_100d      hin_rg63     cosine@l2     cosine_distance@l2               equal      0.000000  True
+     w2v_hi_100d      hin_rg63     cosine@l2             angular@l2               equal      0.000000  True
+     w2v_hi_100d      hin_rg63 cosine@center cosine_distance@center               equal      0.000000  True
+     w2v_hi_100d      hin_rg63 cosine@center         angular@center               equal      0.000000  True
+     w2v_hi_100d      hin_rg63   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+     w2v_hi_100d      hin_rg63   cosine@abtt           angular@abtt               equal      0.000000  True
+     w2v_hi_100d      hin_rg63     cosine@l2                 dot@l2               equal      0.000000  True
+     w2v_hi_100d      hin_rg63     cosine@l2           euclidean@l2               equal      0.000000  True
+     w2v_hi_100d      hin_rg63    cosine@raw              cosine@l2               equal      0.000000  True
+     w2v_hi_100d      hin_rg63    cosine@raw            pearson@raw differs (info only)      0.002059  True
+     w2v_hi_100d      hin_rg63    cosine@raw                dot@raw differs (info only)      0.019563  True
+     w2v_hi_100d     hin_ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+     w2v_hi_100d     hin_ws353    cosine@raw            angular@raw               equal      0.000000  True
+     w2v_hi_100d     hin_ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+     w2v_hi_100d     hin_ws353     cosine@l2             angular@l2               equal      0.000000  True
+     w2v_hi_100d     hin_ws353 cosine@center cosine_distance@center               equal      0.000000  True
+     w2v_hi_100d     hin_ws353 cosine@center         angular@center               equal      0.000000  True
+     w2v_hi_100d     hin_ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+     w2v_hi_100d     hin_ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+     w2v_hi_100d     hin_ws353     cosine@l2                 dot@l2               equal      0.000000  True
+     w2v_hi_100d     hin_ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+     w2v_hi_100d     hin_ws353    cosine@raw              cosine@l2               equal      0.000000  True
+     w2v_hi_100d     hin_ws353    cosine@raw            pearson@raw differs (info only)      0.000554  True
+     w2v_hi_100d     hin_ws353    cosine@raw                dot@raw differs (info only)      0.045576  True
+     w2v_hi_100d hin_ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+     w2v_hi_100d hin_ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+     w2v_hi_100d hin_ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+     w2v_hi_100d hin_ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+     w2v_hi_100d hin_ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+     w2v_hi_100d hin_ws353_sim cosine@center         angular@center               equal      0.000000  True
+     w2v_hi_100d hin_ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+     w2v_hi_100d hin_ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+     w2v_hi_100d hin_ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+     w2v_hi_100d hin_ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+     w2v_hi_100d hin_ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+     w2v_hi_100d hin_ws353_sim    cosine@raw            pearson@raw differs (info only)      0.003376  True
+     w2v_hi_100d hin_ws353_sim    cosine@raw                dot@raw differs (info only)      0.072430  True
+     w2v_hi_100d hin_ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+     w2v_hi_100d hin_ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+     w2v_hi_100d hin_ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+     w2v_hi_100d hin_ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+     w2v_hi_100d hin_ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+     w2v_hi_100d hin_ws353_rel cosine@center         angular@center               equal      0.000000  True
+     w2v_hi_100d hin_ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+     w2v_hi_100d hin_ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+     w2v_hi_100d hin_ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+     w2v_hi_100d hin_ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+     w2v_hi_100d hin_ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+     w2v_hi_100d hin_ws353_rel    cosine@raw            pearson@raw differs (info only)      0.000902  True
+     w2v_hi_100d hin_ws353_rel    cosine@raw                dot@raw differs (info only)      0.020514  True
+     w2v_hi_200d      hin_rg63    cosine@raw    cosine_distance@raw               equal      0.000000  True
+     w2v_hi_200d      hin_rg63    cosine@raw            angular@raw               equal      0.000000  True
+     w2v_hi_200d      hin_rg63     cosine@l2     cosine_distance@l2               equal      0.000000  True
+     w2v_hi_200d      hin_rg63     cosine@l2             angular@l2               equal      0.000000  True
+     w2v_hi_200d      hin_rg63 cosine@center cosine_distance@center               equal      0.000000  True
+     w2v_hi_200d      hin_rg63 cosine@center         angular@center               equal      0.000000  True
+     w2v_hi_200d      hin_rg63   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+     w2v_hi_200d      hin_rg63   cosine@abtt           angular@abtt               equal      0.000000  True
+     w2v_hi_200d      hin_rg63     cosine@l2                 dot@l2               equal      0.000000  True
+     w2v_hi_200d      hin_rg63     cosine@l2           euclidean@l2               equal      0.000000  True
+     w2v_hi_200d      hin_rg63    cosine@raw              cosine@l2               equal      0.000000  True
+     w2v_hi_200d      hin_rg63    cosine@raw            pearson@raw differs (info only)      0.005282  True
+     w2v_hi_200d      hin_rg63    cosine@raw                dot@raw differs (info only)      0.062473  True
+     w2v_hi_200d     hin_ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+     w2v_hi_200d     hin_ws353    cosine@raw            angular@raw               equal      0.000000  True
+     w2v_hi_200d     hin_ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+     w2v_hi_200d     hin_ws353     cosine@l2             angular@l2               equal      0.000000  True
+     w2v_hi_200d     hin_ws353 cosine@center cosine_distance@center               equal      0.000000  True
+     w2v_hi_200d     hin_ws353 cosine@center         angular@center               equal      0.000000  True
+     w2v_hi_200d     hin_ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+     w2v_hi_200d     hin_ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+     w2v_hi_200d     hin_ws353     cosine@l2                 dot@l2               equal      0.000000  True
+     w2v_hi_200d     hin_ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+     w2v_hi_200d     hin_ws353    cosine@raw              cosine@l2               equal      0.000000  True
+     w2v_hi_200d     hin_ws353    cosine@raw            pearson@raw differs (info only)      0.001420  True
+     w2v_hi_200d     hin_ws353    cosine@raw                dot@raw differs (info only)      0.053649  True
+     w2v_hi_200d hin_ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+     w2v_hi_200d hin_ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+     w2v_hi_200d hin_ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+     w2v_hi_200d hin_ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+     w2v_hi_200d hin_ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+     w2v_hi_200d hin_ws353_sim cosine@center         angular@center               equal      0.000000  True
+     w2v_hi_200d hin_ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+     w2v_hi_200d hin_ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+     w2v_hi_200d hin_ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+     w2v_hi_200d hin_ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+     w2v_hi_200d hin_ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+     w2v_hi_200d hin_ws353_sim    cosine@raw            pearson@raw differs (info only)      0.002412  True
+     w2v_hi_200d hin_ws353_sim    cosine@raw                dot@raw differs (info only)      0.093755  True
+     w2v_hi_200d hin_ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+     w2v_hi_200d hin_ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+     w2v_hi_200d hin_ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+     w2v_hi_200d hin_ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+     w2v_hi_200d hin_ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+     w2v_hi_200d hin_ws353_rel cosine@center         angular@center               equal      0.000000  True
+     w2v_hi_200d hin_ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+     w2v_hi_200d hin_ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+     w2v_hi_200d hin_ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+     w2v_hi_200d hin_ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+     w2v_hi_200d hin_ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+     w2v_hi_200d hin_ws353_rel    cosine@raw            pearson@raw differs (info only)      0.001508  True
+     w2v_hi_200d hin_ws353_rel    cosine@raw                dot@raw differs (info only)      0.024316  True
+     w2v_hi_300d      hin_rg63    cosine@raw    cosine_distance@raw               equal      0.000000  True
+     w2v_hi_300d      hin_rg63    cosine@raw            angular@raw               equal      0.000000  True
+     w2v_hi_300d      hin_rg63     cosine@l2     cosine_distance@l2               equal      0.000000  True
+     w2v_hi_300d      hin_rg63     cosine@l2             angular@l2               equal      0.000000  True
+     w2v_hi_300d      hin_rg63 cosine@center cosine_distance@center               equal      0.000000  True
+     w2v_hi_300d      hin_rg63 cosine@center         angular@center               equal      0.000000  True
+     w2v_hi_300d      hin_rg63   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+     w2v_hi_300d      hin_rg63   cosine@abtt           angular@abtt               equal      0.000000  True
+     w2v_hi_300d      hin_rg63     cosine@l2                 dot@l2               equal      0.000000  True
+     w2v_hi_300d      hin_rg63     cosine@l2           euclidean@l2               equal      0.000000  True
+     w2v_hi_300d      hin_rg63    cosine@raw              cosine@l2               equal      0.000000  True
+     w2v_hi_300d      hin_rg63    cosine@raw            pearson@raw differs (info only)      0.001273  True
+     w2v_hi_300d      hin_rg63    cosine@raw                dot@raw differs (info only)      0.056158  True
+     w2v_hi_300d     hin_ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+     w2v_hi_300d     hin_ws353    cosine@raw            angular@raw               equal      0.000000  True
+     w2v_hi_300d     hin_ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+     w2v_hi_300d     hin_ws353     cosine@l2             angular@l2               equal      0.000000  True
+     w2v_hi_300d     hin_ws353 cosine@center cosine_distance@center               equal      0.000000  True
+     w2v_hi_300d     hin_ws353 cosine@center         angular@center               equal      0.000000  True
+     w2v_hi_300d     hin_ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+     w2v_hi_300d     hin_ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+     w2v_hi_300d     hin_ws353     cosine@l2                 dot@l2               equal      0.000000  True
+     w2v_hi_300d     hin_ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+     w2v_hi_300d     hin_ws353    cosine@raw              cosine@l2               equal      0.000000  True
+     w2v_hi_300d     hin_ws353    cosine@raw            pearson@raw differs (info only)      0.001165  True
+     w2v_hi_300d     hin_ws353    cosine@raw                dot@raw differs (info only)      0.067944  True
+     w2v_hi_300d hin_ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+     w2v_hi_300d hin_ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+     w2v_hi_300d hin_ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+     w2v_hi_300d hin_ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+     w2v_hi_300d hin_ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+     w2v_hi_300d hin_ws353_sim cosine@center         angular@center               equal      0.000000  True
+     w2v_hi_300d hin_ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+     w2v_hi_300d hin_ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+     w2v_hi_300d hin_ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+     w2v_hi_300d hin_ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+     w2v_hi_300d hin_ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+     w2v_hi_300d hin_ws353_sim    cosine@raw            pearson@raw differs (info only)      0.000973  True
+     w2v_hi_300d hin_ws353_sim    cosine@raw                dot@raw differs (info only)      0.115115  True
+     w2v_hi_300d hin_ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+     w2v_hi_300d hin_ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+     w2v_hi_300d hin_ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+     w2v_hi_300d hin_ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+     w2v_hi_300d hin_ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+     w2v_hi_300d hin_ws353_rel cosine@center         angular@center               equal      0.000000  True
+     w2v_hi_300d hin_ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+     w2v_hi_300d hin_ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+     w2v_hi_300d hin_ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+     w2v_hi_300d hin_ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+     w2v_hi_300d hin_ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+     w2v_hi_300d hin_ws353_rel    cosine@raw            pearson@raw differs (info only)      0.000673  True
+     w2v_hi_300d hin_ws353_rel    cosine@raw                dot@raw differs (info only)      0.032096  True
