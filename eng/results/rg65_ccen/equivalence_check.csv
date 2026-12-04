@@ -1,0 +1,14 @@
+model,dataset,a,b,expected,max_abs_diff,pass
+fasttext_cc_en_300,rg65,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@raw,angular@raw,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@l2,angular@l2,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@center,angular@center,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@l2,dot@l2,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@raw,pearson@raw,differs (info only),0.0028901787752894093,True
+fasttext_cc_en_300,rg65,cosine@raw,dot@raw,differs (info only),0.18074329949395718,True

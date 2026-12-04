@@ -15,6 +15,13 @@ GEOMETRY_METRICS = (
     "pc1_share",
     "top10_share",
     "pc1_share_uncentered",
+    # Coordinate-level ("rogue dimension", Timkey & van Schijndel 2021). Added after the RG-65 check showed
+    # that the fastText models have a larger pc1_share_x_d than GloVe but no rank advantage, so these are
+    # exploratory, not pre-registered. Vector Spearman ranks coordinates, so what should matter is whether a
+    # few individual coordinates dominate, not whether one direction (spread over many coordinates) does.
+    "rogue_cc_top1",
+    "coord_share_x_d",
+    "pc1_ipr_x_d",
 )
 DIMENSION_ADJUSTED = ("pc1_share_x_d", "top10_share_x_d", "eff_rank_ratio", "mean_rand_cos")
 PRIMARY_METRIC = "pc1_share_x_d"
@@ -31,13 +38,18 @@ def random_pairs(n, n_pairs, seed):
 def geometry_stats(X, n_pairs=20000, seed=0, top=10):
     X = np.asarray(X, dtype=np.float64)
     centered = X - X.mean(axis=0)
-    var_c = np.linalg.svd(centered, compute_uv=False) ** 2
+    _, sing, vt = np.linalg.svd(centered, full_matrices=False)
+    var_c = sing ** 2
     var_u = np.linalg.svd(X, compute_uv=False) ** 2
     norms = np.linalg.norm(X, axis=1)
     unit = X / np.maximum(norms, 1e-12)[:, None]
     a, b = random_pairs(len(X), n_pairs, seed)
-    cos = np.einsum("ij,ij->i", unit[a], unit[b])
+    contrib = unit[a] * unit[b]                  # per-coordinate terms of cosine, one row per random pair
+    cos = contrib.sum(axis=1)
+    cc = contrib.mean(axis=0)                    # Timkey's CC_i: coordinate i's share of the expected cosine
     dim = X.shape[1]
+    coord_energy = (unit ** 2).mean(axis=0)      # sums to 1 over coordinates
+    v1 = vt[0]
     share = var_c / var_c.sum()
     pc1 = float(share[0])
     topk = float(share[:top].sum())
@@ -52,6 +64,10 @@ def geometry_stats(X, n_pairs=20000, seed=0, top=10):
         "top10_share": topk,
         "pc1_share_uncentered": float(var_u[0] / var_u.sum()),
         "mean_rand_cos": float(cos.mean()),
+        "rogue_cc_top1": float(np.abs(cc).max()),           # largest single-coordinate contribution to E[cos]
+        "rogue_cc_top1_dim": int(np.abs(cc).argmax()),
+        "coord_share_x_d": float(coord_energy.max() * dim),  # 1 = every coordinate carries equal length
+        "pc1_ipr_x_d": float((v1 ** 4).sum() * dim),         # 1 = top PC spread over all coordinates, dim = on one
         "mean_rand_cos_sd": float(cos.std()),
         "mean_norm": float(norms.mean()),
         "norm_cv": float(norms.std() / max(norms.mean(), 1e-12)),

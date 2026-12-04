@@ -1,0 +1,2 @@
+model,dataset,n_total,n_covered,missing_words
+fasttext_cc_en_300,rg65,65,65,

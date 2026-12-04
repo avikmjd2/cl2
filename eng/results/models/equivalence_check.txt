@@ -1,0 +1,393 @@
+EQUIVALENCE CHECK: PASS  (tolerance 1e-06)
+
+                      model   dataset             a                      b            expected  max_abs_diff  pass
+               glove6b_300d simlex999    cosine@raw    cosine_distance@raw               equal      0.000000  True
+               glove6b_300d simlex999    cosine@raw            angular@raw               equal      0.000000  True
+               glove6b_300d simlex999     cosine@l2     cosine_distance@l2               equal      0.000000  True
+               glove6b_300d simlex999     cosine@l2             angular@l2               equal      0.000000  True
+               glove6b_300d simlex999 cosine@center cosine_distance@center               equal      0.000000  True
+               glove6b_300d simlex999 cosine@center         angular@center               equal      0.000000  True
+               glove6b_300d simlex999   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+               glove6b_300d simlex999   cosine@abtt           angular@abtt               equal      0.000000  True
+               glove6b_300d simlex999     cosine@l2                 dot@l2               equal      0.000000  True
+               glove6b_300d simlex999     cosine@l2           euclidean@l2               equal      0.000000  True
+               glove6b_300d simlex999    cosine@raw              cosine@l2               equal      0.000000  True
+               glove6b_300d simlex999    cosine@raw            pearson@raw differs (info only)      0.000367  True
+               glove6b_300d simlex999    cosine@raw                dot@raw differs (info only)      0.011982  True
+               glove6b_300d     ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+               glove6b_300d     ws353    cosine@raw            angular@raw               equal      0.000000  True
+               glove6b_300d     ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+               glove6b_300d     ws353     cosine@l2             angular@l2               equal      0.000000  True
+               glove6b_300d     ws353 cosine@center cosine_distance@center               equal      0.000000  True
+               glove6b_300d     ws353 cosine@center         angular@center               equal      0.000000  True
+               glove6b_300d     ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+               glove6b_300d     ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+               glove6b_300d     ws353     cosine@l2                 dot@l2               equal      0.000000  True
+               glove6b_300d     ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+               glove6b_300d     ws353    cosine@raw              cosine@l2               equal      0.000000  True
+               glove6b_300d     ws353    cosine@raw            pearson@raw differs (info only)      0.000432  True
+               glove6b_300d     ws353    cosine@raw                dot@raw differs (info only)      0.007894  True
+               glove6b_300d ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+               glove6b_300d ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+               glove6b_300d ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+               glove6b_300d ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+               glove6b_300d ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+               glove6b_300d ws353_sim cosine@center         angular@center               equal      0.000000  True
+               glove6b_300d ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+               glove6b_300d ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+               glove6b_300d ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+               glove6b_300d ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+               glove6b_300d ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+               glove6b_300d ws353_sim    cosine@raw            pearson@raw differs (info only)      0.000586  True
+               glove6b_300d ws353_sim    cosine@raw                dot@raw differs (info only)      0.009186  True
+               glove6b_300d ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+               glove6b_300d ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+               glove6b_300d ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+               glove6b_300d ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+               glove6b_300d ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+               glove6b_300d ws353_rel cosine@center         angular@center               equal      0.000000  True
+               glove6b_300d ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+               glove6b_300d ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+               glove6b_300d ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+               glove6b_300d ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+               glove6b_300d ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+               glove6b_300d ws353_rel    cosine@raw            pearson@raw differs (info only)      0.000830  True
+               glove6b_300d ws353_rel    cosine@raw                dot@raw differs (info only)      0.027582  True
+               glove6b_300d      rg65    cosine@raw    cosine_distance@raw               equal      0.000000  True
+               glove6b_300d      rg65    cosine@raw            angular@raw               equal      0.000000  True
+               glove6b_300d      rg65     cosine@l2     cosine_distance@l2               equal      0.000000  True
+               glove6b_300d      rg65     cosine@l2             angular@l2               equal      0.000000  True
+               glove6b_300d      rg65 cosine@center cosine_distance@center               equal      0.000000  True
+               glove6b_300d      rg65 cosine@center         angular@center               equal      0.000000  True
+               glove6b_300d      rg65   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+               glove6b_300d      rg65   cosine@abtt           angular@abtt               equal      0.000000  True
+               glove6b_300d      rg65     cosine@l2                 dot@l2               equal      0.000000  True
+               glove6b_300d      rg65     cosine@l2           euclidean@l2               equal      0.000000  True
+               glove6b_300d      rg65    cosine@raw              cosine@l2               equal      0.000000  True
+               glove6b_300d      rg65    cosine@raw            pearson@raw differs (info only)      0.002880  True
+               glove6b_300d      rg65    cosine@raw                dot@raw differs (info only)      0.025048  True
+         fasttext_cc_en_300 simlex999    cosine@raw    cosine_distance@raw               equal      0.000000  True
+         fasttext_cc_en_300 simlex999    cosine@raw            angular@raw               equal      0.000000  True
+         fasttext_cc_en_300 simlex999     cosine@l2     cosine_distance@l2               equal      0.000000  True
+         fasttext_cc_en_300 simlex999     cosine@l2             angular@l2               equal      0.000000  True
+         fasttext_cc_en_300 simlex999 cosine@center cosine_distance@center               equal      0.000000  True
+         fasttext_cc_en_300 simlex999 cosine@center         angular@center               equal      0.000000  True
+         fasttext_cc_en_300 simlex999   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+         fasttext_cc_en_300 simlex999   cosine@abtt           angular@abtt               equal      0.000000  True
+         fasttext_cc_en_300 simlex999     cosine@l2                 dot@l2               equal      0.000000  True
+         fasttext_cc_en_300 simlex999     cosine@l2           euclidean@l2               equal      0.000000  True
+         fasttext_cc_en_300 simlex999    cosine@raw              cosine@l2               equal      0.000000  True
+         fasttext_cc_en_300 simlex999    cosine@raw            pearson@raw differs (info only)      0.000186  True
+         fasttext_cc_en_300 simlex999    cosine@raw                dot@raw differs (info only)      0.308353  True
+         fasttext_cc_en_300     ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+         fasttext_cc_en_300     ws353    cosine@raw            angular@raw               equal      0.000000  True
+         fasttext_cc_en_300     ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+         fasttext_cc_en_300     ws353     cosine@l2             angular@l2               equal      0.000000  True
+         fasttext_cc_en_300     ws353 cosine@center cosine_distance@center               equal      0.000000  True
+         fasttext_cc_en_300     ws353 cosine@center         angular@center               equal      0.000000  True
+         fasttext_cc_en_300     ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+         fasttext_cc_en_300     ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+         fasttext_cc_en_300     ws353     cosine@l2                 dot@l2               equal      0.000000  True
+         fasttext_cc_en_300     ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+         fasttext_cc_en_300     ws353    cosine@raw              cosine@l2               equal      0.000000  True
+         fasttext_cc_en_300     ws353    cosine@raw            pearson@raw differs (info only)      0.000359  True
+         fasttext_cc_en_300     ws353    cosine@raw                dot@raw differs (info only)      0.114348  True
+         fasttext_cc_en_300 ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+         fasttext_cc_en_300 ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+         fasttext_cc_en_300 ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+         fasttext_cc_en_300 ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+         fasttext_cc_en_300 ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+         fasttext_cc_en_300 ws353_sim cosine@center         angular@center               equal      0.000000  True
+         fasttext_cc_en_300 ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+         fasttext_cc_en_300 ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+         fasttext_cc_en_300 ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+         fasttext_cc_en_300 ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+         fasttext_cc_en_300 ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+         fasttext_cc_en_300 ws353_sim    cosine@raw            pearson@raw differs (info only)      0.001270  True
+         fasttext_cc_en_300 ws353_sim    cosine@raw                dot@raw differs (info only)      0.100336  True
+         fasttext_cc_en_300 ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+         fasttext_cc_en_300 ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+         fasttext_cc_en_300 ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+         fasttext_cc_en_300 ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+         fasttext_cc_en_300 ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+         fasttext_cc_en_300 ws353_rel cosine@center         angular@center               equal      0.000000  True
+         fasttext_cc_en_300 ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+         fasttext_cc_en_300 ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+         fasttext_cc_en_300 ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+         fasttext_cc_en_300 ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+         fasttext_cc_en_300 ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+         fasttext_cc_en_300 ws353_rel    cosine@raw            pearson@raw differs (info only)      0.000505  True
+         fasttext_cc_en_300 ws353_rel    cosine@raw                dot@raw differs (info only)      0.189256  True
+         fasttext_cc_en_300      rg65    cosine@raw    cosine_distance@raw               equal      0.000000  True
+         fasttext_cc_en_300      rg65    cosine@raw            angular@raw               equal      0.000000  True
+         fasttext_cc_en_300      rg65     cosine@l2     cosine_distance@l2               equal      0.000000  True
+         fasttext_cc_en_300      rg65     cosine@l2             angular@l2               equal      0.000000  True
+         fasttext_cc_en_300      rg65 cosine@center cosine_distance@center               equal      0.000000  True
+         fasttext_cc_en_300      rg65 cosine@center         angular@center               equal      0.000000  True
+         fasttext_cc_en_300      rg65   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+         fasttext_cc_en_300      rg65   cosine@abtt           angular@abtt               equal      0.000000  True
+         fasttext_cc_en_300      rg65     cosine@l2                 dot@l2               equal      0.000000  True
+         fasttext_cc_en_300      rg65     cosine@l2           euclidean@l2               equal      0.000000  True
+         fasttext_cc_en_300      rg65    cosine@raw              cosine@l2               equal      0.000000  True
+         fasttext_cc_en_300      rg65    cosine@raw            pearson@raw differs (info only)      0.002890  True
+         fasttext_cc_en_300      rg65    cosine@raw                dot@raw differs (info only)      0.180743  True
+             glove840b_300d simlex999    cosine@raw    cosine_distance@raw               equal      0.000000  True
+             glove840b_300d simlex999    cosine@raw            angular@raw               equal      0.000000  True
+             glove840b_300d simlex999     cosine@l2     cosine_distance@l2               equal      0.000000  True
+             glove840b_300d simlex999     cosine@l2             angular@l2               equal      0.000000  True
+             glove840b_300d simlex999 cosine@center cosine_distance@center               equal      0.000000  True
+             glove840b_300d simlex999 cosine@center         angular@center               equal      0.000000  True
+             glove840b_300d simlex999   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+             glove840b_300d simlex999   cosine@abtt           angular@abtt               equal      0.000000  True
+             glove840b_300d simlex999     cosine@l2                 dot@l2               equal      0.000000  True
+             glove840b_300d simlex999     cosine@l2           euclidean@l2               equal      0.000000  True
+             glove840b_300d simlex999    cosine@raw              cosine@l2               equal      0.000000  True
+             glove840b_300d simlex999    cosine@raw            pearson@raw differs (info only)      0.000288  True
+             glove840b_300d simlex999    cosine@raw                dot@raw differs (info only)      0.009827  True
+             glove840b_300d     ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+             glove840b_300d     ws353    cosine@raw            angular@raw               equal      0.000000  True
+             glove840b_300d     ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+             glove840b_300d     ws353     cosine@l2             angular@l2               equal      0.000000  True
+             glove840b_300d     ws353 cosine@center cosine_distance@center               equal      0.000000  True
+             glove840b_300d     ws353 cosine@center         angular@center               equal      0.000000  True
+             glove840b_300d     ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+             glove840b_300d     ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+             glove840b_300d     ws353     cosine@l2                 dot@l2               equal      0.000000  True
+             glove840b_300d     ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+             glove840b_300d     ws353    cosine@raw              cosine@l2               equal      0.000000  True
+             glove840b_300d     ws353    cosine@raw            pearson@raw differs (info only)      0.000707  True
+             glove840b_300d     ws353    cosine@raw                dot@raw differs (info only)      0.028045  True
+             glove840b_300d ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+             glove840b_300d ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+             glove840b_300d ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+             glove840b_300d ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+             glove840b_300d ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+             glove840b_300d ws353_sim cosine@center         angular@center               equal      0.000000  True
+             glove840b_300d ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+             glove840b_300d ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+             glove840b_300d ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+             glove840b_300d ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+             glove840b_300d ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+             glove840b_300d ws353_sim    cosine@raw            pearson@raw differs (info only)      0.001767  True
+             glove840b_300d ws353_sim    cosine@raw                dot@raw differs (info only)      0.007720  True
+             glove840b_300d ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+             glove840b_300d ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+             glove840b_300d ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+             glove840b_300d ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+             glove840b_300d ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+             glove840b_300d ws353_rel cosine@center         angular@center               equal      0.000000  True
+             glove840b_300d ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+             glove840b_300d ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+             glove840b_300d ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+             glove840b_300d ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+             glove840b_300d ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+             glove840b_300d ws353_rel    cosine@raw            pearson@raw differs (info only)      0.000702  True
+             glove840b_300d ws353_rel    cosine@raw                dot@raw differs (info only)      0.064809  True
+             glove840b_300d      rg65    cosine@raw    cosine_distance@raw               equal      0.000000  True
+             glove840b_300d      rg65    cosine@raw            angular@raw               equal      0.000000  True
+             glove840b_300d      rg65     cosine@l2     cosine_distance@l2               equal      0.000000  True
+             glove840b_300d      rg65     cosine@l2             angular@l2               equal      0.000000  True
+             glove840b_300d      rg65 cosine@center cosine_distance@center               equal      0.000000  True
+             glove840b_300d      rg65 cosine@center         angular@center               equal      0.000000  True
+             glove840b_300d      rg65   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+             glove840b_300d      rg65   cosine@abtt           angular@abtt               equal      0.000000  True
+             glove840b_300d      rg65     cosine@l2                 dot@l2               equal      0.000000  True
+             glove840b_300d      rg65     cosine@l2           euclidean@l2               equal      0.000000  True
+             glove840b_300d      rg65    cosine@raw              cosine@l2               equal      0.000000  True
+             glove840b_300d      rg65    cosine@raw            pearson@raw differs (info only)      0.001927  True
+             glove840b_300d      rg65    cosine@raw                dot@raw differs (info only)      0.024085  True
+        word2vec_gnews_300d simlex999    cosine@raw    cosine_distance@raw               equal      0.000000  True
+        word2vec_gnews_300d simlex999    cosine@raw            angular@raw               equal      0.000000  True
+        word2vec_gnews_300d simlex999     cosine@l2     cosine_distance@l2               equal      0.000000  True
+        word2vec_gnews_300d simlex999     cosine@l2             angular@l2               equal      0.000000  True
+        word2vec_gnews_300d simlex999 cosine@center cosine_distance@center               equal      0.000000  True
+        word2vec_gnews_300d simlex999 cosine@center         angular@center               equal      0.000000  True
+        word2vec_gnews_300d simlex999   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+        word2vec_gnews_300d simlex999   cosine@abtt           angular@abtt               equal      0.000000  True
+        word2vec_gnews_300d simlex999     cosine@l2                 dot@l2               equal      0.000000  True
+        word2vec_gnews_300d simlex999     cosine@l2           euclidean@l2               equal      0.000000  True
+        word2vec_gnews_300d simlex999    cosine@raw              cosine@l2               equal      0.000000  True
+        word2vec_gnews_300d simlex999    cosine@raw            pearson@raw differs (info only)      0.000588  True
+        word2vec_gnews_300d simlex999    cosine@raw                dot@raw differs (info only)      0.002276  True
+        word2vec_gnews_300d     ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+        word2vec_gnews_300d     ws353    cosine@raw            angular@raw               equal      0.000000  True
+        word2vec_gnews_300d     ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+        word2vec_gnews_300d     ws353     cosine@l2             angular@l2               equal      0.000000  True
+        word2vec_gnews_300d     ws353 cosine@center cosine_distance@center               equal      0.000000  True
+        word2vec_gnews_300d     ws353 cosine@center         angular@center               equal      0.000000  True
+        word2vec_gnews_300d     ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+        word2vec_gnews_300d     ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+        word2vec_gnews_300d     ws353     cosine@l2                 dot@l2               equal      0.000000  True
+        word2vec_gnews_300d     ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+        word2vec_gnews_300d     ws353    cosine@raw              cosine@l2               equal      0.000000  True
+        word2vec_gnews_300d     ws353    cosine@raw            pearson@raw differs (info only)      0.001500  True
+        word2vec_gnews_300d     ws353    cosine@raw                dot@raw differs (info only)      0.006212  True
+        word2vec_gnews_300d ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+        word2vec_gnews_300d ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+        word2vec_gnews_300d ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+        word2vec_gnews_300d ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+        word2vec_gnews_300d ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+        word2vec_gnews_300d ws353_sim cosine@center         angular@center               equal      0.000000  True
+        word2vec_gnews_300d ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+        word2vec_gnews_300d ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+        word2vec_gnews_300d ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+        word2vec_gnews_300d ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+        word2vec_gnews_300d ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+        word2vec_gnews_300d ws353_sim    cosine@raw            pearson@raw differs (info only)      0.001759  True
+        word2vec_gnews_300d ws353_sim    cosine@raw                dot@raw differs (info only)      0.008404  True
+        word2vec_gnews_300d ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+        word2vec_gnews_300d ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+        word2vec_gnews_300d ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+        word2vec_gnews_300d ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+        word2vec_gnews_300d ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+        word2vec_gnews_300d ws353_rel cosine@center         angular@center               equal      0.000000  True
+        word2vec_gnews_300d ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+        word2vec_gnews_300d ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+        word2vec_gnews_300d ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+        word2vec_gnews_300d ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+        word2vec_gnews_300d ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+        word2vec_gnews_300d ws353_rel    cosine@raw            pearson@raw differs (info only)      0.001560  True
+        word2vec_gnews_300d ws353_rel    cosine@raw                dot@raw differs (info only)      0.004598  True
+        word2vec_gnews_300d      rg65    cosine@raw    cosine_distance@raw               equal      0.000000  True
+        word2vec_gnews_300d      rg65    cosine@raw            angular@raw               equal      0.000000  True
+        word2vec_gnews_300d      rg65     cosine@l2     cosine_distance@l2               equal      0.000000  True
+        word2vec_gnews_300d      rg65     cosine@l2             angular@l2               equal      0.000000  True
+        word2vec_gnews_300d      rg65 cosine@center cosine_distance@center               equal      0.000000  True
+        word2vec_gnews_300d      rg65 cosine@center         angular@center               equal      0.000000  True
+        word2vec_gnews_300d      rg65   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+        word2vec_gnews_300d      rg65   cosine@abtt           angular@abtt               equal      0.000000  True
+        word2vec_gnews_300d      rg65     cosine@l2                 dot@l2               equal      0.000000  True
+        word2vec_gnews_300d      rg65     cosine@l2           euclidean@l2               equal      0.000000  True
+        word2vec_gnews_300d      rg65    cosine@raw              cosine@l2               equal      0.000000  True
+        word2vec_gnews_300d      rg65    cosine@raw            pearson@raw differs (info only)      0.007707  True
+        word2vec_gnews_300d      rg65    cosine@raw                dot@raw differs (info only)      0.064539  True
+    fasttext_wiki_news_300d simlex999    cosine@raw    cosine_distance@raw               equal      0.000000  True
+    fasttext_wiki_news_300d simlex999    cosine@raw            angular@raw               equal      0.000000  True
+    fasttext_wiki_news_300d simlex999     cosine@l2     cosine_distance@l2               equal      0.000000  True
+    fasttext_wiki_news_300d simlex999     cosine@l2             angular@l2               equal      0.000000  True
+    fasttext_wiki_news_300d simlex999 cosine@center cosine_distance@center               equal      0.000000  True
+    fasttext_wiki_news_300d simlex999 cosine@center         angular@center               equal      0.000000  True
+    fasttext_wiki_news_300d simlex999   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+    fasttext_wiki_news_300d simlex999   cosine@abtt           angular@abtt               equal      0.000000  True
+    fasttext_wiki_news_300d simlex999     cosine@l2                 dot@l2               equal      0.000000  True
+    fasttext_wiki_news_300d simlex999     cosine@l2           euclidean@l2               equal      0.000000  True
+    fasttext_wiki_news_300d simlex999    cosine@raw              cosine@l2               equal      0.000000  True
+    fasttext_wiki_news_300d simlex999    cosine@raw            pearson@raw differs (info only)      0.000173  True
+    fasttext_wiki_news_300d simlex999    cosine@raw                dot@raw differs (info only)      0.014697  True
+    fasttext_wiki_news_300d     ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+    fasttext_wiki_news_300d     ws353    cosine@raw            angular@raw               equal      0.000000  True
+    fasttext_wiki_news_300d     ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+    fasttext_wiki_news_300d     ws353     cosine@l2             angular@l2               equal      0.000000  True
+    fasttext_wiki_news_300d     ws353 cosine@center cosine_distance@center               equal      0.000000  True
+    fasttext_wiki_news_300d     ws353 cosine@center         angular@center               equal      0.000000  True
+    fasttext_wiki_news_300d     ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+    fasttext_wiki_news_300d     ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+    fasttext_wiki_news_300d     ws353     cosine@l2                 dot@l2               equal      0.000000  True
+    fasttext_wiki_news_300d     ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+    fasttext_wiki_news_300d     ws353    cosine@raw              cosine@l2               equal      0.000000  True
+    fasttext_wiki_news_300d     ws353    cosine@raw            pearson@raw differs (info only)      0.000489  True
+    fasttext_wiki_news_300d     ws353    cosine@raw                dot@raw differs (info only)      0.021504  True
+    fasttext_wiki_news_300d ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_sim cosine@center         angular@center               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_sim    cosine@raw            pearson@raw differs (info only)      0.001195  True
+    fasttext_wiki_news_300d ws353_sim    cosine@raw                dot@raw differs (info only)      0.031459  True
+    fasttext_wiki_news_300d ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_rel cosine@center         angular@center               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+    fasttext_wiki_news_300d ws353_rel    cosine@raw            pearson@raw differs (info only)      0.002489  True
+    fasttext_wiki_news_300d ws353_rel    cosine@raw                dot@raw differs (info only)      0.027203  True
+    fasttext_wiki_news_300d      rg65    cosine@raw    cosine_distance@raw               equal      0.000000  True
+    fasttext_wiki_news_300d      rg65    cosine@raw            angular@raw               equal      0.000000  True
+    fasttext_wiki_news_300d      rg65     cosine@l2     cosine_distance@l2               equal      0.000000  True
+    fasttext_wiki_news_300d      rg65     cosine@l2             angular@l2               equal      0.000000  True
+    fasttext_wiki_news_300d      rg65 cosine@center cosine_distance@center               equal      0.000000  True
+    fasttext_wiki_news_300d      rg65 cosine@center         angular@center               equal      0.000000  True
+    fasttext_wiki_news_300d      rg65   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+    fasttext_wiki_news_300d      rg65   cosine@abtt           angular@abtt               equal      0.000000  True
+    fasttext_wiki_news_300d      rg65     cosine@l2                 dot@l2               equal      0.000000  True
+    fasttext_wiki_news_300d      rg65     cosine@l2           euclidean@l2               equal      0.000000  True
+    fasttext_wiki_news_300d      rg65    cosine@raw              cosine@l2               equal      0.000000  True
+    fasttext_wiki_news_300d      rg65    cosine@raw            pearson@raw differs (info only)      0.001927  True
+    fasttext_wiki_news_300d      rg65    cosine@raw                dot@raw differs (info only)      0.042181  True
+fasttext_wiki_news_sub_300d simlex999    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_wiki_news_sub_300d simlex999    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_wiki_news_sub_300d simlex999     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d simlex999     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d simlex999 cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_wiki_news_sub_300d simlex999 cosine@center         angular@center               equal      0.000000  True
+fasttext_wiki_news_sub_300d simlex999   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_wiki_news_sub_300d simlex999   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_wiki_news_sub_300d simlex999     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d simlex999     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d simlex999    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d simlex999    cosine@raw            pearson@raw differs (info only)      0.000683  True
+fasttext_wiki_news_sub_300d simlex999    cosine@raw                dot@raw differs (info only)      0.362840  True
+fasttext_wiki_news_sub_300d     ws353    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_wiki_news_sub_300d     ws353    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_wiki_news_sub_300d     ws353     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d     ws353     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d     ws353 cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_wiki_news_sub_300d     ws353 cosine@center         angular@center               equal      0.000000  True
+fasttext_wiki_news_sub_300d     ws353   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_wiki_news_sub_300d     ws353   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_wiki_news_sub_300d     ws353     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d     ws353     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d     ws353    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d     ws353    cosine@raw            pearson@raw differs (info only)      0.000978  True
+fasttext_wiki_news_sub_300d     ws353    cosine@raw                dot@raw differs (info only)      0.190700  True
+fasttext_wiki_news_sub_300d ws353_sim    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_sim    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_sim     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_sim     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_sim cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_sim cosine@center         angular@center               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_sim   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_sim   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_sim     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_sim     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_sim    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_sim    cosine@raw            pearson@raw differs (info only)      0.000782  True
+fasttext_wiki_news_sub_300d ws353_sim    cosine@raw                dot@raw differs (info only)      0.149674  True
+fasttext_wiki_news_sub_300d ws353_rel    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_rel    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_rel     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_rel     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_rel cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_rel cosine@center         angular@center               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_rel   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_rel   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_rel     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_rel     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_rel    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d ws353_rel    cosine@raw            pearson@raw differs (info only)      0.001022  True
+fasttext_wiki_news_sub_300d ws353_rel    cosine@raw                dot@raw differs (info only)      0.314948  True
+fasttext_wiki_news_sub_300d      rg65    cosine@raw    cosine_distance@raw               equal      0.000000  True
+fasttext_wiki_news_sub_300d      rg65    cosine@raw            angular@raw               equal      0.000000  True
+fasttext_wiki_news_sub_300d      rg65     cosine@l2     cosine_distance@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d      rg65     cosine@l2             angular@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d      rg65 cosine@center cosine_distance@center               equal      0.000000  True
+fasttext_wiki_news_sub_300d      rg65 cosine@center         angular@center               equal      0.000000  True
+fasttext_wiki_news_sub_300d      rg65   cosine@abtt   cosine_distance@abtt               equal      0.000000  True
+fasttext_wiki_news_sub_300d      rg65   cosine@abtt           angular@abtt               equal      0.000000  True
+fasttext_wiki_news_sub_300d      rg65     cosine@l2                 dot@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d      rg65     cosine@l2           euclidean@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d      rg65    cosine@raw              cosine@l2               equal      0.000000  True
+fasttext_wiki_news_sub_300d      rg65    cosine@raw            pearson@raw differs (info only)      0.001377  True
+fasttext_wiki_news_sub_300d      rg65    cosine@raw                dot@raw differs (info only)      0.189617  True

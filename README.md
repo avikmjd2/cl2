@@ -31,7 +31,8 @@ Python 3.11 was used. Install the dependencies:
 Run from `eng/`. GloVe 6B and the English datasets (SimLex-999, WordSim-353 and its similarity and relatedness subsets) are downloaded to `eng/data/raw/` on the first run. To download them in advance:
 
     cd eng
-    python download_data.py            # all resources; --list shows the names
+    python download_data.py            # GloVe 6B and the datasets; --list shows the names
+    python download_data.py extra_models   # the five extra English models below (about 6.5 GB)
 
 **E1 and E2 (all measures, all preprocessings, equivalence check):**
 
@@ -48,6 +49,17 @@ Writes `results/e3e5/`: `summary.txt`, `geometry.csv`, `gap.csv`, `removal.csv`,
 **The 10K word-sample run** (Section 5.4 of the report; its output was overwritten and is not in the repo):
 
     python run_e3e5.py --n-stats 10000 --out results/e3e5_10k
+
+**More English models (final submission).** Five extra 300d models, all lowercased: fastText `cc.en.300` (same recipe as the Hindi `cc.hi.300`), GloVe 840B (same algorithm as GloVe 6B, larger corpus), word2vec GoogleNews (different algorithm), and fastText wiki-news with and without subwords. RG-65 is the English side of Hin-RG63. The first load of each model parses the text file (several minutes each) and caches it in `data/cache/` (about 2.5 GB per model).
+
+    python run_eval.py --models glove6b_300d fasttext_cc_en_300 glove840b_300d word2vec_gnews_300d fasttext_wiki_news_300d fasttext_wiki_news_sub_300d --datasets simlex999 ws353 ws353_sim ws353_rel rg65 --n-stats 50000 --out results/models
+    python run_e3e5.py --models glove6b_50d glove6b_100d glove6b_200d glove6b_300d fasttext_cc_en_300 glove840b_300d word2vec_gnews_300d fasttext_wiki_news_300d fasttext_wiki_news_sub_300d --datasets simlex999 ws353 ws353_sim ws353_rel rg65 --n-stats 50000 --out results/e3e5_models
+
+**Does the dominant direction encode frequency?** Correlates each model's top principal components with frequency rank:
+
+    python frequency_direction.py
+
+Writes `results/frequency/`: `summary.txt`, `frequency_direction.csv`, `frequency_by_pc.csv` and `figures/frequency_pc1.*`.
 
 **Redraw figures without rerunning the experiments:**
 
@@ -167,6 +179,7 @@ Run it twice so that the cross-references resolve. The figures in `report/figure
 |---|---|---|---|
 | SimLex-999 | English | 999 | https://fh295.github.io/simlex.html |
 | WordSim-353, with similarity and relatedness subsets | English | 353 (203, 252) | https://gabrilovich.com/resources/data/wordsim353/wordsim353.html |
+| RG-65 | English | 65 | Rubenstein & Goodenough (1965); file from https://github.com/mfaruqui/eval-word-vectors |
 | Hin-RG63 | Hindi | 63 | https://github.com/ashwinivd/similarity_hindi/ (paper: https://aclanthology.org/2021.vardial-1.7.pdf) |
 | Hindi WordSim-353 subset | Hindi | 235 | `Hindi-WS.txt` from https://github.com/syedsarfarazakhtar/Word-Similarity-Datasets-for-Indian-Languages, saved as `hn/Dataset/Hin-WS353.txt`. The repo's paper (Akhtar et al., 2017) does not cover Hindi, so the file's construction is undocumented. The ruvimals/Dataset-Hindi-WordSim353 copy is unusable: its words are stored as `?????` upstream. |
 | IIT Bombay in-house dataset | Hindi | | https://www.cse.iitb.ac.in/~sudha/publications/ICON/icon15-multi-word.pdf (not used yet) |
