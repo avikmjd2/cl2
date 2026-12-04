@@ -1,0 +1,115 @@
+{
+  "model": "word2vec_sg_hf_abhishek_hi_300",
+  "meta": {
+    "family": "word2vec_hf_abhishek",
+    "algorithm": "word2vec_sgns_pytorch",
+    "corpus": "hi_wikipedia172k+iitb_parallel+kaggle_hi_en+hindi_bible",
+    "source": "huggingface.co/AbhishekBiswas12/word2vec-hindi",
+    "dim": 300,
+    "language": "hi",
+    "format": "binary",
+    "n_frequent_loaded": 50000
+  },
+  "vectors": "C:\\Users\\Rushil\\OneDrive\\Desktop\\ASSignments\\sem3\\CL-2\\Project\\cl2\\hn\\Dataset\\word2vec-hindi\\hi_word2vec_abhishek_300.bin",
+  "dataset": "C:\\Users\\Rushil\\OneDrive\\Desktop\\ASSignments\\sem3\\CL-2\\Project\\cl2\\hn\\Dataset\\Hin-WS353.txt",
+  "dataset_name": "hin_ws353",
+  "coverage": {
+    "pairs_total": 235,
+    "pairs_covered": 235,
+    "missing_words": []
+  },
+  "measures": [
+    "cosine",
+    "dot",
+    "euclidean",
+    "manhattan",
+    "spearman_vec"
+  ],
+  "n_stats_requested": 50000,
+  "n_stats_used": 50000,
+  "geometry": {
+    "reference": "cosine",
+    "comparator": "spearman_vec",
+    "candidates": [
+      "dot",
+      "pearson",
+      "euclidean",
+      "manhattan",
+      "chebyshev",
+      "spearman_vec",
+      "kendall_vec",
+      "canberra",
+      "braycurtis"
+    ],
+    "geometry_preprocessings": [
+      "raw",
+      "l2",
+      "center",
+      "abtt"
+    ],
+    "gap_preprocessings": [
+      "raw"
+    ],
+    "removal_d": [
+      1,
+      2,
+      3,
+      5,
+      10
+    ],
+    "uncentered_removal": true,
+    "random_seeds": 5,
+    "primary_metric": "pc1_share_x_d",
+    "alphas": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9,
+      1.0
+    ],
+    "splits": 100,
+    "geometry_pairs": 20000
+  },
+  "eval": {
+    "preprocessings": [
+      "raw",
+      "l2",
+      "center",
+      "abtt"
+    ],
+    "measures": [
+      "cosine",
+      "cosine_distance",
+      "angular",
+      "dot",
+      "pearson",
+      "euclidean",
+      "manhattan",
+      "chebyshev",
+      "spearman_vec",
+      "kendall_vec",
+      "canberra",
+      "braycurtis"
+    ],
+    "n_boot": 1000,
+    "seed": 2025,
+    "n_stats": 50000,
+    "deltas": [
+      0.0,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "bca_below": 100,
+    "pairs": "intersection",
+    "reference": "cosine",
+    "group": "main",
+    "alpha": 0.05
+  }
+}

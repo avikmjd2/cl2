@@ -1,0 +1,47 @@
+Hindi datasets vs their English originals
+==========================================
+
+1. Agreement of Hindi and English human scores on the same (translated) pairs
+  Hin-RG63 vs RG-65   : n = 63, Spearman rho = 0.868 [0.767, 0.925], Pearson r = 0.855
+  Hin-WS353 vs WS-353 : n = 235, Spearman rho = 0.766 [0.685, 0.831], Pearson r = 0.764
+  Hin-WS353 without the 3 flagged mistranslations: rho = 0.784 [0.711, 0.843]
+  Mean score (0-10): Hindi 5.72, English 5.85 on the same pairs
+
+  Largest rank disagreements, Hin-RG63 (rank_diff = Hindi rank - English rank, 0-1 scale):
+hindi_word1 hindi_word2 english_word1 english_word2  hindi_score_0_4  english_score_0_4  rank_diff                   note
+       सारस       उपकरण         crane     implement             0.06               2.37      -0.47                    NaN
+     किनारा        सफ़र         shore        voyage             3.44               1.22       0.42                    NaN
+        भाई    संन्यासी       brother          monk             0.66               2.74      -0.36                    NaN
+        ऋषि        डायन          sage        wizard             0.66               2.46      -0.28 wizard -> डायन (witch)
+     जादूगर        डायन      magician        wizard             0.94               3.21      -0.27 wizard -> डायन (witch)
+       बालक        डायन           lad        wizard             0.06               0.99      -0.25 wizard -> डायन (witch)
+ कब्रिस्तान        टीला      cemetery         mound             0.53               1.69      -0.24                    NaN
+        रतन        गहना           gem         jewel             2.97               3.94      -0.22                    NaN
+
+  Largest rank disagreements, Hin-WS353:
+hindi_word1 hindi_word2 english_word1  english_word2  hindi_score_0_10  english_score_0_10  rank_diff                                                      note
+      उपचार       वसूली     treatment       recovery              0.60                7.91      -0.84         recovery -> वसूली (debt recovery): mistranslation
+      दर्शक      सीरियल        viewer         serial              7.60                2.97       0.72                                                       NaN
+       होटल      आरक्षण         hotel    reservation              4.40                8.03      -0.66                                                       NaN
+ मुक्केबाजी         गोल        boxing          round              3.20                7.61      -0.64                   round -> गोल (also 'goal' / 'circular')
+   राज्यपाल साक्षात्कार      governor      interview              7.40                3.25       0.63                                                       NaN
+      विकास      मुद्दा   development          issue              7.60                3.97       0.59                                                       NaN
+    नैतिकता       महत्व      morality     importance              7.20                3.31       0.58                                                       NaN
+        सेल         फोन          cell          phone              5.20                7.81      -0.50                                                       NaN
+        भाई        साधु       brother           monk              1.40                6.27      -0.46                                                       NaN
+        सात      समुद्र         seven         series              6.80                3.56       0.46 seven-series -> सात-समुद्र ('seven seas'): mistranslation
+      बोर्ड     सिफारिश         board recommendation              7.20                4.47       0.45                                                       NaN
+        दिन       गर्मी           day         summer              7.00                3.94       0.44                                                       NaN
+
+2. Which WordSim-353 pairs are missing from Hin-WS353
+  kept 235, dropped 118 of 353
+  English score: kept mean 5.85, dropped mean 5.86 (Mann-Whitney p = 0.430)
+  in the similarity subset                   kept  54.0%   dropped  65.3%
+  in the relatedness subset                  kept  76.2%   dropped  61.9%
+  contain a proper noun                      kept   3.8%   dropped   7.6%
+  are the same word twice                    kept   0.0%   dropped   0.8%
+  repeat an earlier pair                     kept   0.4%   dropped   0.8%
+  are in the MC-30/RG block (rows 66-95)     kept   3.4%   dropped  18.6%
+  Dropped pairs with none of the above reasons: 85
+  Hindi vs English scores on the kept similarity pairs: n = 127, rho = 0.785 [0.681, 0.865]
+  Hindi vs English scores on the kept relatedness pairs: n = 179, rho = 0.741 [0.638, 0.821]

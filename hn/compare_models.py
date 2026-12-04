@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Compare Hindi models (default: fastText cc.hi.300 vs CFILT word2vec) from their results folders.
+"""Compare Hindi models (default: fastText cc.hi.300 vs word2vec AbhishekBiswas12/word2vec-hindi)
+from their results folders.
 
-Run hn/FastText/main.py and hn/Word2Vec/main.py first. Both use hn/hindi_pipeline.py,
-so every number is computed the same way.
+Run hn/FastText/main.py and hn/Word2Vec/main.py first (with the same --dataset). Both use
+hn/hindi_pipeline.py, so every number is computed the same way.
 
-Outputs (default hn/comparison/):
+  python compare_models.py                       # Hin-RG63
+  python compare_models.py --dataset hin_ws353   # Hindi WordSim-353
+
+Outputs (default hn/comparison/ for Hin-RG63, hn/comparison/<dataset>/ otherwise):
   correlations_side_by_side.csv   rho [CI] and the gap to cosine for each model
   model_difference.csv            paired bootstrap: rho(model B) - rho(model A) on the pairs both cover
   geometry_side_by_side.csv       geometry of each space (no dataset involved)
@@ -63,7 +67,7 @@ def pair_frame(res):
     return None
 
 
-def model_difference(a, b, cfg):
+def model_difference(a, b, cfg, dataset_name="hin_rg63"):
     """Paired bootstrap of rho(b) - rho(a), same resamples of the pairs both models cover."""
     pa, pb = pair_frame(a), pair_frame(b)
     if pa is None or pb is None:
@@ -77,7 +81,7 @@ def model_difference(a, b, cfg):
     if n < 6:
         return None, n
     use_bca = n < cfg.eval.bca_below
-    rs = Resampler(n, cfg.eval.n_boot, stable_seed(cfg.eval.seed, "hin_rg63", "model_compare"), jackknife=use_bca)
+    rs = Resampler(n, cfg.eval.n_boot, stable_seed(cfg.eval.seed, dataset_name, "model_compare"), jackknife=use_bca)
     order = raw[["word1", "word2"]].reset_index(drop=True)
     rc = RankCorrelation(raw["human__a"].to_numpy(), rs)
     rows = []
@@ -103,13 +107,23 @@ def removal_mean(df):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--a", default=str(HN_DIR / "FastText" / "results"), help="Results folder of model A")
-    p.add_argument("--b", default=str(HN_DIR / "Word2Vec" / "results"), help="Results folder of model B")
-    p.add_argument("--out-dir", type=Path, default=HN_DIR / "comparison")
+    p.add_argument("--dataset", default="hin_rg63",
+                   help="Dataset the models were run on; picks the default results folders (default: hin_rg63)")
+    p.add_argument("--a", default=None, help="Results folder of model A (default: FastText/results[/<dataset>])")
+    p.add_argument("--b", default=None, help="Results folder of model B (default: Word2Vec/results[/<dataset>])")
+    p.add_argument("--out-dir", type=Path, default=None, help="Default: comparison[/<dataset>]")
     p.add_argument("--n-boot", type=int, default=None, help="Bootstrap resamples (English: 1000)")
     args = p.parse_args()
+    sub = [] if args.dataset == "hin_rg63" else [args.dataset]
+    args.a = args.a or str(HN_DIR.joinpath("FastText", "results", *sub))
+    args.b = args.b or str(HN_DIR.joinpath("Word2Vec", "results", *sub))
+    args.out_dir = args.out_dir or HN_DIR.joinpath("comparison", *sub)
 
     a, b = load(args.a), load(args.b)
+    names = {r["config"].get("dataset_name") or "hin_rg63" for r in (a, b)}
+    if len(names) > 1:
+        sys.exit(f"The two results folders are on different datasets: {', '.join(sorted(names))}")
+    dataset_name = names.pop()
     if a["label"] == b["label"]:
         a["label"], b["label"] = a["label"] + "_A", b["label"] + "_B"
     labels = (a["label"], b["label"])
@@ -136,11 +150,11 @@ def main():
         sbs = side_by_side([(labels[0], a["correlations"]), (labels[1], b["correlations"])],
                            ["preprocessing", "measure"], cols)
         sbs.to_csv(args.out_dir / "correlations_side_by_side.csv", index=False)
-        print("\nSpearman rho with Hin-RG63 (each model on the pairs it covers)")
+        print(f"\nSpearman rho with {dataset_name} (each model on the pairs it covers)")
         print(sbs[["preprocessing", "measure"] + [f"{c}__{l}" for l in labels for c in ("rho", "diff_vs_cosine", "verdict")]]
               .to_string(index=False, float_format=fmt))
 
-        diff, n = model_difference(a, b, cfg)
+        diff, n = model_difference(a, b, cfg, dataset_name)
         if diff is not None:
             diff.to_csv(args.out_dir / "model_difference.csv", index=False)
             print(f"\nrho({labels[1]}) - rho({labels[0]}) on the {n} pairs both cover "
