@@ -6,14 +6,14 @@ EN = Avik, HI = Rushil.
 ## Priority 1: before we make any English vs Hindi claim
 
 - [ ] **EN: English RG-65 with `cc.en.300` (E10).** Right now English and Hindi differ in language, dataset (SimLex/WordSim vs RG pairs) and model (GloVe vs fastText) at once, so we cannot say any Hindi difference is caused by Hindi. RG-65 has the same pairs as Hin-RG63, and `cc.en.300` is trained like `cc.hi.300`, so this leaves only language different.
-  - [ ] Add an RG-65 loader to `eng/wordsim_data.py`
-  - [ ] Add a `cc.en.300` entry to `eng/embeddings.py` (use `lowercase=True`, the vectors are cased)
-  - [ ] Run E1 to E3 on it and compare with `hn/FastText/results/`
+  - [x] Add an RG-65 loader to `eng/wordsim_data.py`
+  - [x] Add a `cc.en.300` entry to `eng/embeddings.py` (use `lowercase=True`, the vectors are cased)
+  - [ ] Run E1 to E3 on it and compare with `hn/FastText/results/` (commands in README, "More English models")
   - If English RG-65 shows no gap: the Hindi difference comes from dataset or model, and our English finding may be GloVe- or dataset-specific.
   - If it shows a GloVe-like gap: the difference is about language.
 - [x] **HI (optional): mapping from Hin-RG63 pairs to the English RG-65 pairs.** Done for both Hindi datasets: `hn/Dataset/mappings/` (see README, "Hindi dataset work").
-- [ ] **EN: more English pretrained models** (word2vec GoogleNews, GloVe 840B, fastText wiki-news with and without subwords, `cc.en.300`). Repeat the removal experiment on each. Needed before claiming the "few dominant directions" result beyond GloVe.
-- [ ] **EN: does the dominant direction encode frequency?** Cosine between the 10K mean vector and the 50K top PC; correlation of each word's projection with frequency rank. Also rerun the overwritten 10K setting: `python run_e3e5.py --n-stats 10000 --out results/e3e5_10k`.
+- [ ] **EN: more English pretrained models** (word2vec GoogleNews, GloVe 840B, fastText wiki-news with and without subwords, `cc.en.300`; all registered in `eng/embeddings.py`, download with `python download_data.py extra_models`). Repeat the removal experiment on each. Needed before claiming the "few dominant directions" result beyond GloVe.
+- [ ] **EN: does the dominant direction encode frequency?** Code ready: `eng/frequency_direction.py` (cosine between the 10K mean vector and the 50K top PC; correlation of each word's projection with frequency rank). Also rerun the overwritten 10K setting: `python run_e3e5.py --n-stats 10000 --out results/e3e5_10k`.
 - [ ] **HI: replace or back up the community word2vec model** with published models: AI4Bharat IndicFastText (Hindi) and/or fastText `wiki.hi.vec` (same algorithm as `cc.hi.300`, Wikipedia only).
 - [x] **HI: Hindi WordSim-353 as UTF-8.** The ruvimals copy is broken upstream too, so we use `Hindi-WS.txt` from the IIIT-H repo (235 pairs) as `hn/Dataset/Hin-WS353.txt`. Run with `--dataset hin_ws353`.
 - [ ] **HI: find out how the Hindi WS file was made.** The repo's paper (Akhtar et al., 2017) covers six other languages, not Hindi. Ask the authors (IIIT-H, so possibly reachable locally) or find a later paper; until then, report it as a dataset of unknown construction.

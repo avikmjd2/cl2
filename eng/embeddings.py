@@ -81,9 +81,20 @@ def register_model(spec):
 
 def open_text(path):
     path = str(path)
+    # newline="\n": only "\n" ends a line, so a stray "\r" inside a token cannot split a vector line in two
     if path.endswith(".gz"):
-        return gzip.open(path, "rt", encoding="utf-8", errors="replace")
-    return open(path, "r", encoding="utf-8", errors="replace")
+        return gzip.open(path, "rt", encoding="utf-8", errors="replace", newline="\n")
+    return open(path, "r", encoding="utf-8", errors="replace", newline="\n")
+
+
+def drop_unsafe_words(words, matrix, counts):
+    # The word cache is one word per line, so a word with a line break would shift every later row.
+    keep = [i for i, w in enumerate(words) if not any(ch in w for ch in "\r\n\x0b\x0c\x1c\x1d\x1e\x85  ")]
+    if len(keep) == len(words):
+        return words, matrix, counts
+    print(f"  dropped {len(words) - len(keep)} tokens containing line-break characters")
+    keep = np.asarray(keep)
+    return [words[i] for i in keep], matrix[keep], (counts[keep] if counts is not None else None)
 
 
 def read_text_vectors(path, has_header, max_words=None):
@@ -108,6 +119,8 @@ def read_text_vectors(path, has_header, max_words=None):
                 continue
             words.append(word)
             rows.append(vector)
+            if len(words) % 500000 == 0:
+                print(f"  read {len(words):,} vectors", flush=True)
             if max_words and len(words) >= max_words:
                 break
     if not rows:
@@ -248,11 +261,17 @@ def load_embedding(spec, data_root="data/raw", cache_dir=DEFAULT_CACHE, use_cach
     else:
         print(f"[{spec.name}] reading {path}")
         words, matrix, counts = LOADERS[spec.format](path, spec.max_words)
+        words, matrix, counts = drop_unsafe_words(words, matrix, counts)
         if spec.lowercase:
             words, matrix, counts = lowercase_merge(words, matrix, counts)
+        print(f"[{spec.name}] {len(words):,} words x {matrix.shape[1]} dims")
         if use_cache:
             write_cache(cache_dir, spec.name, key, words, matrix, counts)
-            words, matrix, counts = read_cache(cache_dir, spec.name, key)
+            cached = read_cache(cache_dir, spec.name, key)
+            if cached is None:
+                print(f"[{spec.name}] WARNING: cache did not read back cleanly; using the in-memory copy")
+            else:
+                words, matrix, counts = cached
     meta = {"family": spec.name, "dim": None}
     meta.update(spec.meta_dict())
     meta["dim"] = int(matrix.shape[1])
@@ -275,3 +294,42 @@ for _dim in (50, 100, 200, 300):
             meta=(("family", "glove6b"), ("corpus", "6B"), ("algorithm", "glove"), ("source", "pretrained")),
         )
     )
+
+
+# Extra English models for the final submission. All 300d, all cased in the file, so lowercase=True
+# merges "Apple"/"apple" by keeping the first (most frequent) form. Every file lists words from most
+# to least frequent, so the row index is the frequency rank.
+for _name, _format, _resource, _filename, _meta in (
+    # same training recipe as hn's cc.hi.300: only the language differs
+    ("fasttext_cc_en_300", "fasttext_vec", "cc_en_300", "cc.en.300.vec.gz",
+     (("family", "fasttext_cc"), ("corpus", "CommonCrawl+Wikipedia"), ("algorithm", "fasttext_cbow"), ("subword", True))),
+    # same algorithm as GloVe 6B, 140x larger corpus
+    ("glove840b_300d", "glove", "glove840b", "glove.840B.300d.txt",
+     (("family", "glove840b"), ("corpus", "CommonCrawl 840B"), ("algorithm", "glove"), ("subword", False))),
+    # different algorithm (skip-gram with negative sampling)
+    ("word2vec_gnews_300d", "word2vec_bin", "word2vec_gnews", "word2vec-google-news-300.gz",
+     (("family", "word2vec_gnews"), ("corpus", "GoogleNews 100B"), ("algorithm", "word2vec_sgns"), ("subword", False))),
+    # the wiki-news pair differs only in subword information
+    ("fasttext_wiki_news_300d", "fasttext_vec", "fasttext_wiki_news", "wiki-news-300d-1M.vec",
+     (("family", "fasttext_wiki_news"), ("corpus", "Wikipedia+UMBC+news 16B"), ("algorithm", "fasttext"), ("subword", False))),
+    ("fasttext_wiki_news_sub_300d", "fasttext_vec", "fasttext_wiki_news_sub", "wiki-news-300d-1M-subword.vec",
+     (("family", "fasttext_wiki_news_sub"), ("corpus", "Wikipedia+UMBC+news 16B"), ("algorithm", "fasttext"), ("subword", True))),
+):
+    register_model(
+        EmbeddingSpec(
+            name=_name,
+            format=_format,
+            resource=_resource,
+            filename=_filename,
+            lowercase=True,
+            meta=_meta + (("source", "pretrained"),),
+        )
+    )
+
+EXTRA_MODELS = (
+    "fasttext_cc_en_300",
+    "glove840b_300d",
+    "word2vec_gnews_300d",
+    "fasttext_wiki_news_300d",
+    "fasttext_wiki_news_sub_300d",
+)

@@ -1,0 +1,12 @@
+model,family,dim,corpus,algorithm,subword,source,vocab_size,dataset,dataset_kind,n_used,pairset,alpha,rho,rho_lo,rho_hi,rho_ci_method
+fasttext_cc_en_300,fasttext_cc,300,CommonCrawl+Wikipedia,fasttext_cbow,True,pretrained,1627124,rg65,similarity,65,rg65__21ca701336,0.0,0.7843210143820606,0.6480584421765396,0.8664283072931388,bca
+fasttext_cc_en_300,fasttext_cc,300,CommonCrawl+Wikipedia,fasttext_cbow,True,pretrained,1627124,rg65,similarity,65,rg65__21ca701336,0.1,0.7786386373725771,0.646331497364759,0.8654885256121544,bca
+fasttext_cc_en_300,fasttext_cc,300,CommonCrawl+Wikipedia,fasttext_cbow,True,pretrained,1627124,rg65,similarity,65,rg65__21ca701336,0.2,0.7664870926907584,0.6286195281169199,0.8573759934328609,bca
+fasttext_cc_en_300,fasttext_cc,300,CommonCrawl+Wikipedia,fasttext_cbow,True,pretrained,1627124,rg65,similarity,65,rg65__21ca701336,0.3,0.746052390752808,0.6056577784292645,0.8440689476103671,bca
+fasttext_cc_en_300,fasttext_cc,300,CommonCrawl+Wikipedia,fasttext_cbow,True,pretrained,1627124,rg65,similarity,65,rg65__21ca701336,0.4,0.7300324586453025,0.5852550730296772,0.8335974050352815,bca
+fasttext_cc_en_300,fasttext_cc,300,CommonCrawl+Wikipedia,fasttext_cbow,True,pretrained,1627124,rg65,similarity,65,rg65__21ca701336,0.5,0.7150397254587421,0.567542846794732,0.8298225090635934,bca
+fasttext_cc_en_300,fasttext_cc,300,CommonCrawl+Wikipedia,fasttext_cbow,True,pretrained,1627124,rg65,similarity,65,rg65__21ca701336,0.6,0.6984515556502882,0.5417754610478218,0.8117300028857675,bca
+fasttext_cc_en_300,fasttext_cc,300,CommonCrawl+Wikipedia,fasttext_cbow,True,pretrained,1627124,rg65,similarity,65,rg65__21ca701336,0.7,0.6634175158572032,0.5005296681886355,0.7876957988282954,bca
+fasttext_cc_en_300,fasttext_cc,300,CommonCrawl+Wikipedia,fasttext_cbow,True,pretrained,1627124,rg65,similarity,65,rg65__21ca701336,0.8,0.6425675632916367,0.47214485598445866,0.7733137549757199,bca
+fasttext_cc_en_300,fasttext_cc,300,CommonCrawl+Wikipedia,fasttext_cbow,True,pretrained,1627124,rg65,similarity,65,rg65__21ca701336,0.9,0.6178710785965735,0.4468391725278906,0.7608130840021161,bca
+fasttext_cc_en_300,fasttext_cc,300,CommonCrawl+Wikipedia,fasttext_cbow,True,pretrained,1627124,rg65,similarity,65,rg65__21ca701336,1.0,0.6035777148881034,0.4213997845819812,0.745827517418209,bca

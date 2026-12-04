@@ -19,6 +19,7 @@ class Resource:
     archive: str
     expected: tuple
     members: tuple = ()
+    extract: bool = True  # False: the download is the file itself (e.g. .vec.gz, .txt), kept as is
 
 
 RESOURCES = {}
@@ -91,6 +92,73 @@ register(
         ),
     ),
     groups=("wordsim", "datasets"),
+)
+
+# Extra English models (final submission). Single .gz files are read directly, without unpacking.
+register(
+    Resource(
+        name="cc_en_300",
+        urls=("https://dl.fbaipublicfiles.com/fasttext/vectors-crawl/cc.en.300.vec.gz",),
+        archive="cc.en.300.vec.gz",
+        expected=("cc.en.300.vec.gz",),
+        extract=False,
+    ),
+    groups=("extra_models",),
+)
+
+register(
+    Resource(
+        name="glove840b",
+        urls=(
+            "https://huggingface.co/stanfordnlp/glove/resolve/main/glove.840B.300d.zip",
+            "https://nlp.stanford.edu/data/glove.840B.300d.zip",
+        ),
+        archive="glove.840B.300d.zip",
+        expected=("glove.840B.300d.txt",),
+    ),
+    groups=("extra_models",),
+)
+
+register(
+    Resource(
+        name="word2vec_gnews",
+        urls=("https://github.com/RaRe-Technologies/gensim-data/releases/download/word2vec-google-news-300/word2vec-google-news-300.gz",),
+        archive="word2vec-google-news-300.gz",
+        expected=("word2vec-google-news-300.gz",),
+        extract=False,
+    ),
+    groups=("extra_models",),
+)
+
+register(
+    Resource(
+        name="fasttext_wiki_news",
+        urls=("https://dl.fbaipublicfiles.com/fasttext/vectors-english/wiki-news-300d-1M.vec.zip",),
+        archive="wiki-news-300d-1M.vec.zip",
+        expected=("wiki-news-300d-1M.vec",),
+    ),
+    groups=("extra_models",),
+)
+
+register(
+    Resource(
+        name="fasttext_wiki_news_sub",
+        urls=("https://dl.fbaipublicfiles.com/fasttext/vectors-english/wiki-news-300d-1M-subword.vec.zip",),
+        archive="wiki-news-300d-1M-subword.vec.zip",
+        expected=("wiki-news-300d-1M-subword.vec",),
+    ),
+    groups=("extra_models",),
+)
+
+register(
+    Resource(
+        name="rg65",
+        urls=("https://raw.githubusercontent.com/mfaruqui/eval-word-vectors/master/data/word-sim/EN-RG-65.txt",),
+        archive="EN-RG-65.txt",
+        expected=("EN-RG-65.txt",),
+        extract=False,
+    ),
+    groups=("rg", "datasets"),
 )
 
 
@@ -176,6 +244,32 @@ def fetch_with_fallback(urls, dest):
     raise RuntimeError("all sources failed:\n  " + "\n  ".join(errors))
 
 
+def is_valid_file(path):
+    path = Path(path)
+    if path.stat().st_size == 0:
+        return False
+    if path.name.endswith(".gz"):
+        with open(path, "rb") as handle:
+            return handle.read(2) == b"\x1f\x8b"
+    return True
+
+
+def fetch_file(urls, dest):
+    dest = Path(dest)
+    errors = []
+    for url in urls:
+        try:
+            path = download(url, dest)
+        except RuntimeError as exc:
+            errors.append(str(exc))
+            continue
+        if is_valid_file(path):
+            return path
+        path.unlink(missing_ok=True)
+        errors.append(f"{url}: downloaded file is empty or not gzip")
+    raise RuntimeError("all sources failed:\n  " + "\n  ".join(errors))
+
+
 def wanted(name, members):
     if name.startswith("__MACOSX") or Path(name).name.startswith("._"):
         return False
@@ -221,6 +315,13 @@ def prepare(resource, root=DEFAULT_ROOT, keep_archive=True):
         print(f"[{resource.name}] already prepared")
         return found
     print(f"[{resource.name}] downloading")
+    if not resource.extract:
+        fetch_file(resource.urls, target / resource.archive)
+        found = locate(target, resource.expected)
+        missing = sorted(set(resource.expected) - set(found))
+        if missing:
+            raise RuntimeError(f"[{resource.name}] missing after download: {missing}")
+        return found
     archive = fetch_with_fallback(resource.urls, root / "_archives" / resource.archive)
     print(f"[{resource.name}] extracting to {target}")
     extract(archive, target, resource.members)
@@ -275,7 +376,7 @@ def parse_args(argv=None):
     parser.add_argument(
         "targets",
         nargs="*",
-        default=["all"],
+        default=["glove", "datasets"],
         help=f"resources or groups: {', '.join(sorted(set(GROUPS) | set(RESOURCES)))}",
     )
     parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)

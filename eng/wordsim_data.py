@@ -253,5 +253,26 @@ def load_ws353_rel(data_root="data/raw"):
     return load_ws_file("ws353_rel", "wordsim353_simrel", "wordsim_relatedness_goldstandard.txt", "\t", False, data_root)
 
 
+RG65_SCALE = (0.0, 4.0)
+
+
+@register_dataset("rg65", kind="similarity")
+def load_rg65(data_root="data/raw"):
+    """Rubenstein & Goodenough (1965): 65 noun pairs rated 0-4 (rescaled to 0-10).
+
+    Hin-RG63 (hn/Dataset/) is the Hindi translation of these pairs, so this is the English
+    side of the same-pairs comparison. No per-pair rater spread is published, so se is None.
+    """
+    path = find_file("rg65", "EN-RG-65.txt", data_root)
+    _, rows = read_table(path, "\t", header=False)
+    records = []
+    for r in rows:
+        score = to_float(r[2]) if len(r) > 2 else None
+        if score is not None:
+            records.append((r[0], r[1], score))
+    info = {"se_method": "unavailable (no rater data)"}
+    return build_dataset(DATASETS["rg65"], records, RG65_SCALE, info=info)
+
+
 def load_dataset(name, data_root="data/raw", **kwargs):
     return DATASETS[name].loader(data_root=data_root, **kwargs)

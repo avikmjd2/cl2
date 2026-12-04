@@ -141,6 +141,9 @@ def trend(results, dataset, out_dir, x="dim", stat="rho", preprocessing="raw", f
         sub = sub[sub["family"] == family]
     if x not in sub or sub[x].nunique() < 2:
         return None
+    if sub.duplicated(["measure", x]).any():
+        # several models share an x value (e.g. many 300d models): a line over x is not defined
+        return None
     sub = sub.sort_values(x)
     xs = ordered(sub[x])
     series = {m: g.set_index(x).reindex(xs)[stat].to_numpy() for m, g in sub.groupby("measure", sort=False)}
@@ -257,6 +260,9 @@ METRIC_LABELS = {
     "pc1_share": "top-PC share, centred (not dim-adjusted)",
     "top10_share": "top-10 share, centred (not dim-adjusted)",
     "pc1_share_uncentered": "top-direction share, uncentred (not dim-adjusted)",
+    "rogue_cc_top1": "largest one-coordinate contribution to mean cosine",
+    "coord_share_x_d": "largest one-coordinate share of length × dim (1 = even)",
+    "pc1_ipr_x_d": "top-PC concentration on coordinates × dim (1 = spread)",
 }
 
 

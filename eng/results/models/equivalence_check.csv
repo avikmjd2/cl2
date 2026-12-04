@@ -1,0 +1,391 @@
+model,dataset,a,b,expected,max_abs_diff,pass
+glove6b_300d,simlex999,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_300d,simlex999,cosine@raw,angular@raw,equal,0.0,True
+glove6b_300d,simlex999,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_300d,simlex999,cosine@l2,angular@l2,equal,0.0,True
+glove6b_300d,simlex999,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_300d,simlex999,cosine@center,angular@center,equal,0.0,True
+glove6b_300d,simlex999,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_300d,simlex999,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_300d,simlex999,cosine@l2,dot@l2,equal,0.0,True
+glove6b_300d,simlex999,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_300d,simlex999,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_300d,simlex999,cosine@raw,pearson@raw,differs (info only),0.0003671430505676754,True
+glove6b_300d,simlex999,cosine@raw,dot@raw,differs (info only),0.011981953106954518,True
+glove6b_300d,ws353,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_300d,ws353,cosine@raw,angular@raw,equal,0.0,True
+glove6b_300d,ws353,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_300d,ws353,cosine@l2,angular@l2,equal,0.0,True
+glove6b_300d,ws353,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_300d,ws353,cosine@center,angular@center,equal,0.0,True
+glove6b_300d,ws353,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_300d,ws353,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_300d,ws353,cosine@l2,dot@l2,equal,0.0,True
+glove6b_300d,ws353,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_300d,ws353,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_300d,ws353,cosine@raw,pearson@raw,differs (info only),0.00043249162357394955,True
+glove6b_300d,ws353,cosine@raw,dot@raw,differs (info only),0.007894324967354427,True
+glove6b_300d,ws353_sim,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@raw,angular@raw,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@l2,angular@l2,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@center,angular@center,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@l2,dot@l2,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_300d,ws353_sim,cosine@raw,pearson@raw,differs (info only),0.0005863249252771041,True
+glove6b_300d,ws353_sim,cosine@raw,dot@raw,differs (info only),0.00918575716267539,True
+glove6b_300d,ws353_rel,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@raw,angular@raw,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@l2,angular@l2,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@center,angular@center,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@l2,dot@l2,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_300d,ws353_rel,cosine@raw,pearson@raw,differs (info only),0.0008301284897193617,True
+glove6b_300d,ws353_rel,cosine@raw,dot@raw,differs (info only),0.02758150440186735,True
+glove6b_300d,rg65,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove6b_300d,rg65,cosine@raw,angular@raw,equal,0.0,True
+glove6b_300d,rg65,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove6b_300d,rg65,cosine@l2,angular@l2,equal,0.0,True
+glove6b_300d,rg65,cosine@center,cosine_distance@center,equal,0.0,True
+glove6b_300d,rg65,cosine@center,angular@center,equal,0.0,True
+glove6b_300d,rg65,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove6b_300d,rg65,cosine@abtt,angular@abtt,equal,0.0,True
+glove6b_300d,rg65,cosine@l2,dot@l2,equal,0.0,True
+glove6b_300d,rg65,cosine@l2,euclidean@l2,equal,0.0,True
+glove6b_300d,rg65,cosine@raw,cosine@l2,equal,0.0,True
+glove6b_300d,rg65,cosine@raw,pearson@raw,differs (info only),0.0028797696184305055,True
+glove6b_300d,rg65,cosine@raw,dot@raw,differs (info only),0.025048216052508177,True
+fasttext_cc_en_300,simlex999,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_cc_en_300,simlex999,cosine@raw,angular@raw,equal,0.0,True
+fasttext_cc_en_300,simlex999,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_cc_en_300,simlex999,cosine@l2,angular@l2,equal,0.0,True
+fasttext_cc_en_300,simlex999,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_cc_en_300,simlex999,cosine@center,angular@center,equal,0.0,True
+fasttext_cc_en_300,simlex999,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_cc_en_300,simlex999,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_cc_en_300,simlex999,cosine@l2,dot@l2,equal,0.0,True
+fasttext_cc_en_300,simlex999,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_cc_en_300,simlex999,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_cc_en_300,simlex999,cosine@raw,pearson@raw,differs (info only),0.00018629085751475927,True
+fasttext_cc_en_300,simlex999,cosine@raw,dot@raw,differs (info only),0.30835317024287867,True
+fasttext_cc_en_300,ws353,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_cc_en_300,ws353,cosine@raw,angular@raw,equal,0.0,True
+fasttext_cc_en_300,ws353,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_cc_en_300,ws353,cosine@l2,angular@l2,equal,0.0,True
+fasttext_cc_en_300,ws353,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_cc_en_300,ws353,cosine@center,angular@center,equal,0.0,True
+fasttext_cc_en_300,ws353,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_cc_en_300,ws353,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_cc_en_300,ws353,cosine@l2,dot@l2,equal,0.0,True
+fasttext_cc_en_300,ws353,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_cc_en_300,ws353,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_cc_en_300,ws353,cosine@raw,pearson@raw,differs (info only),0.000358674578833984,True
+fasttext_cc_en_300,ws353,cosine@raw,dot@raw,differs (info only),0.11434817672548181,True
+fasttext_cc_en_300,ws353_sim,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_cc_en_300,ws353_sim,cosine@raw,angular@raw,equal,0.0,True
+fasttext_cc_en_300,ws353_sim,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_cc_en_300,ws353_sim,cosine@l2,angular@l2,equal,0.0,True
+fasttext_cc_en_300,ws353_sim,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_cc_en_300,ws353_sim,cosine@center,angular@center,equal,0.0,True
+fasttext_cc_en_300,ws353_sim,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_cc_en_300,ws353_sim,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_cc_en_300,ws353_sim,cosine@l2,dot@l2,equal,0.0,True
+fasttext_cc_en_300,ws353_sim,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_cc_en_300,ws353_sim,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_cc_en_300,ws353_sim,cosine@raw,pearson@raw,differs (info only),0.0012703706714337626,True
+fasttext_cc_en_300,ws353_sim,cosine@raw,dot@raw,differs (info only),0.10033611788221497,True
+fasttext_cc_en_300,ws353_rel,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_cc_en_300,ws353_rel,cosine@raw,angular@raw,equal,0.0,True
+fasttext_cc_en_300,ws353_rel,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_cc_en_300,ws353_rel,cosine@l2,angular@l2,equal,0.0,True
+fasttext_cc_en_300,ws353_rel,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_cc_en_300,ws353_rel,cosine@center,angular@center,equal,0.0,True
+fasttext_cc_en_300,ws353_rel,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_cc_en_300,ws353_rel,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_cc_en_300,ws353_rel,cosine@l2,dot@l2,equal,0.0,True
+fasttext_cc_en_300,ws353_rel,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_cc_en_300,ws353_rel,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_cc_en_300,ws353_rel,cosine@raw,pearson@raw,differs (info only),0.0005050417856743428,True
+fasttext_cc_en_300,ws353_rel,cosine@raw,dot@raw,differs (info only),0.18925558707665524,True
+fasttext_cc_en_300,rg65,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@raw,angular@raw,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@l2,angular@l2,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@center,angular@center,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@l2,dot@l2,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_cc_en_300,rg65,cosine@raw,pearson@raw,differs (info only),0.0028901787752894093,True
+fasttext_cc_en_300,rg65,cosine@raw,dot@raw,differs (info only),0.18074329949395718,True
+glove840b_300d,simlex999,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove840b_300d,simlex999,cosine@raw,angular@raw,equal,0.0,True
+glove840b_300d,simlex999,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove840b_300d,simlex999,cosine@l2,angular@l2,equal,0.0,True
+glove840b_300d,simlex999,cosine@center,cosine_distance@center,equal,0.0,True
+glove840b_300d,simlex999,cosine@center,angular@center,equal,0.0,True
+glove840b_300d,simlex999,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove840b_300d,simlex999,cosine@abtt,angular@abtt,equal,0.0,True
+glove840b_300d,simlex999,cosine@l2,dot@l2,equal,0.0,True
+glove840b_300d,simlex999,cosine@l2,euclidean@l2,equal,0.0,True
+glove840b_300d,simlex999,cosine@raw,cosine@l2,equal,0.0,True
+glove840b_300d,simlex999,cosine@raw,pearson@raw,differs (info only),0.0002875671198238061,True
+glove840b_300d,simlex999,cosine@raw,dot@raw,differs (info only),0.009827215321334126,True
+glove840b_300d,ws353,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove840b_300d,ws353,cosine@raw,angular@raw,equal,0.0,True
+glove840b_300d,ws353,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove840b_300d,ws353,cosine@l2,angular@l2,equal,0.0,True
+glove840b_300d,ws353,cosine@center,cosine_distance@center,equal,0.0,True
+glove840b_300d,ws353,cosine@center,angular@center,equal,0.0,True
+glove840b_300d,ws353,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove840b_300d,ws353,cosine@abtt,angular@abtt,equal,0.0,True
+glove840b_300d,ws353,cosine@l2,dot@l2,equal,0.0,True
+glove840b_300d,ws353,cosine@l2,euclidean@l2,equal,0.0,True
+glove840b_300d,ws353,cosine@raw,cosine@l2,equal,0.0,True
+glove840b_300d,ws353,cosine@raw,pearson@raw,differs (info only),0.0007074991301263545,True
+glove840b_300d,ws353,cosine@raw,dot@raw,differs (info only),0.02804549307235238,True
+glove840b_300d,ws353_sim,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove840b_300d,ws353_sim,cosine@raw,angular@raw,equal,0.0,True
+glove840b_300d,ws353_sim,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove840b_300d,ws353_sim,cosine@l2,angular@l2,equal,0.0,True
+glove840b_300d,ws353_sim,cosine@center,cosine_distance@center,equal,0.0,True
+glove840b_300d,ws353_sim,cosine@center,angular@center,equal,0.0,True
+glove840b_300d,ws353_sim,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove840b_300d,ws353_sim,cosine@abtt,angular@abtt,equal,0.0,True
+glove840b_300d,ws353_sim,cosine@l2,dot@l2,equal,0.0,True
+glove840b_300d,ws353_sim,cosine@l2,euclidean@l2,equal,0.0,True
+glove840b_300d,ws353_sim,cosine@raw,cosine@l2,equal,0.0,True
+glove840b_300d,ws353_sim,cosine@raw,pearson@raw,differs (info only),0.0017673800753609248,True
+glove840b_300d,ws353_sim,cosine@raw,dot@raw,differs (info only),0.007719944849482463,True
+glove840b_300d,ws353_rel,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove840b_300d,ws353_rel,cosine@raw,angular@raw,equal,0.0,True
+glove840b_300d,ws353_rel,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove840b_300d,ws353_rel,cosine@l2,angular@l2,equal,0.0,True
+glove840b_300d,ws353_rel,cosine@center,cosine_distance@center,equal,0.0,True
+glove840b_300d,ws353_rel,cosine@center,angular@center,equal,0.0,True
+glove840b_300d,ws353_rel,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove840b_300d,ws353_rel,cosine@abtt,angular@abtt,equal,0.0,True
+glove840b_300d,ws353_rel,cosine@l2,dot@l2,equal,0.0,True
+glove840b_300d,ws353_rel,cosine@l2,euclidean@l2,equal,0.0,True
+glove840b_300d,ws353_rel,cosine@raw,cosine@l2,equal,0.0,True
+glove840b_300d,ws353_rel,cosine@raw,pearson@raw,differs (info only),0.0007024164143779044,True
+glove840b_300d,ws353_rel,cosine@raw,dot@raw,differs (info only),0.06480851007484134,True
+glove840b_300d,rg65,cosine@raw,cosine_distance@raw,equal,0.0,True
+glove840b_300d,rg65,cosine@raw,angular@raw,equal,0.0,True
+glove840b_300d,rg65,cosine@l2,cosine_distance@l2,equal,0.0,True
+glove840b_300d,rg65,cosine@l2,angular@l2,equal,0.0,True
+glove840b_300d,rg65,cosine@center,cosine_distance@center,equal,0.0,True
+glove840b_300d,rg65,cosine@center,angular@center,equal,0.0,True
+glove840b_300d,rg65,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+glove840b_300d,rg65,cosine@abtt,angular@abtt,equal,0.0,True
+glove840b_300d,rg65,cosine@l2,dot@l2,equal,0.0,True
+glove840b_300d,rg65,cosine@l2,euclidean@l2,equal,0.0,True
+glove840b_300d,rg65,cosine@raw,cosine@l2,equal,0.0,True
+glove840b_300d,rg65,cosine@raw,pearson@raw,differs (info only),0.0019267858501929025,True
+glove840b_300d,rg65,cosine@raw,dot@raw,differs (info only),0.02408482312741167,True
+word2vec_gnews_300d,simlex999,cosine@raw,cosine_distance@raw,equal,0.0,True
+word2vec_gnews_300d,simlex999,cosine@raw,angular@raw,equal,0.0,True
+word2vec_gnews_300d,simlex999,cosine@l2,cosine_distance@l2,equal,0.0,True
+word2vec_gnews_300d,simlex999,cosine@l2,angular@l2,equal,0.0,True
+word2vec_gnews_300d,simlex999,cosine@center,cosine_distance@center,equal,0.0,True
+word2vec_gnews_300d,simlex999,cosine@center,angular@center,equal,0.0,True
+word2vec_gnews_300d,simlex999,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+word2vec_gnews_300d,simlex999,cosine@abtt,angular@abtt,equal,0.0,True
+word2vec_gnews_300d,simlex999,cosine@l2,dot@l2,equal,0.0,True
+word2vec_gnews_300d,simlex999,cosine@l2,euclidean@l2,equal,0.0,True
+word2vec_gnews_300d,simlex999,cosine@raw,cosine@l2,equal,0.0,True
+word2vec_gnews_300d,simlex999,cosine@raw,pearson@raw,differs (info only),0.0005884683237721844,True
+word2vec_gnews_300d,simlex999,cosine@raw,dot@raw,differs (info only),0.0022755642035056645,True
+word2vec_gnews_300d,ws353,cosine@raw,cosine_distance@raw,equal,0.0,True
+word2vec_gnews_300d,ws353,cosine@raw,angular@raw,equal,0.0,True
+word2vec_gnews_300d,ws353,cosine@l2,cosine_distance@l2,equal,0.0,True
+word2vec_gnews_300d,ws353,cosine@l2,angular@l2,equal,0.0,True
+word2vec_gnews_300d,ws353,cosine@center,cosine_distance@center,equal,0.0,True
+word2vec_gnews_300d,ws353,cosine@center,angular@center,equal,0.0,True
+word2vec_gnews_300d,ws353,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+word2vec_gnews_300d,ws353,cosine@abtt,angular@abtt,equal,0.0,True
+word2vec_gnews_300d,ws353,cosine@l2,dot@l2,equal,0.0,True
+word2vec_gnews_300d,ws353,cosine@l2,euclidean@l2,equal,0.0,True
+word2vec_gnews_300d,ws353,cosine@raw,cosine@l2,equal,0.0,True
+word2vec_gnews_300d,ws353,cosine@raw,pearson@raw,differs (info only),0.0014999118751239382,True
+word2vec_gnews_300d,ws353,cosine@raw,dot@raw,differs (info only),0.006212228094531924,True
+word2vec_gnews_300d,ws353_sim,cosine@raw,cosine_distance@raw,equal,0.0,True
+word2vec_gnews_300d,ws353_sim,cosine@raw,angular@raw,equal,0.0,True
+word2vec_gnews_300d,ws353_sim,cosine@l2,cosine_distance@l2,equal,0.0,True
+word2vec_gnews_300d,ws353_sim,cosine@l2,angular@l2,equal,0.0,True
+word2vec_gnews_300d,ws353_sim,cosine@center,cosine_distance@center,equal,0.0,True
+word2vec_gnews_300d,ws353_sim,cosine@center,angular@center,equal,0.0,True
+word2vec_gnews_300d,ws353_sim,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+word2vec_gnews_300d,ws353_sim,cosine@abtt,angular@abtt,equal,0.0,True
+word2vec_gnews_300d,ws353_sim,cosine@l2,dot@l2,equal,0.0,True
+word2vec_gnews_300d,ws353_sim,cosine@l2,euclidean@l2,equal,0.0,True
+word2vec_gnews_300d,ws353_sim,cosine@raw,cosine@l2,equal,0.0,True
+word2vec_gnews_300d,ws353_sim,cosine@raw,pearson@raw,differs (info only),0.0017589747758314234,True
+word2vec_gnews_300d,ws353_sim,cosine@raw,dot@raw,differs (info only),0.008403990595639121,True
+word2vec_gnews_300d,ws353_rel,cosine@raw,cosine_distance@raw,equal,0.0,True
+word2vec_gnews_300d,ws353_rel,cosine@raw,angular@raw,equal,0.0,True
+word2vec_gnews_300d,ws353_rel,cosine@l2,cosine_distance@l2,equal,0.0,True
+word2vec_gnews_300d,ws353_rel,cosine@l2,angular@l2,equal,0.0,True
+word2vec_gnews_300d,ws353_rel,cosine@center,cosine_distance@center,equal,0.0,True
+word2vec_gnews_300d,ws353_rel,cosine@center,angular@center,equal,0.0,True
+word2vec_gnews_300d,ws353_rel,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+word2vec_gnews_300d,ws353_rel,cosine@abtt,angular@abtt,equal,0.0,True
+word2vec_gnews_300d,ws353_rel,cosine@l2,dot@l2,equal,0.0,True
+word2vec_gnews_300d,ws353_rel,cosine@l2,euclidean@l2,equal,0.0,True
+word2vec_gnews_300d,ws353_rel,cosine@raw,cosine@l2,equal,0.0,True
+word2vec_gnews_300d,ws353_rel,cosine@raw,pearson@raw,differs (info only),0.0015598999105239653,True
+word2vec_gnews_300d,ws353_rel,cosine@raw,dot@raw,differs (info only),0.004597634712291798,True
+word2vec_gnews_300d,rg65,cosine@raw,cosine_distance@raw,equal,0.0,True
+word2vec_gnews_300d,rg65,cosine@raw,angular@raw,equal,0.0,True
+word2vec_gnews_300d,rg65,cosine@l2,cosine_distance@l2,equal,0.0,True
+word2vec_gnews_300d,rg65,cosine@l2,angular@l2,equal,0.0,True
+word2vec_gnews_300d,rg65,cosine@center,cosine_distance@center,equal,0.0,True
+word2vec_gnews_300d,rg65,cosine@center,angular@center,equal,0.0,True
+word2vec_gnews_300d,rg65,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+word2vec_gnews_300d,rg65,cosine@abtt,angular@abtt,equal,0.0,True
+word2vec_gnews_300d,rg65,cosine@l2,dot@l2,equal,0.0,True
+word2vec_gnews_300d,rg65,cosine@l2,euclidean@l2,equal,0.0,True
+word2vec_gnews_300d,rg65,cosine@raw,cosine@l2,equal,0.0,True
+word2vec_gnews_300d,rg65,cosine@raw,pearson@raw,differs (info only),0.007707143400771721,True
+word2vec_gnews_300d,rg65,cosine@raw,dot@raw,differs (info only),0.06453868965001885,True
+fasttext_wiki_news_300d,simlex999,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_wiki_news_300d,simlex999,cosine@raw,angular@raw,equal,0.0,True
+fasttext_wiki_news_300d,simlex999,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_wiki_news_300d,simlex999,cosine@l2,angular@l2,equal,0.0,True
+fasttext_wiki_news_300d,simlex999,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_wiki_news_300d,simlex999,cosine@center,angular@center,equal,0.0,True
+fasttext_wiki_news_300d,simlex999,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_wiki_news_300d,simlex999,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_wiki_news_300d,simlex999,cosine@l2,dot@l2,equal,0.0,True
+fasttext_wiki_news_300d,simlex999,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_wiki_news_300d,simlex999,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_wiki_news_300d,simlex999,cosine@raw,pearson@raw,differs (info only),0.00017318453230219522,True
+fasttext_wiki_news_300d,simlex999,cosine@raw,dot@raw,differs (info only),0.014696519962109966,True
+fasttext_wiki_news_300d,ws353,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_wiki_news_300d,ws353,cosine@raw,angular@raw,equal,0.0,True
+fasttext_wiki_news_300d,ws353,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_wiki_news_300d,ws353,cosine@l2,angular@l2,equal,0.0,True
+fasttext_wiki_news_300d,ws353,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_wiki_news_300d,ws353,cosine@center,angular@center,equal,0.0,True
+fasttext_wiki_news_300d,ws353,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_wiki_news_300d,ws353,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_wiki_news_300d,ws353,cosine@l2,dot@l2,equal,0.0,True
+fasttext_wiki_news_300d,ws353,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_wiki_news_300d,ws353,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_wiki_news_300d,ws353,cosine@raw,pearson@raw,differs (info only),0.0004891016984099328,True
+fasttext_wiki_news_300d,ws353,cosine@raw,dot@raw,differs (info only),0.02150442149117615,True
+fasttext_wiki_news_300d,ws353_sim,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_wiki_news_300d,ws353_sim,cosine@raw,angular@raw,equal,0.0,True
+fasttext_wiki_news_300d,ws353_sim,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_wiki_news_300d,ws353_sim,cosine@l2,angular@l2,equal,0.0,True
+fasttext_wiki_news_300d,ws353_sim,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_wiki_news_300d,ws353_sim,cosine@center,angular@center,equal,0.0,True
+fasttext_wiki_news_300d,ws353_sim,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_wiki_news_300d,ws353_sim,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_wiki_news_300d,ws353_sim,cosine@l2,dot@l2,equal,0.0,True
+fasttext_wiki_news_300d,ws353_sim,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_wiki_news_300d,ws353_sim,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_wiki_news_300d,ws353_sim,cosine@raw,pearson@raw,differs (info only),0.0011949899373179251,True
+fasttext_wiki_news_300d,ws353_sim,cosine@raw,dot@raw,differs (info only),0.0314592218852483,True
+fasttext_wiki_news_300d,ws353_rel,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_wiki_news_300d,ws353_rel,cosine@raw,angular@raw,equal,0.0,True
+fasttext_wiki_news_300d,ws353_rel,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_wiki_news_300d,ws353_rel,cosine@l2,angular@l2,equal,0.0,True
+fasttext_wiki_news_300d,ws353_rel,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_wiki_news_300d,ws353_rel,cosine@center,angular@center,equal,0.0,True
+fasttext_wiki_news_300d,ws353_rel,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_wiki_news_300d,ws353_rel,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_wiki_news_300d,ws353_rel,cosine@l2,dot@l2,equal,0.0,True
+fasttext_wiki_news_300d,ws353_rel,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_wiki_news_300d,ws353_rel,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_wiki_news_300d,ws353_rel,cosine@raw,pearson@raw,differs (info only),0.0024887821729814297,True
+fasttext_wiki_news_300d,ws353_rel,cosine@raw,dot@raw,differs (info only),0.027202672047726473,True
+fasttext_wiki_news_300d,rg65,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_wiki_news_300d,rg65,cosine@raw,angular@raw,equal,0.0,True
+fasttext_wiki_news_300d,rg65,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_wiki_news_300d,rg65,cosine@l2,angular@l2,equal,0.0,True
+fasttext_wiki_news_300d,rg65,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_wiki_news_300d,rg65,cosine@center,angular@center,equal,0.0,True
+fasttext_wiki_news_300d,rg65,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_wiki_news_300d,rg65,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_wiki_news_300d,rg65,cosine@l2,dot@l2,equal,0.0,True
+fasttext_wiki_news_300d,rg65,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_wiki_news_300d,rg65,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_wiki_news_300d,rg65,cosine@raw,pearson@raw,differs (info only),0.0019267858501930135,True
+fasttext_wiki_news_300d,rg65,cosine@raw,dot@raw,differs (info only),0.04218072164732012,True
+fasttext_wiki_news_sub_300d,simlex999,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_wiki_news_sub_300d,simlex999,cosine@raw,angular@raw,equal,0.0,True
+fasttext_wiki_news_sub_300d,simlex999,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,simlex999,cosine@l2,angular@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,simlex999,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_wiki_news_sub_300d,simlex999,cosine@center,angular@center,equal,0.0,True
+fasttext_wiki_news_sub_300d,simlex999,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_wiki_news_sub_300d,simlex999,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_wiki_news_sub_300d,simlex999,cosine@l2,dot@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,simlex999,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,simlex999,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,simlex999,cosine@raw,pearson@raw,differs (info only),0.0006830503808780142,True
+fasttext_wiki_news_sub_300d,simlex999,cosine@raw,dot@raw,differs (info only),0.36283982954643096,True
+fasttext_wiki_news_sub_300d,ws353,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353,cosine@raw,angular@raw,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353,cosine@l2,angular@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353,cosine@center,angular@center,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353,cosine@l2,dot@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353,cosine@raw,pearson@raw,differs (info only),0.0009782033968199766,True
+fasttext_wiki_news_sub_300d,ws353,cosine@raw,dot@raw,differs (info only),0.19069952921315447,True
+fasttext_wiki_news_sub_300d,ws353_sim,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_sim,cosine@raw,angular@raw,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_sim,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_sim,cosine@l2,angular@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_sim,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_sim,cosine@center,angular@center,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_sim,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_sim,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_sim,cosine@l2,dot@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_sim,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_sim,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_sim,cosine@raw,pearson@raw,differs (info only),0.0007817665670362128,True
+fasttext_wiki_news_sub_300d,ws353_sim,cosine@raw,dot@raw,differs (info only),0.1496735655703728,True
+fasttext_wiki_news_sub_300d,ws353_rel,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_rel,cosine@raw,angular@raw,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_rel,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_rel,cosine@l2,angular@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_rel,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_rel,cosine@center,angular@center,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_rel,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_rel,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_rel,cosine@l2,dot@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_rel,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_rel,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,ws353_rel,cosine@raw,pearson@raw,differs (info only),0.0010216966027314922,True
+fasttext_wiki_news_sub_300d,ws353_rel,cosine@raw,dot@raw,differs (info only),0.31494762433301277,True
+fasttext_wiki_news_sub_300d,rg65,cosine@raw,cosine_distance@raw,equal,0.0,True
+fasttext_wiki_news_sub_300d,rg65,cosine@raw,angular@raw,equal,0.0,True
+fasttext_wiki_news_sub_300d,rg65,cosine@l2,cosine_distance@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,rg65,cosine@l2,angular@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,rg65,cosine@center,cosine_distance@center,equal,0.0,True
+fasttext_wiki_news_sub_300d,rg65,cosine@center,angular@center,equal,0.0,True
+fasttext_wiki_news_sub_300d,rg65,cosine@abtt,cosine_distance@abtt,equal,0.0,True
+fasttext_wiki_news_sub_300d,rg65,cosine@abtt,angular@abtt,equal,0.0,True
+fasttext_wiki_news_sub_300d,rg65,cosine@l2,dot@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,rg65,cosine@l2,euclidean@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,rg65,cosine@raw,cosine@l2,equal,0.0,True
+fasttext_wiki_news_sub_300d,rg65,cosine@raw,pearson@raw,differs (info only),0.0013768836599902246,True
+fasttext_wiki_news_sub_300d,rg65,cosine@raw,dot@raw,differs (info only),0.18961654974722764,True

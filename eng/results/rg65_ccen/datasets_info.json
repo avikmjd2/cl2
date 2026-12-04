@@ -1,0 +1,12 @@
+{
+  "rg65": {
+    "kind": "similarity",
+    "n_pairs": 65,
+    "n_original": "65",
+    "n_dropped_words": "0",
+    "n_duplicates": "0",
+    "n_clean": "65",
+    "source_scale": "(0.0, 4.0)",
+    "se_method": "unavailable (no rater data)"
+  }
+}

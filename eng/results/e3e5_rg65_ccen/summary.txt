@@ -1,0 +1,27 @@
+Geometry (raw vectors, frequent words)
+  dimension-adjusted: pc1_share_x_d, top10_share_x_d (1 = even, larger = lopsided), eff_rank_ratio (1 = even, smaller = lopsided), mean_rand_cos
+  raw shares (shrink with dimension, do not compare across dims): pc1_share, top10_share, pc1_share_uncentered
+             model  dim  pc1_share_x_d  top10_share_x_d  eff_rank_ratio  mean_rand_cos  pc1_share  top10_share  pc1_share_uncentered
+fasttext_cc_en_300  300         27.285            6.927           0.626          0.069      0.091        0.231                 0.113
+
+Gap = comparator rho - cosine rho (fixed comparator with paired CI; split-half best-of with split spread)
+             model dataset preprocessing  cosine_rho  gap_fixed  gap_fixed_lo  gap_fixed_hi gap_fixed_verdict  naive_best_gap  gap_split split_winner
+fasttext_cc_en_300    rg65           raw       0.784     -0.003        -0.036         0.026               tie           0.003     -0.010      pearson
+
+Gap decomposition: raw gap = closed by centring + closed by removing top d PCs (d = dim/100) + remaining
+             model dataset  d_top  gap_raw  gap_centred  gap_top_removed  closed_by_centring  closed_by_top_pcs  share_centring  share_top_pcs
+fasttext_cc_en_300    rg65      3   -0.003        0.001           -0.003              -0.004              0.005             NaN            NaN
+
+Geometry vs gap across models (Spearman r; primary rows marked)
+dataset      geometry_metric       gap  n_models  spearman_r  loo_min  loo_max  primary
+   rg65        pc1_share_x_d gap_fixed         1         NaN      NaN      NaN     True
+   rg65      top10_share_x_d gap_fixed         1         NaN      NaN      NaN    False
+   rg65       eff_rank_ratio gap_fixed         1         NaN      NaN      NaN    False
+   rg65        mean_rand_cos gap_fixed         1         NaN      NaN      NaN    False
+   rg65            pc1_share gap_fixed         1         NaN      NaN      NaN    False
+   rg65          top10_share gap_fixed         1         NaN      NaN      NaN    False
+   rg65 pc1_share_uncentered gap_fixed         1         NaN      NaN      NaN    False
+
+Norm sweep: best alpha per model and dataset (alpha 0 = cosine, 1 = dot)
+             model dataset  alpha   rho  rho_lo  rho_hi
+fasttext_cc_en_300    rg65  0.000 0.784   0.648   0.866
