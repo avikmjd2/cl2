@@ -274,5 +274,61 @@ def load_rg65(data_root="data/raw"):
     return build_dataset(DATASETS["rg65"], records, RG65_SCALE, info=info)
 
 
+# Hindi datasets (files in hn/Dataset/). Words are NFC-normalised; scores rescaled to 0-10.
+#   hin_rg63   Hindi RG-65 (63 pairs, 0-4)
+#   hin_ws353  Hindi WordSim-353 subset (235 pairs, 0-10; one pair repeats in reverse order and is
+#              dropped as a duplicate, as for English, leaving 234)
+#   hin_ws353_sim / hin_ws353_rel  its pairs whose English source pair is in the WS-353 similarity /
+#              relatedness subset (Agirre et al., 2009), via hn/Dataset/mappings/hin_ws353_to_ws353.csv
+HN_DATASET_DIR = Path(__file__).resolve().parent.parent / "hn" / "Dataset"
+
+
+def _hindi_rows(path, sep=None):
+    import unicodedata
+    rows = []
+    with open(path, encoding="utf-8-sig") as f:
+        for line in f:
+            parts = line.replace(",", " ").split() if sep == "," else line.split()
+            if len(parts) == 3 and to_float(parts[2]) is not None:
+                rows.append((unicodedata.normalize("NFC", parts[0]), unicodedata.normalize("NFC", parts[1]),
+                             to_float(parts[2])))
+    return rows
+
+
+@register_dataset("hin_rg63", kind="similarity", language="hi")
+def load_hin_rg63(data_root="data/raw"):
+    rows = _hindi_rows(HN_DATASET_DIR / "Hin-RG63.txt")
+    return build_dataset(DATASETS["hin_rg63"], rows, (0.0, 4.0), lowercase=False)
+
+
+def _hin_ws353(spec_name, subset_file, data_root):
+    rows = _hindi_rows(HN_DATASET_DIR / "Hin-WS353.txt", sep=",")
+    if subset_file:
+        with open(HN_DATASET_DIR / "mappings" / "hin_ws353_to_ws353.csv", encoding="utf-8") as f:
+            mapping = list(csv.DictReader(f))
+        assert len(mapping) == len(rows), "mapping and Hin-WS353 differ in length"
+        path = find_file("wordsim353_simrel", subset_file, data_root)
+        _, gold = read_table(path, "\t", header=False)
+        members = {pair_key(r[0].lower(), r[1].lower()) for r in gold if len(r) >= 2}
+        rows = [row for row, m in zip(rows, mapping)
+                if pair_key(m["english_word1"].lower(), m["english_word2"].lower()) in members]
+    return build_dataset(DATASETS[spec_name], rows, TARGET_SCALE, lowercase=False)
+
+
+@register_dataset("hin_ws353", kind="mixed", language="hi")
+def load_hin_ws353(data_root="data/raw"):
+    return _hin_ws353("hin_ws353", None, data_root)
+
+
+@register_dataset("hin_ws353_sim", kind="similarity", language="hi")
+def load_hin_ws353_sim(data_root="data/raw"):
+    return _hin_ws353("hin_ws353_sim", "wordsim_similarity_goldstandard.txt", data_root)
+
+
+@register_dataset("hin_ws353_rel", kind="relatedness", language="hi")
+def load_hin_ws353_rel(data_root="data/raw"):
+    return _hin_ws353("hin_ws353_rel", "wordsim_relatedness_goldstandard.txt", data_root)
+
+
 def load_dataset(name, data_root="data/raw", **kwargs):
     return DATASETS[name].loader(data_root=data_root, **kwargs)
