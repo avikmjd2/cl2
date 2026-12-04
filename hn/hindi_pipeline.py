@@ -284,8 +284,11 @@ def detect_format(file_path):
 READERS = {"text": read_text, "binary": read_binary, "gensim": read_gensim}
 
 
-def load_vectors(file_path, required_words, n_frequent, model_name, meta, fmt="auto"):
+def load_vectors(file_path, required_words, n_frequent, model_name, meta, fmt="auto", lowercase=False):
     """Load the first n_frequent words plus every required word into an eng Embedding.
+
+    lowercase=True lowercases every word and keeps the first (most frequent) of the forms that
+    collide, like lowercase_merge in eng/embeddings.py; use it for cased English vectors.
 
     The first rows are the frequent words, so frequent_matrix(n) gives the same
     sample the English code uses.
@@ -304,6 +307,8 @@ def load_vectors(file_path, required_words, n_frequent, model_name, meta, fmt="a
         if line_number % 250000 == 0:
             print(f"\rScanned {line_number:,} words. Found {len(found)} dataset words.", end="", flush=True)
         word = normalize(word)
+        if lowercase:
+            word = word.lower()
         frequent = len(words) < n_frequent
         wanted = word in words_to_find and word not in found
         if not (frequent or wanted) or word in seen or not word:
@@ -465,6 +470,9 @@ def build_parser(description, default_vectors, default_out, download_url=None, v
     parser.add_argument("--geometry-only", action="store_true",
                         help="Only the space part (geometry and removal geometry); no dataset needed")
     parser.add_argument("--show-pairs", action="store_true", help="Print the score of every pair")
+    parser.add_argument("--lowercase", action="store_true",
+                        help="Lowercase vector and dataset words, keeping the most frequent form "
+                             "(for cased English vectors such as cc.en.300; same as eng/embeddings.py)")
     return parser
 
 
@@ -483,6 +491,8 @@ def run(args, model_name, meta, download_url=None):
     word_pairs = []
     if not args.geometry_only:
         word_pairs = load_dataset(dataset_path)
+        if getattr(args, "lowercase", False):
+            word_pairs = [(a.lower(), b.lower(), h) for a, b, h in word_pairs]
         print(f"\nLoaded {len(word_pairs)} word pairs from {dataset_name} ({dataset_path}).")
     required = {w for w1, w2, _ in word_pairs for w in (w1, w2)}
 
@@ -494,7 +504,8 @@ def run(args, model_name, meta, download_url=None):
             sys.exit(f"Vector file not found: {args.vectors}{hint}")
 
     print(f"\nLoading the {args.n_stats:,} most frequent words and the dataset words...")
-    emb, n_stats = load_vectors(args.vectors, required, args.n_stats, model_name, meta, args.format)
+    emb, n_stats = load_vectors(args.vectors, required, args.n_stats, model_name, meta, args.format,
+                                lowercase=getattr(args, "lowercase", False))
     print(f"Loaded {len(emb):,} vectors of dimension {emb.dim} ({n_stats:,} frequent words).")
     if n_stats < args.n_stats:
         print(f"Warning: the file has only {n_stats:,} words, fewer than --n-stats.", file=sys.stderr)
@@ -578,7 +589,7 @@ def run(args, model_name, meta, download_url=None):
         "model": emb.name, "meta": emb.meta, "vectors": str(args.vectors),
         "dataset": None if args.geometry_only else str(dataset_path),
         "dataset_name": None if args.geometry_only else dataset_name, "coverage": coverage,
-        "measures": measures, "n_stats_requested": args.n_stats, "n_stats_used": n_stats,
+        "lowercase": getattr(args, "lowercase", False), "measures": measures, "n_stats_requested": args.n_stats, "n_stats_used": n_stats,
         "geometry": {k: v for k, v in asdict(cfg).items() if k != "eval"}, "eval": asdict(cfg.eval),
     }
     with open(args.out_dir / "config.json", "w", encoding="utf-8") as f:
