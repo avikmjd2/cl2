@@ -1,0 +1,18 @@
+\begin{tabular}{lrlllr}
+\toprule
+Model & $d$ & Algorithm & Corpus & Subw. & CV$_{\|v\|}$ \\
+\midrule
+GloVe 6B 50d & 50 & GloVe & Wiki+Gigaword 6B & no & 0.17 \\
+GloVe 6B 100d & 100 & GloVe & Wiki+Gigaword 6B & no & 0.14 \\
+GloVe 6B 200d & 200 & GloVe & Wiki+Gigaword 6B & no & 0.13 \\
+GloVe 6B 300d & 300 & GloVe & Wiki+Gigaword 6B & no & 0.14 \\
+GloVe 840B & 300 & GloVe & Common Crawl 840B & no & 0.15 \\
+fT wiki-news & 300 & fastText & Wiki+UMBC+news 16B & no & 0.12 \\
+fT wiki-news+sub & 300 & fastText & Wiki+UMBC+news 16B & yes & 0.65 \\
+fT cc.en.300 & 300 & fastText CBOW & Common Crawl+Wiki & yes & 0.78 \\
+w2v GoogleNews & 300 & word2vec SGNS & Google News 100B & no & 0.31 \\
+\midrule
+fT cc.hi.300 & 300 & fastText CBOW & Common Crawl+Wiki & yes & 0.60 \\
+w2v Hindi (HF) & 300 & word2vec SG & about 82M tokens & no & 0.39 \\
+\bottomrule
+\end{tabular}

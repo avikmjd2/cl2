@@ -1,0 +1,83 @@
+\begin{thebibliography}{13}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Ethayarajh(2019)}]{ethayarajh2019}
+Kawin Ethayarajh. 2019.
+\newblock How contextual are contextualized word representations? {C}omparing
+  the geometry of {BERT}, {ELMo}, and {GPT-2} embeddings.
+\newblock In \emph{Proceedings of EMNLP-IJCNLP}.
+
+\bibitem[{Gong et~al.(2018)Gong, He, Tan, Qin, Wang, and Liu}]{gong2018}
+Chengyue Gong, Di~He, Xu~Tan, Tao Qin, Liwei Wang, and Tie-Yan Liu. 2018.
+\newblock {FRAGE}: Frequency-agnostic word representation.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Grave et~al.(2018)Grave, Bojanowski, Gupta, Joulin, and
+  Mikolov}]{grave2018}
+Edouard Grave, Piotr Bojanowski, Prakhar Gupta, Armand Joulin, and Tomas
+  Mikolov. 2018.
+\newblock Learning word vectors for 157 languages.
+\newblock In \emph{Proceedings of LREC}.
+
+\bibitem[{Levy et~al.(2015)Levy, Goldberg, and Dagan}]{levy2015}
+Omer Levy, Yoav Goldberg, and Ido Dagan. 2015.
+\newblock Improving distributional similarity with lessons learned from word
+  embeddings.
+\newblock \emph{Transactions of the Association for Computational Linguistics},
+  3.
+
+\bibitem[{Mikolov et~al.(2018)Mikolov, Grave, Bojanowski, Puhrsch, and
+  Joulin}]{mikolov2018}
+Tomas Mikolov, Edouard Grave, Piotr Bojanowski, Christian Puhrsch, and Armand
+  Joulin. 2018.
+\newblock Advances in pre-training distributed word representations.
+\newblock In \emph{Proceedings of LREC}.
+
+\bibitem[{Mikolov et~al.(2013)Mikolov, Sutskever, Chen, Corrado, and
+  Dean}]{mikolov2013}
+Tomas Mikolov, Ilya Sutskever, Kai Chen, Greg Corrado, and Jeffrey Dean. 2013.
+\newblock Distributed representations of words and phrases and their
+  compositionality.
+\newblock In \emph{Advances in Neural Information Processing Systems}.
+
+\bibitem[{Mimno and Thompson(2017)}]{mimno2017}
+David Mimno and Laure Thompson. 2017.
+\newblock The strange geometry of skip-gram with negative sampling.
+\newblock In \emph{Proceedings of EMNLP}.
+
+\bibitem[{Mu and Viswanath(2018)}]{mu2018}
+Jiaqi Mu and Pramod Viswanath. 2018.
+\newblock All-but-the-top: Simple and effective postprocessing for word
+  representations.
+\newblock In \emph{Proceedings of ICLR}.
+
+\bibitem[{Pennington et~al.(2014)Pennington, Socher, and
+  Manning}]{pennington2014}
+Jeffrey Pennington, Richard Socher, and Christopher Manning. 2014.
+\newblock {GloVe}: Global vectors for word representation.
+\newblock In \emph{Proceedings of EMNLP}.
+
+\bibitem[{Santus et~al.(2018)Santus, Wang, Chersoni, and Zhang}]{santus2018}
+Enrico Santus, Hongmin Wang, Emmanuele Chersoni, and Yue Zhang. 2018.
+\newblock A rank-based similarity metric for word embeddings.
+\newblock In \emph{Proceedings of ACL (Short Papers)}.
+
+\bibitem[{Timkey and van Schijndel(2021)}]{timkey2021}
+William Timkey and Marten van Schijndel. 2021.
+\newblock All bark and no bite: Rogue dimensions in transformer language models
+  obscure representational quality.
+\newblock In \emph{Proceedings of EMNLP}.
+
+\bibitem[{Zhelezniak et~al.(2019)Zhelezniak, Savkov, Shen, and
+  Hammerla}]{zhelezniak2019}
+Vitalii Zhelezniak, Aleksandar Savkov, April Shen, and Nils Hammerla. 2019.
+\newblock Correlation coefficients and semantic textual similarity.
+\newblock In \emph{Proceedings of NAACL-HLT}.
+
+\bibitem[{Zhou et~al.(2022)Zhou, Ethayarajh, Card, and Jurafsky}]{zhou2022}
+Kaitlyn Zhou, Kawin Ethayarajh, Dallas Card, and Dan Jurafsky. 2022.
+\newblock Problems with cosine as a measure of embedding similarity for high
+  frequency words.
+\newblock In \emph{Proceedings of ACL (Short Papers)}.
+
+\end{thebibliography}

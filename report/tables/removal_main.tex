@@ -1,0 +1,17 @@
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{4}{c}{gap, mean of SimLex and WS-353} & \multicolumn{2}{c}{$\Delta\rho$, top 10 removed} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-7}
+Model & raw & centred & top 10 & rand.\ 10 & cosine & vec.\ Sp. \\
+\midrule
+GloVe 6B 50d & +.040 & +.019 & $-$.007 & +.012 & +.072 & +.022 \\
+GloVe 6B 100d & +.050 & +.038 & $-$.014 & +.031 & +.090 & +.021 \\
+GloVe 6B 200d & +.048 & +.036 & $-$.004 & +.035 & +.078 & +.028 \\
+GloVe 6B 300d & +.043 & +.042 & $-$.001 & +.042 & +.055 & +.020 \\
+GloVe 840B & +.107 & +.078 & +.000 & +.075 & +.119 & +.023 \\
+fT wiki-news & +.050 & +.031 & $-$.002 & +.030 & +.070 & +.015 \\
+fT wiki-news+sub & +.047 & +.020 & $-$.008 & +.019 & +.096 & +.040 \\
+fT cc.en.300 & $-$.007 & +.002 & $-$.011 & +.002 & +.031 & +.030 \\
+w2v GoogleNews & $-$.006 & $-$.005 & $-$.005 & $-$.007 & +.004 & +.008 \\
+\bottomrule
+\end{tabular}

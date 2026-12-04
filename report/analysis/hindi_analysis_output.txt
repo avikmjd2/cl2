@@ -1,0 +1,400 @@
+
+====================================================================================================
+0. Provenance
+====================================================================================================
+                  dim                  source                          corpus              algorithm   norm_cv
+model                                                                                                         
+fasttext_hi_50d    50  pretrained_pca_reduced          common_crawl+wikipedia  fasttext_cbow_subword  0.691817
+fasttext_hi_100d  100  pretrained_pca_reduced          common_crawl+wikipedia  fasttext_cbow_subword  0.647876
+fasttext_hi_200d  200  pretrained_pca_reduced          common_crawl+wikipedia  fasttext_cbow_subword  0.615651
+fasttext_hi_300d  300              pretrained          common_crawl+wikipedia  fasttext_cbow_subword  0.594267
+w2v_hi_50d         50  pretrained_pca_reduced  hi_wikipedia+iitb+kaggle+bible          word2vec_sgns  0.360474
+w2v_hi_100d       100  pretrained_pca_reduced  hi_wikipedia+iitb+kaggle+bible          word2vec_sgns  0.364111
+w2v_hi_200d       200  pretrained_pca_reduced  hi_wikipedia+iitb+kaggle+bible          word2vec_sgns  0.381534
+w2v_hi_300d       300              pretrained  hi_wikipedia+iitb+kaggle+bible          word2vec_sgns  0.393384
+
+The 50d/100d/200d models are PCA reductions of the 300d model of the same family:
+only 2 independent Hindi models. Cross-model statistics below are reported with that caveat.
+
+====================================================================================================
+1. Calibration: Hindi pipeline vs English pipeline, cc.en.300 on WordSim-353 (raw)
+====================================================================================================
+     measure  hindi_pipeline_rho  hindi_n  english_pipeline_rho  english_n  abs_diff
+      cosine              0.7024      353                0.7063        351    0.0039
+         dot              0.5953      353                0.5920        351    0.0033
+   euclidean              0.0927      353                0.0987        351    0.0060
+   manhattan              0.0964      353                0.1028        351    0.0064
+spearman_vec              0.6897      353                0.6939        351    0.0042
+(The two pipelines differ by 2 pairs: the English loader drops duplicate pairs.)
+
+====================================================================================================
+2. Gap = rho(vector Spearman) - rho(cosine), raw vectors, Holm over 32 tests
+====================================================================================================
+           model       dataset  n_used  cosine_rho  comparator_rho  gap_fixed  gap_fixed_lo  gap_fixed_hi  gap_fixed_p gap_fixed_verdict  holm_p holm_verdict
+ fasttext_hi_50d      hin_rg63      63       0.592           0.573     -0.019        -0.102         0.083        0.630               tie   1.000          tie
+ fasttext_hi_50d     hin_ws353     234       0.494           0.535      0.042         0.010         0.076        0.014            better   0.434          tie
+ fasttext_hi_50d hin_ws353_sim     127       0.538           0.562      0.024        -0.022         0.071        0.358               tie   1.000          tie
+ fasttext_hi_50d hin_ws353_rel     178       0.515           0.558      0.043        -0.005         0.090        0.076               tie   1.000          tie
+fasttext_hi_100d      hin_rg63      63       0.695           0.710      0.015        -0.051         0.088        0.724               tie   1.000          tie
+fasttext_hi_100d     hin_ws353     234       0.550           0.592      0.042         0.005         0.079        0.026            better   0.728          tie
+fasttext_hi_100d hin_ws353_sim     127       0.568           0.611      0.044        -0.004         0.096        0.070               tie   1.000          tie
+fasttext_hi_100d hin_ws353_rel     178       0.561           0.594      0.033        -0.018         0.088        0.170               tie   1.000          tie
+fasttext_hi_200d      hin_rg63      63       0.719           0.678     -0.041        -0.125         0.026        0.258               tie   1.000          tie
+fasttext_hi_200d     hin_ws353     234       0.561           0.580      0.018        -0.019         0.057        0.322               tie   1.000          tie
+fasttext_hi_200d hin_ws353_sim     127       0.598           0.617      0.018        -0.034         0.078        0.472               tie   1.000          tie
+fasttext_hi_200d hin_ws353_rel     178       0.561           0.573      0.012        -0.037         0.061        0.598               tie   1.000          tie
+fasttext_hi_300d      hin_rg63      63       0.754           0.742     -0.012        -0.050         0.027        0.532               tie   1.000          tie
+fasttext_hi_300d     hin_ws353     234       0.550           0.593      0.044         0.012         0.083        0.016            better   0.480          tie
+fasttext_hi_300d hin_ws353_sim     127       0.577           0.603      0.026        -0.018         0.079        0.270               tie   1.000          tie
+fasttext_hi_300d hin_ws353_rel     178       0.535           0.588      0.053         0.009         0.104        0.018            better   0.522          tie
+      w2v_hi_50d      hin_rg63      63       0.449           0.426     -0.023        -0.191         0.189        0.762               tie   1.000          tie
+      w2v_hi_50d     hin_ws353     234       0.412           0.413      0.001        -0.049         0.053        0.948               tie   1.000          tie
+      w2v_hi_50d hin_ws353_sim     127       0.430           0.432      0.002        -0.065         0.066        0.996               tie   1.000          tie
+      w2v_hi_50d hin_ws353_rel     178       0.416           0.456      0.040        -0.021         0.104        0.190               tie   1.000          tie
+     w2v_hi_100d      hin_rg63      63       0.449           0.361     -0.088        -0.279         0.101        0.362               tie   1.000          tie
+     w2v_hi_100d     hin_ws353     234       0.412           0.412      0.000        -0.057         0.057        0.982               tie   1.000          tie
+     w2v_hi_100d hin_ws353_sim     127       0.433           0.437      0.004        -0.064         0.069        0.900               tie   1.000          tie
+     w2v_hi_100d hin_ws353_rel     178       0.418           0.442      0.024        -0.044         0.095        0.470               tie   1.000          tie
+     w2v_hi_200d      hin_rg63      63       0.439           0.300     -0.139        -0.354         0.078        0.186               tie   1.000          tie
+     w2v_hi_200d     hin_ws353     234       0.414           0.419      0.005        -0.058         0.065        0.886               tie   1.000          tie
+     w2v_hi_200d hin_ws353_sim     127       0.420           0.427      0.007        -0.072         0.076        0.916               tie   1.000          tie
+     w2v_hi_200d hin_ws353_rel     178       0.428           0.447      0.019        -0.065         0.087        0.606               tie   1.000          tie
+     w2v_hi_300d      hin_rg63      63       0.452           0.454      0.002        -0.038         0.045        0.928               tie   1.000          tie
+     w2v_hi_300d     hin_ws353     234       0.413           0.434      0.021         0.006         0.037        0.006            better   0.192          tie
+     w2v_hi_300d hin_ws353_sim     127       0.411           0.423      0.012        -0.006         0.031        0.198               tie   1.000          tie
+     w2v_hi_300d hin_ws353_rel     178       0.427           0.448      0.020         0.003         0.040        0.030            better   0.810          tie
+
+Uncorrected verdicts: {'tie': 26, 'better': 6}
+Holm verdicts:       {'tie': 32}
+
+Holm over the 8 tests of the two original 300d models only:
+           model       dataset  gap_fixed  gap_fixed_p  holm_p_300d
+fasttext_hi_300d      hin_rg63     -0.012        0.532        1.000
+fasttext_hi_300d     hin_ws353      0.044        0.016        0.112
+fasttext_hi_300d hin_ws353_sim      0.026        0.270        0.810
+fasttext_hi_300d hin_ws353_rel      0.053        0.018        0.112
+     w2v_hi_300d      hin_rg63      0.002        0.928        1.000
+     w2v_hi_300d     hin_ws353      0.021        0.006        0.048
+     w2v_hi_300d hin_ws353_sim      0.012        0.198        0.792
+     w2v_hi_300d hin_ws353_rel      0.020        0.030        0.150
+
+Mean gap by family and dataset:
+dataset      hin_rg63  hin_ws353  hin_ws353_rel  hin_ws353_sim
+family                                                        
+fasttext_hi    -0.014      0.036          0.035          0.028
+w2v_hi         -0.062      0.007          0.026          0.006
+
+====================================================================================================
+3. Removal: top principal components vs random directions (gap after centring and removal)
+====================================================================================================
+           model       dataset    raw  centred   top1  rand1   top2  rand2   top3  rand3   top5  rand5  top10  rand10
+ fasttext_hi_50d      hin_rg63 -0.019   +0.064 -0.017 +0.062 -0.000 +0.049 -0.001 +0.063 +0.031 +0.031 -0.025  +0.038
+fasttext_hi_100d      hin_rg63 +0.015   +0.067 +0.005 +0.057 +0.012 +0.056 +0.025 +0.055 +0.007 +0.053 -0.003  +0.060
+fasttext_hi_200d      hin_rg63 -0.041   -0.009 -0.059 -0.008 -0.063 -0.003 -0.046 -0.001 -0.051 +0.002 -0.036  +0.008
+fasttext_hi_300d      hin_rg63 -0.012   +0.031 +0.022 +0.032 +0.019 +0.032 +0.024 +0.035 +0.025 +0.030 +0.016  +0.032
+      w2v_hi_50d      hin_rg63 -0.023   -0.025 -0.029 -0.024 -0.010 -0.011 +0.028 -0.008 +0.026 +0.000 +0.048  -0.037
+     w2v_hi_100d      hin_rg63 -0.088   -0.046 -0.053 -0.030 -0.023 -0.027 +0.016 -0.069 -0.023 -0.042 -0.028  -0.033
+     w2v_hi_200d      hin_rg63 -0.139   -0.107 -0.071 -0.102 -0.059 -0.095 -0.054 -0.096 -0.065 -0.092 -0.058  -0.104
+     w2v_hi_300d      hin_rg63 +0.002   +0.002 +0.010 +0.004 +0.013 +0.004 +0.007 +0.005 -0.028 +0.005 -0.016  +0.000
+ fasttext_hi_50d     hin_ws353 +0.042   +0.048 +0.023 +0.046 +0.016 +0.047 +0.017 +0.054 +0.019 +0.038 -0.011  +0.033
+fasttext_hi_100d     hin_ws353 +0.042   +0.039 +0.007 +0.039 -0.001 +0.037 +0.003 +0.035 +0.003 +0.035 -0.013  +0.031
+fasttext_hi_200d     hin_ws353 +0.018   +0.014 -0.010 +0.016 -0.020 +0.017 -0.012 +0.012 -0.011 +0.019 -0.026  +0.016
+fasttext_hi_300d     hin_ws353 +0.044   +0.027 -0.005 +0.028 -0.009 +0.028 -0.010 +0.028 -0.011 +0.027 -0.016  +0.024
+      w2v_hi_50d     hin_ws353 +0.001   -0.040 -0.027 -0.038 -0.014 -0.025 -0.033 -0.037 -0.028 -0.017 -0.026  -0.028
+     w2v_hi_100d     hin_ws353 +0.000   -0.024 -0.016 -0.019 -0.015 -0.028 -0.027 -0.026 -0.019 -0.024 -0.023  -0.006
+     w2v_hi_200d     hin_ws353 +0.005   -0.013 -0.012 -0.016 -0.020 -0.012 -0.032 -0.007 -0.015 -0.023 -0.018  -0.014
+     w2v_hi_300d     hin_ws353 +0.021   +0.017 +0.012 +0.017 +0.007 +0.017 +0.007 +0.016 +0.005 +0.018 -0.005  +0.016
+ fasttext_hi_50d hin_ws353_rel +0.043   +0.016 +0.016 +0.020 +0.006 +0.020 +0.005 +0.022 +0.017 +0.019 -0.023  +0.011
+fasttext_hi_100d hin_ws353_rel +0.033   +0.022 +0.003 +0.020 -0.008 +0.015 -0.003 +0.009 +0.004 +0.011 -0.017  +0.011
+fasttext_hi_200d hin_ws353_rel +0.012   -0.007 -0.018 -0.003 -0.033 -0.004 -0.022 -0.010 -0.007 -0.002 -0.030  -0.004
+fasttext_hi_300d hin_ws353_rel +0.053   +0.021 -0.002 +0.021 -0.008 +0.022 -0.011 +0.022 -0.014 +0.022 -0.019  +0.018
+      w2v_hi_50d hin_ws353_rel +0.040   -0.016 -0.004 -0.012 +0.012 +0.004 -0.017 -0.021 -0.031 +0.009 -0.041  -0.004
+     w2v_hi_100d hin_ws353_rel +0.024   -0.015 -0.007 -0.009 -0.005 -0.017 -0.029 -0.012 -0.036 -0.010 -0.043  +0.006
+     w2v_hi_200d hin_ws353_rel +0.019   -0.012 -0.015 -0.015 -0.021 -0.008 -0.045 -0.005 -0.036 -0.023 -0.039  -0.008
+     w2v_hi_300d hin_ws353_rel +0.020   +0.017 +0.013 +0.018 +0.010 +0.017 +0.009 +0.016 +0.001 +0.019 -0.008  +0.015
+ fasttext_hi_50d hin_ws353_sim +0.024   +0.043 +0.014 +0.042 +0.008 +0.039 +0.018 +0.052 +0.021 +0.028 -0.003  +0.034
+fasttext_hi_100d hin_ws353_sim +0.044   +0.034 +0.006 +0.035 -0.003 +0.032 +0.003 +0.032 -0.002 +0.031 -0.018  +0.030
+fasttext_hi_200d hin_ws353_sim +0.018   +0.011 -0.009 +0.011 -0.020 +0.012 -0.014 +0.004 -0.014 +0.012 -0.037  +0.014
+fasttext_hi_300d hin_ws353_sim +0.026   +0.005 -0.011 +0.006 -0.009 +0.007 -0.011 +0.006 -0.000 +0.006 -0.016  +0.005
+      w2v_hi_50d hin_ws353_sim +0.002   -0.020 -0.008 -0.026 -0.015 -0.025 -0.027 -0.022 -0.026 -0.003 +0.006  -0.027
+     w2v_hi_100d hin_ws353_sim +0.004   +0.001 +0.010 +0.001 -0.004 -0.012 -0.007 -0.014 +0.004 -0.004 -0.006  +0.000
+     w2v_hi_200d hin_ws353_sim +0.007   +0.011 +0.007 +0.008 -0.013 +0.008 -0.011 +0.009 +0.005 +0.002 -0.005  +0.000
+     w2v_hi_300d hin_ws353_sim +0.012   +0.009 +0.001 +0.007 -0.005 +0.009 -0.007 +0.006 +0.007 +0.010 +0.001  +0.010
+
+Change from the centred gap, mean over the 4 datasets (negative = gap shrinks):
+                  dtop1  drand1  dtop3  drand3  dtop10  drand10
+model                                                          
+fasttext_hi_50d  -0.034  -0.000 -0.033   0.005  -0.058   -0.014
+fasttext_hi_100d -0.035  -0.003 -0.034  -0.008  -0.053   -0.007
+fasttext_hi_200d -0.027   0.002 -0.025  -0.001  -0.034    0.007
+fasttext_hi_300d -0.020   0.001 -0.023   0.002  -0.030   -0.001
+w2v_hi_50d        0.008   0.000  0.013   0.003   0.022    0.001
+w2v_hi_100d       0.005   0.007  0.010  -0.009  -0.004    0.013
+w2v_hi_200d       0.007  -0.001 -0.006   0.006  -0.000   -0.001
+w2v_hi_300d      -0.002   0.000 -0.007  -0.001  -0.018   -0.001
+
+Hin-WS353 only: top-10 gap range [-0.026, -0.005], random-10 gap range [-0.028, +0.033]
+
+====================================================================================================
+4. Cosine and vector Spearman gain from removing top components (Hin-WS353, mean over datasets)
+====================================================================================================
+                  cosine_gain  spearman_vec_gain
+model                                           
+fasttext_hi_50d         0.033              0.016
+fasttext_hi_100d        0.042              0.009
+fasttext_hi_200d        0.044              0.013
+fasttext_hi_300d        0.041              0.012
+w2v_hi_50d              0.043              0.019
+w2v_hi_100d             0.033              0.027
+w2v_hi_200d             0.034              0.024
+w2v_hi_300d             0.034              0.026
+
+====================================================================================================
+5. Geometry vs gap across the 8 Hindi models (Spearman r, exact permutation p)
+====================================================================================================
+Only 2 independent models, so these are descriptive. Within a family the PCA-reduced
+models share the dominant directions of the 300d model by construction.
+      dataset          metric   r_8  perm_p_8  r_within_fasttext  r_within_w2v
+     hin_rg63   pc1_share_x_d +0.45     +0.27              +0.00         +0.20
+     hin_rg63 top10_share_x_d +0.14     +0.75              +0.00         +0.20
+     hin_rg63  eff_rank_ratio -0.31     +0.46              +0.00         +0.20
+     hin_rg63   mean_rand_cos +0.45     +0.27              +0.00         +0.40
+     hin_rg63         norm_cv +0.50     +0.22              +0.00         +0.20
+    hin_ws353   pc1_share_x_d +0.83     +0.02              +0.40         +0.80
+    hin_ws353 top10_share_x_d +0.48     +0.24              +0.40         +0.80
+    hin_ws353  eff_rank_ratio -0.50     +0.22              +0.40         +0.80
+    hin_ws353   mean_rand_cos +0.55     +0.17              -0.40         -0.60
+    hin_ws353         norm_cv +0.76     +0.04              -0.40         +0.80
+hin_ws353_sim   pc1_share_x_d +0.88     +0.01              +0.00         +1.00
+hin_ws353_sim top10_share_x_d +0.45     +0.27              +0.00         +1.00
+hin_ws353_sim  eff_rank_ratio -0.64     +0.10              +0.00         +1.00
+hin_ws353_sim   mean_rand_cos +0.67     +0.08              +0.00         -0.80
+hin_ws353_sim         norm_cv +0.88     +0.01              +0.00         +1.00
+hin_ws353_rel   pc1_share_x_d +0.14     +0.75              +0.20         -0.80
+hin_ws353_rel top10_share_x_d -0.26     +0.54              +0.20         -0.80
+hin_ws353_rel  eff_rank_ratio -0.43     +0.30              +0.20         -0.80
+hin_ws353_rel   mean_rand_cos +0.45     +0.27              -0.20         +1.00
+hin_ws353_rel         norm_cv +0.17     +0.70              -0.20         -0.80
+
+Geometry (raw vectors):
+                  pc1_share_x_d  top10_share_x_d  eff_rank_ratio  mean_rand_cos  norm_cv
+model                                                                                   
+fasttext_hi_50d          10.523            2.442           0.662          0.148    0.692
+fasttext_hi_100d         14.805            3.439           0.685          0.115    0.648
+fasttext_hi_200d         20.423            4.747           0.714          0.081    0.616
+fasttext_hi_300d         24.919            5.795           0.719          0.068    0.594
+w2v_hi_50d                4.731            2.421           0.759          0.036    0.360
+w2v_hi_100d               6.170            3.158           0.796          0.025    0.364
+w2v_hi_200d               7.675            3.930           0.840          0.018    0.382
+w2v_hi_300d               8.826            4.519           0.849          0.020    0.393
+
+Held-out check of the exploratory English number (coordinate concentration of the top PC).
+300d models only: PCA reduction makes each top component a single coordinate, so the reduced
+sizes have IPR x d close to d by construction. English reference: models with a SimLex gap
+have IPR x d 11 to 129; the two without have 3.0 (word2vec) and 17.1 (cc.en.300).
+                  rogue_cc_top1  coord_share_x_d  pc1_ipr_x_d  gap_hin_rg63  gap_hin_ws353  gap_hin_ws353_sim  gap_hin_ws353_rel
+model                                                                                                                           
+fasttext_hi_300d          0.031           10.436       57.572        -0.012          0.044              0.026              0.053
+w2v_hi_300d               0.001            1.711        2.711         0.002          0.021              0.012              0.020
+
+PCA-reduced sizes, IPR x d vs d (artefact):
+                  dim  pc1_ipr_x_d
+model                             
+fasttext_hi_50d    50         49.1
+fasttext_hi_100d  100         98.0
+fasttext_hi_200d  200        196.0
+fasttext_hi_300d  300         57.6
+w2v_hi_50d         50         40.4
+w2v_hi_100d       100         80.8
+w2v_hi_200d       200        161.0
+w2v_hi_300d       300          2.7
+
+====================================================================================================
+6. Length rule: Euclidean / dot minus cosine (raw) vs spread of vector lengths
+====================================================================================================
+measure           euclidean    dot  norm_cv
+model                                      
+fasttext_hi_50d      -0.366 -0.225    0.692
+fasttext_hi_100d     -0.442 -0.210    0.648
+fasttext_hi_200d     -0.491 -0.191    0.616
+fasttext_hi_300d     -0.501 -0.182    0.594
+w2v_hi_50d           -0.171  0.014    0.360
+w2v_hi_100d          -0.214  0.031    0.364
+w2v_hi_200d          -0.251  0.027    0.382
+w2v_hi_300d          -0.273  0.040    0.393
+  8 Hindi models: norm_cv vs euclidean - cosine: r = -0.76, exact p = 0.037 (descriptive)
+  8 Hindi models: norm_cv vs dot - cosine: r = -0.79, exact p = 0.028 (descriptive)
+
+Cells where dot / Euclidean is better or worse than cosine (raw, uncorrected):
+verdict    better  tie  worse
+measure                      
+dot             2   21      9
+euclidean       0    1     31
+
+Dot product vs cosine, raw, per cell:
+           model       dataset   diff     lo     hi verdict
+ fasttext_hi_50d      hin_rg63 -0.101 -0.319 +0.104     tie
+ fasttext_hi_50d     hin_ws353 -0.249 -0.385 -0.119   worse
+ fasttext_hi_50d hin_ws353_sim -0.174 -0.337 -0.009   worse
+ fasttext_hi_50d hin_ws353_rel -0.378 -0.528 -0.230   worse
+fasttext_hi_100d      hin_rg63 -0.100 -0.317 +0.049     tie
+fasttext_hi_100d     hin_ws353 -0.240 -0.378 -0.114   worse
+fasttext_hi_100d hin_ws353_sim -0.144 -0.299 +0.017     tie
+fasttext_hi_100d hin_ws353_rel -0.355 -0.504 -0.205   worse
+fasttext_hi_200d      hin_rg63 -0.108 -0.278 +0.031     tie
+fasttext_hi_200d     hin_ws353 -0.217 -0.348 -0.098   worse
+fasttext_hi_200d hin_ws353_sim -0.116 -0.261 +0.042     tie
+fasttext_hi_200d hin_ws353_rel -0.325 -0.466 -0.182   worse
+fasttext_hi_300d      hin_rg63 -0.114 -0.292 +0.014     tie
+fasttext_hi_300d     hin_ws353 -0.206 -0.331 -0.090   worse
+fasttext_hi_300d hin_ws353_sim -0.105 -0.247 +0.046     tie
+fasttext_hi_300d hin_ws353_rel -0.303 -0.438 -0.164   worse
+      w2v_hi_50d      hin_rg63 -0.029 -0.157 +0.108     tie
+      w2v_hi_50d     hin_ws353 +0.028 -0.027 +0.089     tie
+      w2v_hi_50d hin_ws353_sim +0.056 -0.014 +0.147     tie
+      w2v_hi_50d hin_ws353_rel +0.001 -0.055 +0.068     tie
+     w2v_hi_100d      hin_rg63 -0.014 -0.128 +0.121     tie
+     w2v_hi_100d     hin_ws353 +0.046 -0.017 +0.109     tie
+     w2v_hi_100d hin_ws353_sim +0.072 -0.006 +0.169     tie
+     w2v_hi_100d hin_ws353_rel +0.021 -0.042 +0.088     tie
+     w2v_hi_200d      hin_rg63 -0.062 -0.192 +0.077     tie
+     w2v_hi_200d     hin_ws353 +0.054 -0.017 +0.128     tie
+     w2v_hi_200d hin_ws353_sim +0.094 +0.002 +0.203  better
+     w2v_hi_200d hin_ws353_rel +0.024 -0.048 +0.101     tie
+     w2v_hi_300d      hin_rg63 -0.056 -0.203 +0.076     tie
+     w2v_hi_300d     hin_ws353 +0.068 -0.007 +0.150     tie
+     w2v_hi_300d hin_ws353_sim +0.115 +0.016 +0.238  better
+     w2v_hi_300d hin_ws353_rel +0.032 -0.041 +0.111     tie
+
+Pooled with English (one model per family; Hindi 300d only), from length_rule.csv:
+language                  model  length_cv  euclid_minus_cos  dot_minus_cos
+      en          GloVe 6B 300d      0.139            -0.106         -0.001
+      en             GloVe 840B      0.146            -0.093          0.013
+      en     fastText cc.en.300      0.784            -0.497         -0.179
+      en     fastText wiki-news      0.118            -0.166         -0.005
+      en fastText wiki-news+sub      0.653            -0.364         -0.242
+      en    word2vec GoogleNews      0.312            -0.191         -0.011
+      hi     fastText cc.hi.300      0.596            -0.549         -0.158
+      hi   word2vec (HF, Hindi)      0.393            -0.285          0.004
+  n = 8: length CV vs euclid_minus_cos: r = -0.83, exact p = 0.015
+  n = 8: length CV vs dot_minus_cos: r = -0.69, exact p = 0.069
+
+====================================================================================================
+7. Norm sweep: score = cos * (|u||v|)^alpha; best alpha vs cosine (alpha = 0)
+====================================================================================================
+           model       dataset  cosine  best_alpha  best_rho  gain  dot_alpha1  dot_minus_cos
+ fasttext_hi_50d      hin_rg63   0.592       0.200     0.640 0.047       0.491         -0.101
+ fasttext_hi_50d     hin_ws353   0.494       0.100     0.507 0.013       0.245         -0.249
+ fasttext_hi_50d hin_ws353_rel   0.515       0.000     0.515 0.000       0.137         -0.378
+ fasttext_hi_50d hin_ws353_sim   0.538       0.200     0.563 0.025       0.364         -0.174
+fasttext_hi_100d      hin_rg63   0.695       0.300     0.731 0.036       0.596         -0.100
+fasttext_hi_100d     hin_ws353   0.550       0.100     0.560 0.010       0.310         -0.240
+fasttext_hi_100d hin_ws353_rel   0.561       0.000     0.561 0.000       0.206         -0.355
+fasttext_hi_100d hin_ws353_sim   0.568       0.200     0.595 0.028       0.424         -0.144
+fasttext_hi_200d      hin_rg63   0.719       0.300     0.760 0.040       0.611         -0.108
+fasttext_hi_200d     hin_ws353   0.561       0.100     0.572 0.010       0.344         -0.217
+fasttext_hi_200d hin_ws353_rel   0.561       0.100     0.563 0.001       0.236         -0.325
+fasttext_hi_200d hin_ws353_sim   0.598       0.200     0.627 0.028       0.482         -0.116
+fasttext_hi_300d      hin_rg63   0.754       0.200     0.780 0.026       0.640         -0.114
+fasttext_hi_300d     hin_ws353   0.550       0.100     0.561 0.011       0.344         -0.206
+fasttext_hi_300d hin_ws353_rel   0.535       0.100     0.536 0.001       0.233         -0.303
+fasttext_hi_300d hin_ws353_sim   0.577       0.200     0.608 0.031       0.472         -0.105
+      w2v_hi_50d      hin_rg63   0.449       0.300     0.457 0.007       0.420         -0.029
+      w2v_hi_50d     hin_ws353   0.412       0.600     0.445 0.033       0.441          0.028
+      w2v_hi_50d hin_ws353_rel   0.416       0.400     0.433 0.017       0.417          0.001
+      w2v_hi_50d hin_ws353_sim   0.430       0.600     0.491 0.061       0.486          0.056
+     w2v_hi_100d      hin_rg63   0.449       0.300     0.452 0.004       0.434         -0.014
+     w2v_hi_100d     hin_ws353   0.412       1.000     0.458 0.046       0.458          0.046
+     w2v_hi_100d hin_ws353_rel   0.418       0.600     0.447 0.029       0.439          0.021
+     w2v_hi_100d hin_ws353_sim   0.433       1.000     0.506 0.072       0.506          0.072
+     w2v_hi_200d      hin_rg63   0.439       0.000     0.439 0.000       0.376         -0.062
+     w2v_hi_200d     hin_ws353   0.414       0.900     0.470 0.056       0.468          0.054
+     w2v_hi_200d hin_ws353_rel   0.428       0.600     0.463 0.035       0.452          0.024
+     w2v_hi_200d hin_ws353_sim   0.420       0.900     0.516 0.096       0.514          0.094
+     w2v_hi_300d      hin_rg63   0.452       0.200     0.456 0.005       0.395         -0.056
+     w2v_hi_300d     hin_ws353   0.413       0.700     0.485 0.072       0.481          0.068
+     w2v_hi_300d hin_ws353_rel   0.427       0.600     0.477 0.050       0.460          0.032
+     w2v_hi_300d hin_ws353_sim   0.411       0.800     0.526 0.116       0.526          0.115
+
+Mean gain by family:
+              gain  dot_minus_cos
+family                           
+fasttext_hi  0.019         -0.202
+w2v_hi       0.044          0.028
+
+====================================================================================================
+8. Measure ranking and dimension (cosine rho, raw vectors)
+====================================================================================================
+dataset           hin_rg63  hin_ws353  hin_ws353_rel  hin_ws353_sim
+model                                                              
+fasttext_hi_50d      0.592      0.494          0.515          0.538
+fasttext_hi_100d     0.695      0.550          0.561          0.568
+fasttext_hi_200d     0.719      0.561          0.561          0.598
+fasttext_hi_300d     0.754      0.550          0.535          0.577
+w2v_hi_50d           0.449      0.412          0.416          0.430
+w2v_hi_100d          0.449      0.412          0.418          0.433
+w2v_hi_200d          0.439      0.414          0.428          0.420
+w2v_hi_300d          0.452      0.413          0.427          0.411
+
+Best measure per model and dataset (any preprocessing):
+           model       dataset preprocessing      measure   rho
+fasttext_hi_100d      hin_rg63          abtt  kendall_vec 0.756
+fasttext_hi_100d     hin_ws353          abtt spearman_vec 0.597
+fasttext_hi_100d hin_ws353_rel           raw spearman_vec 0.594
+fasttext_hi_100d hin_ws353_sim           raw  kendall_vec 0.611
+fasttext_hi_200d      hin_rg63          abtt      pearson 0.763
+fasttext_hi_200d     hin_ws353          abtt       cosine 0.608
+fasttext_hi_200d hin_ws353_rel          abtt       cosine 0.603
+fasttext_hi_200d hin_ws353_sim          abtt       cosine 0.632
+fasttext_hi_300d      hin_rg63          abtt spearman_vec 0.808
+fasttext_hi_300d     hin_ws353          abtt      pearson 0.594
+fasttext_hi_300d hin_ws353_rel           raw spearman_vec 0.588
+fasttext_hi_300d hin_ws353_sim          abtt       cosine 0.610
+ fasttext_hi_50d      hin_rg63          abtt       cosine 0.659
+ fasttext_hi_50d     hin_ws353          abtt spearman_vec 0.539
+ fasttext_hi_50d hin_ws353_rel           raw spearman_vec 0.558
+ fasttext_hi_50d hin_ws353_sim            l2   braycurtis 0.570
+     w2v_hi_100d      hin_rg63        center   braycurtis 0.491
+     w2v_hi_100d     hin_ws353          abtt          dot 0.499
+     w2v_hi_100d hin_ws353_rel          abtt          dot 0.508
+     w2v_hi_100d hin_ws353_sim          abtt          dot 0.516
+     w2v_hi_200d      hin_rg63        center       cosine 0.465
+     w2v_hi_200d     hin_ws353          abtt          dot 0.512
+     w2v_hi_200d hin_ws353_rel        center          dot 0.518
+     w2v_hi_200d hin_ws353_sim          abtt          dot 0.530
+     w2v_hi_300d      hin_rg63        center spearman_vec 0.492
+     w2v_hi_300d     hin_ws353          abtt          dot 0.545
+     w2v_hi_300d hin_ws353_rel          abtt          dot 0.573
+     w2v_hi_300d hin_ws353_sim          abtt          dot 0.546
+      w2v_hi_50d      hin_rg63        center   braycurtis 0.508
+      w2v_hi_50d     hin_ws353        center          dot 0.488
+      w2v_hi_50d hin_ws353_rel        center          dot 0.498
+      w2v_hi_50d hin_ws353_sim          abtt          dot 0.496
+
+Preprocessing effect on cosine (mean over models and datasets):
+preprocessing
+abtt      0.530
+center    0.513
+l2        0.506
+raw       0.506
+
+fastText minus word2vec, cosine rho raw, same dimension:
+  50d: hin_rg63 +0.143  hin_ws353 +0.082  hin_ws353_sim +0.108  hin_ws353_rel +0.099
+  100d: hin_rg63 +0.247  hin_ws353 +0.138  hin_ws353_sim +0.134  hin_ws353_rel +0.142
+  200d: hin_rg63 +0.280  hin_ws353 +0.147  hin_ws353_sim +0.178  hin_ws353_rel +0.133
+  300d: hin_rg63 +0.302  hin_ws353 +0.136  hin_ws353_sim +0.166  hin_ws353_rel +0.108
+
+====================================================================================================
+9. WS-235 2 x 2: vectors x ratings on the identical 235 pairs
+====================================================================================================
+cell   vectors  scores  n_pairs  cosine_rho  spearman_vec_rho    gap  gap_lo  gap_hi verdict  gap_centred  gap_top1_removed  gap_random1_removed
+   A cc.en.300 English      235      +0.652            +0.647 -0.005  -0.021  +0.012     tie       +0.026            -0.006               +0.026
+   B cc.en.300   Hindi      235      +0.517            +0.512 -0.005  -0.024  +0.015     tie       +0.019            -0.007               +0.019
+   C cc.hi.300 English      235      +0.539            +0.580 +0.042  +0.007  +0.079  better       +0.029            -0.013               +0.028
+   D cc.hi.300   Hindi      235      +0.551            +0.596 +0.045  +0.010  +0.080  better       +0.031            -0.006               +0.028
+
+Vector effect  (cc.hi.300 - cc.en.300, mean over ratings) = +0.048
+Rating effect  (Hindi - English ratings, mean over vectors) = +0.001
+Interaction                                                  = +0.004
+
+Cosine rho: English vectors 0.652 (Eng ratings) / 0.517 (Hindi ratings); Hindi vectors 0.539 / 0.551

@@ -1,0 +1,17 @@
+\begin{tabular}{lcccccccc}
+\toprule
+& \multicolumn{2}{c}{$|\rho|$ with freq.\ rank} & \multicolumn{4}{c}{$R^2$ of log rank from top $k$ PCs} & \multicolumn{2}{c}{cos with 50K PC1} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(lr){8-9}
+Model & PC1 & PC2 to 5 & $k{=}1$ & $k{=}d/100$ & $k{=}10$ & all & 10K mean & 50K mean \\
+\midrule
+GloVe 6B 50d & .542 & .462 & .324 & .324 & .832 & .921 & .721 & .602 \\
+GloVe 6B 100d & .759 & .363 & .690 & .690 & .911 & .953 & .874 & .395 \\
+GloVe 6B 200d & .784 & .346 & .694 & .857 & .897 & .947 & .892 & .333 \\
+GloVe 6B 300d & .830 & .286 & .749 & .875 & .900 & .942 & .917 & .251 \\
+GloVe 840B & .266 & .686 & .060 & .124 & .787 & .887 & .600 & .656 \\
+fT wiki-news & .266 & .272 & .061 & .090 & .278 & .626 & .076 & .094 \\
+fT wiki-news+sub & .370 & .202 & .002 & .021 & .155 & .508 & .154 & .039 \\
+fT cc.en.300 & .268 & .258 & .001 & .007 & .091 & .394 & .535 & .672 \\
+w2v GoogleNews & .256 & .225 & .030 & .069 & .105 & .413 & .415 & .596 \\
+\bottomrule
+\end{tabular}

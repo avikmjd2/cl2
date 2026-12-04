@@ -1,0 +1,33 @@
+\begin{tabular}{lcccc}
+\toprule
+Measure & raw & L2 & centred & ABTT \\
+\midrule
+\multicolumn{5}{l}{\textit{fastText cc.hi.300, Hin-RG63}} \\
+\quad cosine & .754 & .754 & .754 & .782 \\
+\quad dot & .640 & .754 & .683 & .723 \\
+\quad Euclidean & .113$^{-}$ & .754 & .113$^{-}$ & .107$^{-}$ \\
+\quad Manhattan & .114$^{-}$ & .733 & .114$^{-}$ & .113$^{-}$ \\
+\quad vec.\ Spearman & .742 & .742 & .783$^{+}$ & .802 \\
+\midrule
+\multicolumn{5}{l}{\textit{fastText cc.hi.300, Hin-WS353}} \\
+\quad cosine & .551 & .551 & .561 & .592 \\
+\quad dot & .348$^{-}$ & .551 & .479 & .489$^{-}$ \\
+\quad Euclidean & .094$^{-}$ & .551 & .094$^{-}$ & .093$^{-}$ \\
+\quad Manhattan & .095$^{-}$ & .529 & .095$^{-}$ & .094$^{-}$ \\
+\quad vec.\ Spearman & .596$^{+}$ & .596$^{+}$ & .591$^{+}$ & .584 \\
+\midrule
+\multicolumn{5}{l}{\textit{word2vec (HF), Hin-RG63}} \\
+\quad cosine & .452 & .452 & .489 & .380 \\
+\quad dot & .395 & .452 & .442 & .308 \\
+\quad Euclidean & .126$^{-}$ & .452 & .126$^{-}$ & .132$^{-}$ \\
+\quad Manhattan & .108$^{-}$ & .445 & .108$^{-}$ & .121$^{-}$ \\
+\quad vec.\ Spearman & .454 & .454 & .492 & .386 \\
+\midrule
+\multicolumn{5}{l}{\textit{word2vec (HF), Hin-WS353}} \\
+\quad cosine & .416 & .416 & .427 & .467 \\
+\quad dot & .480 & .416 & .517$^{+}$ & .547$^{+}$ \\
+\quad Euclidean & .172$^{-}$ & .416 & .172$^{-}$ & .154$^{-}$ \\
+\quad Manhattan & .178$^{-}$ & .422 & .178$^{-}$ & .159$^{-}$ \\
+\quad vec.\ Spearman & .438$^{+}$ & .438$^{+}$ & .444$^{+}$ & .474 \\
+\bottomrule
+\end{tabular}

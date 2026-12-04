@@ -1,0 +1,56 @@
+Vector length, relatedness and frequency (raw vectors)
+
+human_len
+dataset                      ws353_rel  ws353_sim  simlex999
+model                                                       
+glove6b_50d                      0.212      0.016     -0.086
+glove6b_100d                     0.204      0.007     -0.117
+glove6b_200d                     0.212      0.048     -0.092
+glove6b_300d                     0.212      0.124     -0.074
+glove840b_300d                   0.329      0.155     -0.040
+fasttext_wiki_news_300d          0.028      0.200      0.024
+fasttext_wiki_news_sub_300d     -0.028      0.165     -0.180
+fasttext_cc_en_300               0.002      0.189     -0.165
+word2vec_gnews_300d              0.081      0.126      0.056
+
+human_freq
+dataset                      ws353_rel  ws353_sim  simlex999
+model                                                       
+glove6b_50d                      0.031     -0.128     -0.134
+glove6b_100d                     0.031     -0.128     -0.134
+glove6b_200d                     0.031     -0.128     -0.134
+glove6b_300d                     0.031     -0.128     -0.134
+glove840b_300d                   0.021     -0.097     -0.173
+fasttext_wiki_news_300d          0.031     -0.156     -0.113
+fasttext_wiki_news_sub_300d      0.031     -0.156     -0.113
+fasttext_cc_en_300               0.018     -0.129     -0.160
+word2vec_gnews_300d              0.043     -0.117     -0.114
+
+dot_minus_cos
+dataset                      ws353_rel  ws353_sim  simlex999
+model                                                       
+glove6b_50d                        NaN        NaN        NaN
+glove6b_100d                       NaN        NaN        NaN
+glove6b_200d                       NaN        NaN        NaN
+glove6b_300d                     0.028     -0.003     -0.012
+glove840b_300d                   0.065     -0.003     -0.006
+fasttext_wiki_news_300d         -0.025      0.031     -0.011
+fasttext_wiki_news_sub_300d     -0.315     -0.150     -0.363
+fasttext_cc_en_300              -0.189     -0.100     -0.308
+word2vec_gnews_300d              0.004     -0.002      0.001
+
+len_freq (positive = rarer words are longer)
+model
+glove6b_50d                   -0.106
+glove6b_100d                  -0.215
+glove6b_200d                   0.025
+glove6b_300d                   0.178
+glove840b_300d                 0.113
+fasttext_wiki_news_300d        0.583
+fasttext_wiki_news_sub_300d    0.043
+fasttext_cc_en_300             0.095
+word2vec_gnews_300d            0.385
+
+dot vs cosine, cells with 95% interval above zero:
+         model   dataset  dot_minus_cos  dot_lo  dot_hi  dot_p
+glove840b_300d ws353_rel          0.065    0.03   0.105    0.0

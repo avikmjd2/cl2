@@ -1,4 +1,5 @@
 \relax 
+\bibstyle{acl_natbib}
 \providecommand\hyper@newdestlabel[2]{}
 \providecommand\HyField@AuxAddToFields[1]{}
 \providecommand\HyField@AuxAddToCoFields[2]{}
@@ -8,153 +9,165 @@
 \citation{santus2018}
 \citation{mimno2017}
 \citation{mu2018}
+\citation{gong2018}
+\citation{zhou2022}
 \citation{ethayarajh2019}
 \citation{timkey2021}
-\citation{zhou2022}
+\citation{levy2015}
 \@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Main findings so far.}{1}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Contributions.}{1}{section*.1}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {2}Related work}{1}{section.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Measures other than cosine.}{1}{section*.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Anisotropy and postprocessing.}{1}{section*.3}\protected@file@percent }
-\citation{zhelezniak2019}
-\citation{mu2018}
-\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Evaluation pipeline. The mean and principal components are estimated from a large sample of frequent words and then applied to the test words. Only the human-rated pairs are scored.}}{2}{figure.caption.4}\protected@file@percent }
+\citation{pennington2014}
+\citation{mikolov2018}
+\citation{grave2018}
+\citation{mikolov2013}
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Models. CV$_{\|v\|}$: coefficient of variation of vector length over the 50K most frequent words. fT: fastText; w2v: word2vec.}}{2}{table.caption.3}\protected@file@percent }
 \providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
-\newlabel{fig:pipeline}{{1}{2}{Evaluation pipeline. The mean and principal components are estimated from a large sample of frequent words and then applied to the test words. Only the human-rated pairs are scored}{figure.caption.4}{}}
-\newlabel{fig:pipeline@cref}{{[figure][1][]1}{[1][1][]2}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {3}Method}{2}{section.3}\protected@file@percent }
-\newlabel{sec:method}{{3}{2}{Method}{section.3}{}}
-\newlabel{sec:method@cref}{{[section][3][]3}{[1][1][]2}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Measures}{2}{subsection.3.1}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Preprocessing}{2}{subsection.3.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}The gap}{2}{subsection.3.3}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}Geometry numbers}{2}{subsection.3.4}\protected@file@percent }
-\newlabel{sec:geometry}{{3.4}{2}{Geometry numbers}{subsection.3.4}{}}
-\newlabel{sec:geometry@cref}{{[subsection][4][3]3.4}{[1][2][]2}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Statistics}{3}{subsection.3.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {4}Data and models}{3}{section.4}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{English datasets.}{3}{section*.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{English models.}{3}{section*.6}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Hindi.}{3}{section*.7}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {5}English results}{3}{section.5}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}Equivalences (E2)}{3}{subsection.5.1}\protected@file@percent }
-\newlabel{sec:e2}{{5.1}{3}{Equivalences (E2)}{subsection.5.1}{}}
-\newlabel{sec:e2@cref}{{[subsection][1][5]5.1}{[1][3][]3}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}Which measure agrees best with humans? (E1)}{3}{subsection.5.2}\protected@file@percent }
-\newlabel{sec:e1}{{5.2}{3}{Which measure agrees best with humans? (E1)}{subsection.5.2}{}}
-\newlabel{sec:e1@cref}{{[subsection][2][5]5.2}{[1][3][]3}{}{}{}}
+\newlabel{tab:models}{{1}{2}{Models. CV$_{\|v\|}$: coefficient of variation of vector length over the 50K most frequent words. fT: fastText; w2v: word2vec}{table.caption.3}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}Setup}{2}{section.3}\protected@file@percent }
+\newlabel{sec:setup}{{3}{2}{Setup}{section.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Models.}{2}{section*.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Data.}{2}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Measures.}{2}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Preprocessing.}{2}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Statistics.}{2}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The gap.}{2}{section*.8}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Mean rank (1 is best of 10), mean $\rho $, and better/tie/worse counts against cosine over 30 cells (6 English models $\times $ 5 datasets). Full tables: Appendix~\ref {app:tables}.}}{3}{table.caption.9}\protected@file@percent }
+\newlabel{tab:ranking}{{2}{3}{Mean rank (1 is best of 10), mean $\rho $, and better/tie/worse counts against cosine over 30 cells (6 English models $\times $ 5 datasets). Full tables: Appendix~\ref {app:tables}}{table.caption.9}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Results}{3}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Which measures agree best with humans?}{3}{subsection.4.1}\protected@file@percent }
+\newlabel{sec:measures}{{4.1}{3}{Which measures agree best with humans?}{subsection.4.1}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Where does vector Spearman beat cosine?}{3}{subsection.4.2}\protected@file@percent }
+\newlabel{sec:gap}{{4.2}{3}{Where does vector Spearman beat cosine?}{subsection.4.2}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Gap after each step (mean of SimLex-999 and WordSim-353), and change in cosine and vector Spearman $\rho $ when the top 10 components are removed (mean over the 5 datasets). Per dataset: Table~\ref {tab:removal-full}.}}{3}{table.caption.12}\protected@file@percent }
+\newlabel{tab:removal-main}{{3}{3}{Gap after each step (mean of SimLex-999 and WordSim-353), and change in cosine and vector Spearman $\rho $ when the top 10 components are removed (mean over the 5 datasets). Per dataset: Table~\ref {tab:removal-full}}{table.caption.12}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}What causes the gap? Removing directions}{3}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:removal}{{4.3}{3}{What causes the gap? Removing directions}{subsection.4.3}{}}
+\@writefile{toc}{\contentsline {paragraph}{Top directions close the gap; random ones do not.}{3}{section*.13}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The gap closes because cosine catches up.}{3}{section*.14}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The offset is not the cause.}{3}{section*.15}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The gap on raw vectors for every English model. Filled: vector Spearman better than cosine after Holm correction over 45 tests; hollow: not significant. WS-353 subsets: Table~\ref {tab:gap-full}.}}{4}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:gap}{{1}{4}{The gap on raw vectors for every English model. Filled: vector Spearman better than cosine after Holm correction over 45 tests; hollow: not significant. WS-353 subsets: Table~\ref {tab:gap-full}}{figure.caption.10}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The gap as the mean is subtracted and then directions are removed, one line per model. Blue: the top principal components of the frequent-word sample. Orange: random directions (mean of 5 seeds). Labelled line: GloVe 840B.}}{4}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:removal}{{2}{4}{The gap as the mean is subtracted and then directions are removed, one line per model. Blue: the top principal components of the frequent-word sample. Orange: random directions (mean of 5 seeds). Labelled line: GloVe 840B}{figure.caption.11}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Can geometry or frequency predict the gap?}{4}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:geometry}{{4.4}{4}{Can geometry or frequency predict the gap?}{subsection.4.4}{}}
+\@writefile{toc}{\contentsline {paragraph}{Variance share does not predict the gap.}{4}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The coordinate hypothesis.}{4}{section*.18}\protected@file@percent }
+\citation{gong2018,zhou2022}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces SimLex-999 gap against two geometry numbers. Left: the dimension-corrected variance share of the top component, chosen in advance. Right: how concentrated the top component is on individual coordinates (inverse participation ratio $\times d$), added after the RG-65 results and therefore exploratory. $p$: exact permutation tests.}}{5}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:geometry}{{3}{5}{SimLex-999 gap against two geometry numbers. Left: the dimension-corrected variance share of the top component, chosen in advance. Right: how concentrated the top component is on individual coordinates (inverse participation ratio $\times d$), added after the RG-65 results and therefore exploratory. $p$: exact permutation tests}{figure.caption.16}{}}
+\@writefile{toc}{\contentsline {paragraph}{The dominant direction is frequency only in GloVe 6B.}{5}{section*.19}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The size of the word sample matters.}{5}{section*.20}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Testing the coordinate hypothesis}{5}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:mechanism}{{4.5}{5}{Testing the coordinate hypothesis}{subsection.4.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Rotating the space removes the advantage.}{5}{section*.21}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Adding a direction recreates it, but only on few coordinates.}{5}{section*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What the tests show.}{6}{section*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Vector length}{6}{subsection.4.6}\protected@file@percent }
+\newlabel{sec:length}{{4.6}{6}{Vector length}{subsection.4.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Hindi}{6}{subsection.4.7}\protected@file@percent }
+\newlabel{sec:hindi}{{4.7}{6}{Hindi}{subsection.4.7}{}}
+\@writefile{toc}{\contentsline {paragraph}{The English pattern appears on Hin-WS353, more weakly.}{6}{section*.26}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The gap belongs to the vectors, not to the ratings.}{6}{section*.28}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces How much Euclidean distance (left) and dot product (right) lose to cosine, against the spread of vector lengths. One point per model, averaged over its datasets. Unlabelled cluster: GloVe 6B 300d, GloVe 840B, fastText wiki-news.}}{7}{figure.caption.24}\protected@file@percent }
+\newlabel{fig:length}{{4}{7}{How much Euclidean distance (left) and dot product (right) lose to cosine, against the spread of vector lengths. One point per model, averaged over its datasets. Unlabelled cluster: GloVe 6B 300d, GloVe 840B, fastText wiki-news}{figure.caption.24}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Hindi, raw vectors. Gap: vector Spearman minus cosine with paired 95\% interval. The last three columns give the gap after centring, after centring and removing the top component, and after centring and removing one random direction (mean of 5 seeds). English \texttt  {cc.en.300}, same recipe as \texttt  {cc.hi.300}: gap $-0.003$ $[-0.036, +0.026]$ on RG-65 and $-0.012$ $[-0.024, +0.000]$ on WordSim-353.}}{7}{table.caption.25}\protected@file@percent }
+\newlabel{tab:hindi}{{4}{7}{Hindi, raw vectors. Gap: vector Spearman minus cosine with paired 95\% interval. The last three columns give the gap after centring, after centring and removing the top component, and after centring and removing one random direction (mean of 5 seeds). English \model {cc.en.300}, same recipe as \model {cc.hi.300}: gap $-0.003$ $[-0.036, +0.026]$ on RG-65 and $-0.012$ $[-0.024, +0.000]$ on WordSim-353}{table.caption.25}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces The same 235 WordSim-353 pairs scored with English or Hindi vectors and English or Hindi ratings (raw vectors). Gap: vector Spearman minus cosine. Last three columns as in Table~\ref {tab:hindi}.}}{7}{table.caption.27}\protected@file@percent }
+\newlabel{tab:2x2}{{5}{7}{The same 235 WordSim-353 pairs scored with English or Hindi vectors and English or Hindi ratings (raw vectors). Gap: vector Spearman minus cosine. Last three columns as in Table~\ref {tab:hindi}}{table.caption.27}{}}
+\@writefile{toc}{\contentsline {paragraph}{Length and the two Hindi models.}{7}{section*.29}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Status of the proposal's hypotheses}{7}{section.5}\protected@file@percent }
+\newlabel{sec:hyp}{{5}{7}{Status of the proposal's hypotheses}{section.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{H1 (measure choice): supported, with a refinement.}{7}{section*.30}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{H2 (measure families): supported for dense vectors.}{7}{section*.31}\protected@file@percent }
+\citation{mu2018}
 \citation{timkey2021}
-\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Spearman $\rho $ with 95\% bootstrap interval, GloVe 300d, raw vectors. $+$, $-$ and $=$ mean better than, worse than and tied with cosine (paired bootstrap). Cosine distance and angular distance give the same results as cosine and are left out.}}{4}{table.caption.8}\protected@file@percent }
-\newlabel{tab:e1}{{1}{4}{Spearman $\rho $ with 95\% bootstrap interval, GloVe 300d, raw vectors. $+$, $-$ and $=$ mean better than, worse than and tied with cosine (paired bootstrap). Cosine distance and angular distance give the same results as cosine and are left out}{table.caption.8}{}}
-\newlabel{tab:e1@cref}{{[table][1][]1}{[1][3][]4}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Each measure's $\rho $ minus cosine's on WordSim-353, GloVe 300d, with paired 95\% intervals. Left: raw vectors, where vector Spearman and Bray-Curtis beat cosine. Right: after ABTT, where every measure except the Minkowski distances ties with cosine.}}{4}{figure.caption.9}\protected@file@percent }
-\newlabel{fig:forest}{{2}{4}{Each measure's $\rho $ minus cosine's on WordSim-353, GloVe 300d, with paired 95\% intervals. Left: raw vectors, where vector Spearman and Bray-Curtis beat cosine. Right: after ABTT, where every measure except the Minkowski distances ties with cosine}{figure.caption.9}{}}
-\newlabel{fig:forest@cref}{{[figure][2][]2}{[1][3][]4}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Observations.}{4}{section*.11}\protected@file@percent }
-\citation{zhou2022}
-\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Verdicts against cosine over 16 cases (4 GloVe models, 4 datasets), as better / tied / worse.}}{5}{table.caption.10}\protected@file@percent }
-\newlabel{tab:verdicts}{{2}{5}{Verdicts against cosine over 16 cases (4 GloVe models, 4 datasets), as better / tied / worse}{table.caption.10}{}}
-\newlabel{tab:verdicts@cref}{{[table][2][]2}{[1][3][]5}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces GloVe 300d: cosine $\rho $ and gap after each step. Random directions: mean over 5 seeds.}}{5}{table.caption.13}\protected@file@percent }
-\newlabel{tab:removal}{{3}{5}{GloVe 300d: cosine $\rho $ and gap after each step. Random directions: mean over 5 seeds}{table.caption.13}{}}
-\newlabel{tab:removal@cref}{{[table][3][]3}{[1][5][]5}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}Why does cosine lose? Removing directions (E3)}{5}{subsection.5.3}\protected@file@percent }
-\newlabel{sec:e3}{{5.3}{5}{Why does cosine lose? Removing directions (E3)}{subsection.5.3}{}}
-\newlabel{sec:e3@cref}{{[subsection][3][5]5.3}{[1][4][]5}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{Findings.}{5}{section*.14}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}How the effect splits between centring and PC removal depends on the word sample}{5}{subsection.5.4}\protected@file@percent }
-\newlabel{sec:sample}{{5.4}{5}{How the effect splits between centring and PC removal depends on the word sample}{subsection.5.4}{}}
-\newlabel{sec:sample@cref}{{[subsection][4][5]5.4}{[1][5][]5}{}{}{}}
-\newlabel{RF1}{6}
-\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces WordSim-353, all four GloVe models. Rows from top: cosine $\rho $; gap (vector Spearman minus cosine; the grey band is the 95\% interval for the black curve); corrected top-PC share of what remains; mean cosine of random word pairs. Along the x-axis: raw vectors, centred vectors, then $k$ directions removed. Black: centre, then remove the top PCs. Orange: centre, then remove random directions (mean over 5 seeds, band shows their range). Blue dashed: remove the top PCs without centring.}}{6}{figure.caption.12}\protected@file@percent }
-\newlabel{fig:removal}{{3}{6}{WordSim-353, all four GloVe models. Rows from top: cosine $\rho $; gap (vector Spearman minus cosine; the grey band is the 95\% interval for the black curve); corrected top-PC share of what remains; mean cosine of random word pairs. Along the x-axis: raw vectors, centred vectors, then $k$ directions removed. Black: centre, then remove the top PCs. Orange: centre, then remove random directions (mean over 5 seeds, band shows their range). Blue dashed: remove the top PCs without centring}{figure.caption.12}{}}
-\newlabel{fig:removal@cref}{{[figure][3][]3}{[1][5][]6}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Effect of the word sample used to estimate the mean and principal components (GloVe 300d). The output of the 10K run was overwritten; it can be reproduced with \texttt  {run\_e3e5.py -{}-n-stats 10000 -{}-out results/e3e5\_10k}.\verify }}{7}{table.caption.15}\protected@file@percent }
-\newlabel{tab:sample}{{4}{7}{Effect of the word sample used to estimate the mean and principal components (GloVe 300d). The output of the 10K run was overwritten; it can be reproduced with \texttt {run\_e3e5.py -{}-n-stats 10000 -{}-out results/e3e5\_10k}.\protect \verify }{table.caption.15}{}}
-\newlabel{tab:sample@cref}{{[table][4][]4}{[1][5][]7}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces Geometry of raw GloVe vectors ($N = 50{,}000$). The last two columns are not corrected for dimension and fall as $d$ grows.}}{7}{table.caption.16}\protected@file@percent }
-\newlabel{tab:geometry}{{5}{7}{Geometry of raw GloVe vectors ($N = 50{,}000$). The last two columns are not corrected for dimension and fall as $d$ grows}{table.caption.16}{}}
-\newlabel{tab:geometry@cref}{{[table][5][]5}{[1][7][]7}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Does geometry predict the gap across models?}{7}{subsection.5.5}\protected@file@percent }
-\newlabel{sec:e3geo}{{5.5}{7}{Does geometry predict the gap across models?}{subsection.5.5}{}}
-\newlabel{sec:e3geo@cref}{{[subsection][5][5]5.5}{[1][7][]7}{}{}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}How much should vector length count? (E5)}{7}{subsection.5.6}\protected@file@percent }
-\newlabel{sec:e5}{{5.6}{7}{How much should vector length count? (E5)}{subsection.5.6}{}}
-\newlabel{sec:e5@cref}{{[subsection][6][5]5.6}{[1][7][]7}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Best $\alpha $ in the norm sweep (raw vectors), with its $\rho $ in brackets.}}{8}{table.caption.17}\protected@file@percent }
-\newlabel{tab:normsweep}{{6}{8}{Best $\alpha $ in the norm sweep (raw vectors), with its $\rho $ in brackets}{table.caption.17}{}}
-\newlabel{tab:normsweep@cref}{{[table][6][]6}{[1][7][]8}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {6}Hindi results}{8}{section.6}\protected@file@percent }
-\newlabel{sec:hindi}{{6}{8}{Hindi results}{section.6}{}}
-\newlabel{sec:hindi@cref}{{[section][6][]6}{[1][8][]8}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{What was run.}{8}{section*.18}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Findings, and how sure we are.}{8}{section*.23}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Data problem.}{8}{section*.24}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Hin-RG63 (63 pairs): Spearman $\rho $ with 95\% BCa interval, on raw vectors and after ABTT. $+$, $-$ and $=$ compare each measure with cosine in the same column (paired bootstrap).}}{9}{table.caption.19}\protected@file@percent }
-\newlabel{tab:hindi}{{7}{9}{Hin-RG63 (63 pairs): Spearman $\rho $ with 95\% BCa interval, on raw vectors and after ABTT. $+$, $-$ and $=$ compare each measure with cosine in the same column (paired bootstrap)}{table.caption.19}{}}
-\newlabel{tab:hindi@cref}{{[table][7][]7}{[1][8][]9}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Geometry of the two Hindi spaces and of English GloVe 300d (raw vectors, 50{,}000 most frequent words). Length CV is the coefficient of variation of the vector lengths.}}{9}{table.caption.20}\protected@file@percent }
-\newlabel{tab:hindi-geometry}{{8}{9}{Geometry of the two Hindi spaces and of English GloVe 300d (raw vectors, 50{,}000 most frequent words). Length CV is the coefficient of variation of the vector lengths}{table.caption.20}{}}
-\newlabel{tab:hindi-geometry@cref}{{[table][8][]8}{[1][8][]9}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces Hindi removal experiment: cosine $\rho $ and gap (vector Spearman minus cosine) after each step. Random directions: mean over 5 seeds.}}{9}{table.caption.21}\protected@file@percent }
-\newlabel{tab:hindi-removal}{{9}{9}{Hindi removal experiment: cosine $\rho $ and gap (vector Spearman minus cosine) after each step. Random directions: mean over 5 seeds}{table.caption.21}{}}
-\newlabel{tab:hindi-removal@cref}{{[table][9][]9}{[1][8][]9}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Cosine $\rho $ on Hin-RG63 as the mean is subtracted and directions are removed. Removing the top directions helps fastText and hurts the word2vec model; removing random directions does neither.}}{9}{figure.caption.22}\protected@file@percent }
-\newlabel{fig:hindi}{{4}{9}{Cosine $\rho $ on Hin-RG63 as the mean is subtracted and directions are removed. Removing the top directions helps fastText and hurts the word2vec model; removing random directions does neither}{figure.caption.22}{}}
-\newlabel{fig:hindi@cref}{{[figure][4][]4}{[1][8][]9}{}{}{}}
-\citation{ethayarajh2019,timkey2021}
-\@writefile{toc}{\contentsline {section}{\numberline {7}Status of the hypotheses}{10}{section.7}\protected@file@percent }
-\newlabel{sec:hyp}{{7}{10}{Status of the hypotheses}{section.7}{}}
-\newlabel{sec:hyp@cref}{{[section][7][]7}{[1][10][]10}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces Status of the plan's hypotheses after these experiments.}}{10}{table.caption.25}\protected@file@percent }
-\newlabel{tab:hyp}{{10}{10}{Status of the plan's hypotheses after these experiments}{table.caption.25}{}}
-\newlabel{tab:hyp@cref}{{[table][10][]10}{[1][10][]10}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {8}Limitations}{10}{section.8}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {9}Future work for the final submission}{10}{section.9}\protected@file@percent }
-\newlabel{sec:status}{{9}{10}{Future work for the final submission}{section.9}{}}
-\newlabel{sec:status@cref}{{[section][9][]9}{[1][10][]10}{}{}{}}
-\@writefile{toc}{\contentsline {paragraph}{The same pairs in both languages (needed before any claim about Hindi).}{10}{section*.27}\protected@file@percent }
-\@writefile{toc}{\contentsline {paragraph}{Changes to the method.}{10}{section*.28}\protected@file@percent }
+\citation{zhelezniak2019}
+\bibdata{custom}
+\@writefile{toc}{\contentsline {paragraph}{H3 (algorithms vs.\ hyperparameters): not tested.}{8}{section*.32}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{H4 (morphology): consistent, but confounded.}{8}{section*.33}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Extensions.}{8}{section*.34}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{8}{section.6}\protected@file@percent }
 \bibcite{ethayarajh2019}{{1}{2019}{{Ethayarajh}}{{}}}
-\bibcite{mimno2017}{{2}{2017}{{Mimno and Thompson}}{{}}}
-\bibcite{mu2018}{{3}{2018}{{Mu and Viswanath}}{{}}}
-\bibcite{santus2018}{{4}{2018}{{Santus et al.}}{{}}}
-\bibcite{timkey2021}{{5}{2021}{{Timkey and van Schijndel}}{{}}}
-\bibcite{zhelezniak2019}{{6}{2019}{{Zhelezniak et al.}}{{}}}
-\bibcite{zhou2022}{{7}{2022}{{Zhou et al.}}{{}}}
-\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces Planned work for the final submission.}}{11}{table.caption.26}\protected@file@percent }
-\newlabel{tab:future}{{11}{11}{Planned work for the final submission}{table.caption.26}{}}
-\newlabel{tab:future@cref}{{[table][11][]11}{[1][10][]11}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {A}Additional tables}{12}{appendix.A}\protected@file@percent }
-\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces Gap on raw vectors for every case. Gap: vector Spearman minus cosine, with paired 95\% interval. Naive best: best of the nine non-cosine measures. Split-half: pick the best measure on half the pairs and evaluate it on the other half, averaged over 100 splits.}}{12}{table.caption.30}\protected@file@percent }
-\newlabel{tab:gap}{{12}{12}{Gap on raw vectors for every case. Gap: vector Spearman minus cosine, with paired 95\% interval. Naive best: best of the nine non-cosine measures. Split-half: pick the best measure on half the pairs and evaluate it on the other half, averaged over 100 splits}{table.caption.30}{}}
-\newlabel{tab:gap@cref}{{[table][12][]12}{[1][12][]12}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces Gap after each step for every case. $d_{\text  {top}} = d/100$ components are removed after centring.}}{12}{table.caption.31}\protected@file@percent }
-\newlabel{tab:decomp}{{13}{12}{Gap after each step for every case. $d_{\text {top}} = d/100$ components are removed after centring}{table.caption.31}{}}
-\newlabel{tab:decomp@cref}{{[table][13][]13}{[1][12][]12}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Cosine and vector Spearman $\rho $ under each preprocessing, all models.}}{12}{table.caption.32}\protected@file@percent }
-\newlabel{tab:prep}{{14}{12}{Cosine and vector Spearman $\rho $ under each preprocessing, all models}{table.caption.32}{}}
-\newlabel{tab:prep@cref}{{[table][14][]14}{[1][12][]12}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces The ranking of measures under different statistics (GloVe 300d, raw vectors). Accuracy is the share of comparisons between word pairs ordered as humans order them. $\delta $ is the human-score difference below which a comparison is left out (0 to 10 scale). ``Noise'' sets the tolerance from the raters' standard errors. At $\delta = 2$ there are 302{,}780 comparisons for SimLex-999 and 30{,}896 for WS-353.}}{13}{table.caption.33}\protected@file@percent }
-\newlabel{tab:robust}{{15}{13}{The ranking of measures under different statistics (GloVe 300d, raw vectors). Accuracy is the share of comparisons between word pairs ordered as humans order them. $\delta $ is the human-score difference below which a comparison is left out (0 to 10 scale). ``Noise'' sets the tolerance from the raters' standard errors. At $\delta = 2$ there are 302{,}780 comparisons for SimLex-999 and 30{,}896 for WS-353}{table.caption.33}{}}
-\newlabel{tab:robust@cref}{{[table][15][]15}{[1][12][]13}{}{}{}}
-\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Equivalence check: largest difference in $\rho $ over all four models and four datasets.}}{13}{table.caption.34}\protected@file@percent }
-\newlabel{tab:equiv}{{16}{13}{Equivalence check: largest difference in $\rho $ over all four models and four datasets}{table.caption.34}{}}
-\newlabel{tab:equiv@cref}{{[table][16][]16}{[1][13][]13}{}{}{}}
-\@writefile{toc}{\contentsline {section}{\numberline {B}Additional figures}{14}{appendix.B}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Removal experiment on SimLex-999, laid out as in \Cref  {fig:removal}. SimLex needs more directions removed than WordSim-353 before the gap closes.}}{14}{figure.caption.35}\protected@file@percent }
-\newlabel{fig:removal-simlex}{{5}{14}{Removal experiment on SimLex-999, laid out as in \Cref {fig:removal}. SimLex needs more directions removed than WordSim-353 before the gap closes}{figure.caption.35}{}}
-\newlabel{fig:removal-simlex@cref}{{[figure][5][]5}{[1][13][]14}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Gap against each geometry number on WordSim-353 (four GloVe models). Top row: numbers corrected for dimension. Bottom row: uncorrected shares. With four models the correlations mean little; the figure shows that the corrected and uncorrected top-PC shares order the models in opposite ways.}}{14}{figure.caption.36}\protected@file@percent }
-\newlabel{fig:scatter}{{6}{14}{Gap against each geometry number on WordSim-353 (four GloVe models). Top row: numbers corrected for dimension. Bottom row: uncorrected shares. With four models the correlations mean little; the figure shows that the corrected and uncorrected top-PC shares order the models in opposite ways}{figure.caption.36}{}}
-\newlabel{fig:scatter@cref}{{[figure][6][]6}{[1][14][]14}{}{}{}}
-\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Gap against each geometry number on SimLex-999.}}{15}{figure.caption.37}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Each measure's $\rho $ minus cosine's on SimLex-999, GloVe 300d, on raw vectors and after ABTT.}}{15}{figure.caption.38}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Difference from cosine on the similarity and relatedness subsets of WordSim-353 (GloVe 300d, raw vectors).}}{16}{figure.caption.39}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Norm sweep, $\cos (u,v)\cdot (\|u\|\|v\|)^\alpha $. At $\alpha = 0$ this is cosine and at $\alpha = 1$ the dot product. Stars mark the best $\alpha $.}}{16}{figure.caption.40}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces SimLex-999: $\rho $ for every measure and preprocessing, all four GloVe models.}}{17}{figure.caption.41}\protected@file@percent }
-\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces WordSim-353: $\rho $ for every measure and preprocessing, all four GloVe models.}}{17}{figure.caption.42}\protected@file@percent }
-\@writefile{toc}{\contentsline {section}{\numberline {C}Where the numbers come from}{17}{appendix.C}\protected@file@percent }
-\newlabel{app:provenance}{{C}{17}{Where the numbers come from}{appendix.C}{}}
-\newlabel{app:provenance@cref}{{[section][3][]C}{[1][17][]17}{}{}{}}
-\gdef \@abspage@last{17}
+\bibcite{gong2018}{{2}{2018}{{Gong et~al.}}{{Gong, He, Tan, Qin, Wang, and Liu}}}
+\bibcite{grave2018}{{3}{2018}{{Grave et~al.}}{{Grave, Bojanowski, Gupta, Joulin, and Mikolov}}}
+\bibcite{levy2015}{{4}{2015}{{Levy et~al.}}{{Levy, Goldberg, and Dagan}}}
+\bibcite{mikolov2018}{{5}{2018}{{Mikolov et~al.}}{{Mikolov, Grave, Bojanowski, Puhrsch, and Joulin}}}
+\bibcite{mikolov2013}{{6}{2013}{{Mikolov et~al.}}{{Mikolov, Sutskever, Chen, Corrado, and Dean}}}
+\bibcite{mimno2017}{{7}{2017}{{Mimno and Thompson}}{{}}}
+\bibcite{mu2018}{{8}{2018}{{Mu and Viswanath}}{{}}}
+\bibcite{pennington2014}{{9}{2014}{{Pennington et~al.}}{{Pennington, Socher, and Manning}}}
+\bibcite{santus2018}{{10}{2018}{{Santus et~al.}}{{Santus, Wang, Chersoni, and Zhang}}}
+\bibcite{timkey2021}{{11}{2021}{{Timkey and van Schijndel}}{{}}}
+\bibcite{zhelezniak2019}{{12}{2019}{{Zhelezniak et~al.}}{{Zhelezniak, Savkov, Shen, and Hammerla}}}
+\bibcite{zhou2022}{{13}{2022}{{Zhou et~al.}}{{Zhou, Ethayarajh, Card, and Jurafsky}}}
+\citation{timkey2021}
+\citation{timkey2021}
+\@writefile{toc}{\contentsline {section}{\numberline {A}Proofs and derivations}{10}{appendix.A}\protected@file@percent }
+\newlabel{app:proofs}{{A}{10}{Proofs and derivations}{appendix.A}{}}
+\@writefile{toc}{\contentsline {paragraph}{Monotone transforms give the same Spearman $\rho $.}{10}{section*.38}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{After L2 normalisation, Euclidean and dot product equal cosine.}{10}{section*.39}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Why length hurts Euclidean distance and dot product on raw vectors.}{10}{section*.40}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Centring does not change Euclidean distance.}{10}{section*.41}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Pearson between coordinates is cosine of per-vector-centred vectors.}{10}{section*.42}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{The dimension correction.}{10}{section*.43}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Why concentration protects vector Spearman.}{10}{section*.44}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {B}Full results}{10}{appendix.B}\protected@file@percent }
+\newlabel{app:tables}{{B}{10}{Full results}{appendix.B}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Equivalence check over 6 English models and 5 datasets: largest difference in $\rho $ between measures that should be identical, and two that should not.}}{10}{table.caption.45}\protected@file@percent }
+\newlabel{tab:equiv}{{6}{10}{Equivalence check over 6 English models and 5 datasets: largest difference in $\rho $ between measures that should be identical, and two that should not}{table.caption.45}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {C}Additional figures}{10}{appendix.C}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {D}Data sources and Hindi dataset checks}{10}{appendix.D}\protected@file@percent }
+\newlabel{app:data}{{D}{10}{Data sources and Hindi dataset checks}{appendix.D}{}}
+\@writefile{toc}{\contentsline {paragraph}{Sources.}{10}{section*.73}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Gap (vector Spearman minus cosine, raw vectors) with paired 95\% interval for every model and dataset. $^\ast $: better after Holm correction over 45 tests; $^\dagger $: better only without correction.}}{11}{table.caption.46}\protected@file@percent }
+\newlabel{tab:gap-full}{{7}{11}{Gap (vector Spearman minus cosine, raw vectors) with paired 95\% interval for every model and dataset. $^\ast $: better after Holm correction over 45 tests; $^\dagger $: better only without correction}{table.caption.46}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Naive best-of-nine gap / split-half gap (best measure chosen on half the pairs, scored on the other half, mean of 100 splits). The fixed gap of Table~\ref {tab:gap-full} lies between the two in almost every cell.}}{11}{table.caption.47}\protected@file@percent }
+\newlabel{tab:gap-split}{{8}{11}{Naive best-of-nine gap / split-half gap (best measure chosen on half the pairs, scored on the other half, mean of 100 splits). The fixed gap of Table~\ref {tab:gap-full} lies between the two in almost every cell}{table.caption.47}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Projection on the top component (z-score, mean per frequency bin). GloVe 6B falls steadily with frequency rank; the other models are flat apart from a few very frequent tokens.}}{11}{figure.caption.67}\protected@file@percent }
+\newlabel{fig:freq}{{5}{11}{Projection on the top component (z-score, mean per frequency bin). GloVe 6B falls steadily with frequency rank; the other models are flat apart from a few very frequent tokens}{figure.caption.67}{}}
+\@writefile{toc}{\contentsline {paragraph}{Checks}{11}{section*.74}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {E}Reproduction}{11}{appendix.E}\protected@file@percent }
+\newlabel{app:repro}{{E}{11}{Reproduction}{appendix.E}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {9}{\ignorespaces SimLex-999: Spearman $\rho $ for every measure, model and preprocessing. $^{+}$/$^{-}$: better/worse than cosine in the same column (paired bootstrap). Cosine distance and angular distance equal cosine and are omitted. Model abbreviations as in Table~\ref {tab:models}.}}{12}{table.caption.48}\protected@file@percent }
+\newlabel{tab:rho-simlex}{{9}{12}{SimLex-999: Spearman $\rho $ for every measure, model and preprocessing. $^{+}$/$^{-}$: better/worse than cosine in the same column (paired bootstrap). Cosine distance and angular distance equal cosine and are omitted. Model abbreviations as in Table~\ref {tab:models}}{table.caption.48}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {10}{\ignorespaces WordSim-353, as Table~\ref {tab:rho-simlex}.}}{12}{table.caption.49}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {11}{\ignorespaces WordSim-353 similarity subset, as Table~\ref {tab:rho-simlex}.}}{13}{table.caption.50}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {12}{\ignorespaces WordSim-353 relatedness subset, as Table~\ref {tab:rho-simlex}.}}{13}{table.caption.51}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {13}{\ignorespaces RG-65, as Table~\ref {tab:rho-simlex}.}}{13}{table.caption.52}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Removal experiment on SimLex-999 for each model. Rows: cosine $\rho $; gap (grey band: 95\% interval of the top-component curve); dimension-corrected top-component share of what remains; mean cosine of random word pairs. Black: centre, then remove top components; orange: centre, then remove random directions (band: range over 5 seeds); blue dashed: remove top components without centring.}}{13}{figure.caption.68}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {14}{\ignorespaces Removal experiment for every model and dataset: gap on raw and centred vectors, then after centring and removing the top $k$ principal components or $k$ random directions (mean of 5 seeds).}}{14}{table.caption.53}\protected@file@percent }
+\newlabel{tab:removal-full}{{14}{14}{Removal experiment for every model and dataset: gap on raw and centred vectors, then after centring and removing the top $k$ principal components or $k$ random directions (mean of 5 seeds)}{table.caption.53}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {15}{\ignorespaces Geometry of raw vectors (50K most frequent words). PC1$\times d$, top10$\times d/10$: dimension-corrected variance shares (1 = isotropic). eff.\ rank$/d$: exponential of the entropy of the variance shares, over $d$. mean cos: mean cosine of 20K random word pairs. max CC$_i$: largest single-coordinate contribution to the mean cosine \citep  {timkey2021}. coord.$\times d$: largest single-coordinate share of squared length, times $d$. IPR$\times d$: concentration of the top component on coordinates (Appendix~\ref {app:proofs}). Hindi: 300d models only, since PCA reduction puts the top component on a single coordinate and so gives IPR$\times d \approx d$.}}{14}{table.caption.54}\protected@file@percent }
+\newlabel{tab:geometry}{{15}{14}{Geometry of raw vectors (50K most frequent words). PC1$\times d$, top10$\times d/10$: dimension-corrected variance shares (1 = isotropic). eff.\ rank$/d$: exponential of the entropy of the variance shares, over $d$. mean cos: mean cosine of 20K random word pairs. max CC$_i$: largest single-coordinate contribution to the mean cosine \citep {timkey2021}. coord.$\times d$: largest single-coordinate share of squared length, times $d$. IPR$\times d$: concentration of the top component on coordinates (Appendix~\ref {app:proofs}). Hindi: 300d models only, since PCA reduction puts the top component on a single coordinate and so gives IPR$\times d \approx d$}{table.caption.54}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {16}{\ignorespaces Rank correlation across models between each geometry number and the gap, with exact permutation $p$ in brackets. ``6 families'': GloVe 6B 300d stands for GloVe 6B. (expl.): added after seeing the data.}}{15}{table.caption.55}\protected@file@percent }
+\newlabel{tab:perm}{{16}{15}{Rank correlation across models between each geometry number and the gap, with exact permutation $p$ in brackets. ``6 families'': GloVe 6B 300d stands for GloVe 6B. (expl.): added after seeing the data}{table.caption.55}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {17}{\ignorespaces Rotation test. Gap (vector Spearman minus cosine $\rho $, raw vectors) before and after a random orthogonal rotation, which leaves cosine unchanged. After: mean over 5 rotations. Change: 95\% paired bootstrap interval (1{,}000 resamples of pairs) for the first rotation.}}{15}{table.caption.56}\protected@file@percent }
+\newlabel{tab:rotation}{{17}{15}{Rotation test. Gap (vector Spearman minus cosine $\rho $, raw vectors) before and after a random orthogonal rotation, which leaves cosine unchanged. After: mean over 5 rotations. Change: 95\% paired bootstrap interval (1{,}000 resamples of pairs) for the first rotation}{table.caption.56}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Removal experiment on WordSim-353, laid out as the previous figure.}}{15}{figure.caption.69}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {18}{\ignorespaces Injection test. Spearman $\rho $ with human ratings after adding $a_x w$ to every vector $x$, where $w$ is a unit vector with random signs on $k$ random coordinates and $a_x = c \cdot \bar  {\ell }\,(1 + 0.5\,g_x)$, with $\bar  {\ell }$ the mean length of the 50K most frequent words (after preprocessing) and $g_x \sim N(0, 1)$ fixed per word. Mean over 5 random directions.}}{16}{table.caption.57}\protected@file@percent }
+\newlabel{tab:injection}{{18}{16}{Injection test. Spearman $\rho $ with human ratings after adding $a_x w$ to every vector $x$, where $w$ is a unit vector with random signs on $k$ random coordinates and $a_x = c \cdot \bar {\ell }\,(1 + 0.5\,g_x)$, with $\bar {\ell }$ the mean length of the 50K most frequent words (after preprocessing) and $g_x \sim N(0, 1)$ fixed per word. Mean over 5 random directions}{table.caption.57}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {19}{\ignorespaces Is the top component a frequency direction? Columns 2 and 3: $|\rho |$ between each word's projection and its frequency rank. Columns 4 to 7: $R^2$ of a linear fit of log frequency rank on the projections onto the top $k$ components, and on all dimensions. Last two columns: cosine between the 50K top component and the mean of the 10K or 50K most frequent words.}}{16}{table.caption.58}\protected@file@percent }
+\newlabel{tab:freq}{{19}{16}{Is the top component a frequency direction? Columns 2 and 3: $|\rho |$ between each word's projection and its frequency rank. Columns 4 to 7: $R^2$ of a linear fit of log frequency rank on the projections onto the top $k$ components, and on all dimensions. Last two columns: cosine between the 50K top component and the mean of the 10K or 50K most frequent words}{table.caption.58}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces SimLex-999: $\rho $ for every measure and preprocessing, six English models.}}{16}{figure.caption.70}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {20}{\ignorespaces GloVe 6B with the preprocessing statistics estimated from 10K or 50K frequent words: gap on raw vectors, after centring, and after centring and removing the top $d/100$ components. Mean cosine of random word pairs, 10K vs 50K sample: 50d 0.220 vs 0.026, 100d 0.177 vs 0.030, 200d 0.132 vs 0.017, 300d 0.081 vs 0.010.}}{17}{table.caption.59}\protected@file@percent }
+\newlabel{tab:sample}{{20}{17}{GloVe 6B with the preprocessing statistics estimated from 10K or 50K frequent words: gap on raw vectors, after centring, and after centring and removing the top $d/100$ components. Mean cosine of random word pairs, 10K vs 50K sample: 50d 0.220 vs 0.026, 100d 0.177 vs 0.030, 200d 0.132 vs 0.017, 300d 0.081 vs 0.010}{table.caption.59}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces WordSim-353: $\rho $ for every measure and preprocessing, six English models.}}{17}{figure.caption.71}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Norm sweep, $\cos (u,v)\cdot (\|u\|\|v\|)^\alpha $, on SimLex-999 (left) and WordSim-353 (right). $\alpha = 0$ is cosine and $\alpha = 1$ the dot product; stars mark the best $\alpha $.}}{17}{figure.caption.72}\protected@file@percent }
+\newlabel{fig:normsweep}{{10}{17}{Norm sweep, $\cos (u,v)\cdot (\|u\|\|v\|)^\alpha $, on SimLex-999 (left) and WordSim-353 (right). $\alpha = 0$ is cosine and $\alpha = 1$ the dot product; stars mark the best $\alpha $}{figure.caption.72}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {21}{\ignorespaces Vector length, relatedness and frequency (raw vectors). Length vs frequency: Spearman $\rho $ between vector length and frequency rank over the 50K most frequent words (positive: rarer words are longer). Ratings vs $\|u\|\|v\|$: Spearman $\rho $ between human ratings and the product of the two vector lengths. Dot $-$ cosine: $\rho $ difference on WS-353 relatedness, with the 95\% paired bootstrap interval where the model is in the all-measures run. Human ratings vs pair frequency, for comparison: WS-rel $0.02$ to $0.04$, WS-sim $-0.10$ to $-0.16$, SimLex $-0.11$ to $-0.17$.}}{18}{table.caption.60}\protected@file@percent }
+\newlabel{tab:lenrel}{{21}{18}{Vector length, relatedness and frequency (raw vectors). Length vs frequency: Spearman $\rho $ between vector length and frequency rank over the 50K most frequent words (positive: rarer words are longer). Ratings vs $\|u\|\|v\|$: Spearman $\rho $ between human ratings and the product of the two vector lengths. Dot $-$ cosine: $\rho $ difference on WS-353 relatedness, with the 95\% paired bootstrap interval where the model is in the all-measures run. Human ratings vs pair frequency, for comparison: WS-rel $0.02$ to $0.04$, WS-sim $-0.10$ to $-0.16$, SimLex $-0.11$ to $-0.17$}{table.caption.60}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {22}{\ignorespaces Paired differences in cosine $\rho $ (raw vectors) between English models, with 95\% intervals from the shared bootstrap resamples. Hindi, \texttt  {cc.hi.300} minus word2vec: $+0.302$ $[+0.093, +0.558]$ on Hin-RG63 and $+0.135$ $[+0.040, +0.232]$ on Hin-WS353.}}{19}{table.caption.61}\protected@file@percent }
+\newlabel{tab:comparisons}{{22}{19}{Paired differences in cosine $\rho $ (raw vectors) between English models, with 95\% intervals from the shared bootstrap resamples. Hindi, \model {cc.hi.300} minus word2vec: $+0.302$ $[+0.093, +0.558]$ on Hin-RG63 and $+0.135$ $[+0.040, +0.232]$ on Hin-WS353}{table.caption.61}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {23}{\ignorespaces Hindi: $\rho $ for every measure and preprocessing. $^{+}$/$^{-}$: better/worse than cosine in the same column.}}{19}{table.caption.62}\protected@file@percent }
+\newlabel{tab:hindi-full}{{23}{19}{Hindi: $\rho $ for every measure and preprocessing. $^{+}$/$^{-}$: better/worse than cosine in the same column}{table.caption.62}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {24}{\ignorespaces Hindi models at four sizes (50 to 200d are PCA reductions of the 300d model). Each cell: cosine $\rho $ / gap (vector Spearman minus cosine), raw vectors. $^{*}$: 95\% interval excludes zero (uncorrected). No cell survives Holm correction over all 32 tests; over the 8 tests of the two 300d models, word2vec on Hin-WS353 does ($p = 0.048$). Hin-WS353 has 234 pairs here because the English loader drops one pair that repeats in reverse order.}}{20}{table.caption.63}\protected@file@percent }
+\newlabel{tab:hindi-dims}{{24}{20}{Hindi models at four sizes (50 to 200d are PCA reductions of the 300d model). Each cell: cosine $\rho $ / gap (vector Spearman minus cosine), raw vectors. $^{*}$: 95\% interval excludes zero (uncorrected). No cell survives Holm correction over all 32 tests; over the 8 tests of the two 300d models, word2vec on Hin-WS353 does ($p = 0.048$). Hin-WS353 has 234 pairs here because the English loader drops one pair that repeats in reverse order}{table.caption.63}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {25}{\ignorespaces Hindi removal experiment, mean over the four Hindi datasets. Change: gap after removing 1 or 10 directions minus the centred gap; random directions are the mean of 5 seeds.}}{20}{table.caption.64}\protected@file@percent }
+\newlabel{tab:hindi-removal}{{25}{20}{Hindi removal experiment, mean over the four Hindi datasets. Change: gap after removing 1 or 10 directions minus the centred gap; random directions are the mean of 5 seeds}{table.caption.64}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {26}{\ignorespaces Hindi norm sweep, scoring pairs by $\cos (u,v)\cdot (\|u\|\|v\|)^\alpha $. Each cell: best $\alpha $ / gain of the best $\alpha $ over cosine / dot product ($\alpha = 1$) minus cosine. Not tested for significance.}}{21}{table.caption.65}\protected@file@percent }
+\newlabel{tab:hindi-sweep}{{26}{21}{Hindi norm sweep, scoring pairs by $\cos (u,v)\cdot (\|u\|\|v\|)^\alpha $. Each cell: best $\alpha $ / gain of the best $\alpha $ over cosine / dot product ($\alpha = 1$) minus cosine. Not tested for significance}{table.caption.65}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {27}{\ignorespaces Pipeline check: \texttt  {cc.en.300} on English WordSim-353, raw vectors, scored by the Hindi pipeline and by the English pipeline. The English loader drops two duplicate pairs.}}{21}{table.caption.66}\protected@file@percent }
+\newlabel{tab:hindi-cal}{{27}{21}{Pipeline check: \model {cc.en.300} on English WordSim-353, raw vectors, scored by the Hindi pipeline and by the English pipeline. The English loader drops two duplicate pairs}{table.caption.66}{}}
+\gdef \@abspage@last{21}

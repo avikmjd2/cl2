@@ -1,0 +1,12 @@
+,raw,raw,raw,l2,l2,l2,center,center,center,abtt,abtt,abtt
+,better,tie,worse,better,tie,worse,better,tie,worse,better,tie,worse
+measure,,,,,,,,,,,,
+dot,2,16,12,0,30,0,2,23,5,0,20,10
+pearson,0,30,0,0,30,0,0,30,0,0,30,0
+euclidean,0,4,26,0,30,0,0,4,26,0,3,27
+manhattan,0,5,25,4,19,7,0,5,25,0,4,26
+chebyshev,0,1,29,0,0,30,0,1,29,0,1,29
+spearman_vec,16,14,0,16,14,0,12,17,1,4,24,2
+kendall_vec,16,13,1,16,13,1,13,16,1,4,24,2
+canberra,4,15,11,6,14,10,3,13,14,0,11,19
+braycurtis,12,13,5,16,12,2,9,17,4,3,18,9
