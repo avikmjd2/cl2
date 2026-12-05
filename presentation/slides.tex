@@ -47,7 +47,7 @@
 \title{When Does the Similarity Measure Matter?}
 \subtitle{Similarity and distance measures on word embeddings in English and Hindi}
 \author{Avik \quad (2025114017) \and Rushil Sharma \quad (2025114009)}
-\institute{Computational Linguistics 2 \textendash{} final project}
+\institute{Computational Linguistics 2: final project}
 \date{}
 
 \begin{document}
@@ -61,7 +61,7 @@
 % =====================================================================
 \section{Question}
 
-\begin{frame}{Cosine is the default \textendash{} but is it the right choice?}
+\begin{frame}{Cosine is the default, but is it the right choice?}
   \begin{itemize}\setlength{\itemsep}{6pt}
     \item Almost all work compares word vectors with \textbf{cosine similarity}, without testing the choice.
     \item Two lines of earlier work suggest the choice matters:
@@ -296,7 +296,7 @@
   \begin{itemize}\small\setlength{\itemsep}{3pt}
     \item Hin-WS353: vector Spearman beats cosine in both models ($+0.045$, $+0.022$).
     \item \model{cc.hi.300}: removing the top component closes it ($-0.006$), a random direction does not ($+0.028$), as in English.
-    \item Hin-RG63 (63 pairs): no gap \textendash{} same as English RG-65; too small in either language.
+    \item Hin-RG63 (63 pairs): no gap, same as English RG-65; too small in either language.
     \item Euclidean and Manhattan fail in both Hindi models ($\rho$ 0.09\textendash0.18) and recover exactly after L2.
   \end{itemize}
 \end{frame}
@@ -345,7 +345,7 @@
   \begin{enumerate}\setlength{\itemsep}{9pt}
     \item \textbf{Cosine is not a safe default on raw vectors.} Vector Spearman is never worse and significantly better on 6 of 9 English models.
     \item \textbf{Postprocess, then use cosine.} After ABTT cosine ranks first; no measure beats it in more than 4 of 30 cells.
-    \item \textbf{The advantage comes from a few directions lying on a few coordinates} \textendash{} not from overall anisotropy, and outside GloVe 6B not from frequency.
+    \item \textbf{The advantage comes from a few directions lying on a few coordinates}, not from overall anisotropy, and outside GloVe 6B not from frequency.
     \item \textbf{Check length spread before using Euclidean or dot.} The length CV is cheap and predicts the penalty.
     \item \textbf{Hindi shows the same pattern} on Hin-WS353, and the 2$\times$2 shows it belongs to the vectors.
   \end{enumerate}
