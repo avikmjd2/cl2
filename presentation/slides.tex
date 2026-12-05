@@ -1,0 +1,431 @@
+% Final presentation: When Does the Similarity Measure Matter?
+% Built from report/main.tex. Figures and tables are read from ../report/, so every number
+% matches the report. Compile from this folder:  pdflatex slides.tex  (twice)
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{appendixnumberbeamer}  % backup slides after \appendix are not counted in the total
+
+\graphicspath{{../report/figures/final/}}
+\newcommand{\tablepath}{../report/tables}
+
+% ---------- look: plain, with the blue/orange of the report's figures ----------
+\definecolor{fgblue}{HTML}{2A7AE2}
+\definecolor{fgorange}{HTML}{F07C3A}
+\definecolor{ink}{HTML}{222222}
+\definecolor{muted}{HTML}{6B6B6B}
+
+\usetheme{default}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamercolor{frametitle}{fg=ink}
+\setbeamercolor{title}{fg=ink}
+\setbeamercolor{structure}{fg=fgblue}
+\setbeamercolor{alerted text}{fg=fgorange}
+\setbeamercolor{block title}{fg=fgblue}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{title}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}{\color{fgblue}\textbullet}
+\setbeamertemplate{enumerate items}[default]
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.6em}\insertframetitle\par\vspace*{-0.2em}%
+  {\color{fgblue}\rule{\linewidth}{0.6pt}}}
+\setbeamertemplate{footline}{%
+  \hfill{\color{muted}\scriptsize\insertframenumber\,/\,\inserttotalframenumber}\hspace*{1.2em}\vspace*{0.8em}}
+
+\newcommand{\model}[1]{\texttt{#1}}
+\newcommand{\gap}{\Delta}
+\newcommand{\muted}[1]{{\color{muted}#1}}
+\newcommand{\takeaway}[1]{\vfill{\color{fgblue}\rule{\linewidth}{0.4pt}}\par\smallskip\textbf{#1}}
+
+\title{When Does the Similarity Measure Matter?}
+\subtitle{Similarity and distance measures on word embeddings in English and Hindi}
+\author{Avik \quad (2025114017) \and Rushil Sharma \quad (2025114009)}
+\institute{Computational Linguistics 2 \textendash{} final project}
+\date{}
+
+\begin{document}
+
+% =====================================================================
+\begin{frame}[plain]
+  \titlepage
+  \centering\muted{\small Code and results: \texttt{github.com/avikmjd2/cl2}}
+\end{frame}
+
+% =====================================================================
+\section{Question}
+
+\begin{frame}{Cosine is the default \textendash{} but is it the right choice?}
+  \begin{itemize}\setlength{\itemsep}{6pt}
+    \item Almost all work compares word vectors with \textbf{cosine similarity}, without testing the choice.
+    \item Two lines of earlier work suggest the choice matters:
+      \begin{itemize}
+        \item rank and correlation measures sometimes beat cosine \muted{(Zhelezniak et al.\ 2019; Santus et al.\ 2018)}
+        \item embedding spaces are \textbf{anisotropic}: a few directions dominate \muted{(Mimno \& Thompson 2017; Mu \& Viswanath 2018)}
+      \end{itemize}
+    \item \textbf{Proposal question:} how do many measures compare, across models, in English and Hindi?
+    \item \textbf{Question we added:} \alert{why} does a measure beat cosine on some models and not on others?
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Setup}
+
+\begin{frame}{Setup: 11 models, 12 measures, 4 preprocessings, 9 datasets}
+  \begin{columns}[T]
+    \begin{column}{0.6\textwidth}
+      \centering
+      \resizebox{\linewidth}{!}{\input{\tablepath/models.tex}}\\[2pt]
+      {\scriptsize\muted{CV$_{\|v\|}$: spread of vector lengths (50K most frequent words)}}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \footnotesize
+      \textbf{Data.} English: SimLex-999, WordSim-353 (+ sim/rel subsets), RG-65.
+      Hindi: Hin-RG63 (63 pairs), Hin-WS353 (235 pairs).\\[4pt]
+      \textbf{Measures.} cosine, angular, dot, Pearson; Euclidean, Manhattan, Chebyshev;
+      \textbf{vector Spearman}, vector Kendall, Canberra, Bray-Curtis.\\[4pt]
+      \textbf{Preprocessing.} raw, L2, centred, ABTT (remove top $d/100$ PCs), all fit on the
+      50K most frequent words.\\[4pt]
+      \textbf{Statistics.} Spearman $\rho$ with human ratings; 1{,}000 paired bootstrap resamples;
+      Holm correction for the main test.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Vector Spearman: rank the coordinates, then correlate}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \small
+      \[
+        u = (0.9,\,-0.2,\,0.4,\,0.1) \to \text{ranks } (4,1,3,2)
+      \]
+      \[
+        v = (0.5,\,0.1,\,0.7,\,-0.3) \to \text{ranks } (3,2,4,1)
+      \]
+      \medskip
+      \centering
+      vector Spearman $= 0.60$ \qquad cosine $= 0.73$
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\setlength{\itemsep}{5pt}
+        \item Works \emph{within one pair}: correlates the $d$ coordinates of $u$ and $v$.
+        \item Ignores the size of coordinates, only their order.
+        \item \textbf{The gap} we track throughout:
+          \[ \gap = \rho(\text{vector Spearman}) - \rho(\text{cosine}) \]
+          on raw vectors. Fixed as the comparison in advance; a split-half best-of-nine version agrees (rank corr.\ 0.95).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Results}
+
+\begin{frame}{Rank measures come first on raw vectors; distances come last}
+  \begin{columns}[c]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \resizebox{\linewidth}{!}{\input{\tablepath/ranking.tex}}\\[2pt]
+      {\scriptsize\muted{30 cells = 6 English models $\times$ 5 datasets. B/T/W: better/tie/worse than cosine.}}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \small
+      \begin{itemize}\setlength{\itemsep}{4pt}
+        \item Very stable ranking (Friedman $\chi^2 = 195.5$, $p < 10^{-36}$).
+        \item \textbf{Raw:} vector Spearman and Kendall beat cosine in 16/30 cells, almost never lose.
+        \item Euclidean, Manhattan, Chebyshev lose in 26, 25, 29 cells.
+        \item \textbf{After ABTT:} cosine ranks first; rank measures tie in 24.
+        \item Exact ties: cosine = cosine distance = angular; after L2 also dot and Euclidean.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{The gap splits the models into two groups}
+  \centering
+  \includegraphics[width=0.86\textwidth]{gap.pdf}
+  \begin{itemize}\small
+    \item \textbf{Gap:} GloVe 6B, GloVe 840B, both fastText wiki-news (up to $+0.140$, GloVe 840B on WS-353).
+    \item \textbf{No gap:} fastText \model{cc.en.300} and word2vec GoogleNews. \; No cell is significantly negative.
+    \item RG-65 (65 pairs) is too small to detect gaps of this size.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Removing the top directions closes the gap; random directions do not}
+  \centering
+  \includegraphics[width=0.9\textwidth]{removal.pdf}
+  \begin{itemize}\small
+    \item Top 10 components removed: gap goes to $-0.019$ \dots{} $+0.003$ in all six models with a significant gap.
+    \item 10 random directions: gap changes by at most $0.010$.
+    \item It closes because \textbf{cosine catches up} ($+0.055$ to $+0.119$); vector Spearman gains only $+0.015$ to $+0.040$.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The usual anisotropy number does not predict the gap}
+  \centering
+  \includegraphics[width=0.9\textwidth]{geometry.pdf}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}\small
+      \textbf{Left (fixed in advance):} variance share of the top PC $\times d$.
+      $r$ between $-0.18$ and $+0.17$, all $p > 0.6$.
+      \model{cc.en.300} is lopsided (27) with no gap.
+    \end{column}
+    \begin{column}{0.48\textwidth}\small
+      \textbf{Right (exploratory):} how \emph{concentrated} the top PC is on coordinates.
+      $r = 0.77$ ($p = 0.02$) on SimLex. Chosen after looking \textrightarrow{} tested directly next.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Frequency explains the dominant direction only in GloVe 6B}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{frequency.pdf}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}\setlength{\itemsep}{6pt}
+        \item GloVe 6B (100d\textendash 300d): position on the top PC tracks frequency rank, $|\rho| = 0.76$\textendash$0.83$.
+        \item Other five models: $|\rho| = 0.26$\textendash$0.37$, top PC explains $\le 6\%$ of log frequency.
+        \item GloVe 840B and wiki-news have a gap that removal closes, but \textbf{no frequency direction}.
+      \end{itemize}
+      \takeaway{Frequency, the usual explanation, does not account for the gap in general.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Mechanism}
+
+\begin{frame}{Hypothesis: it matters \emph{which coordinates} the direction lies on}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \begin{itemize}\setlength{\itemsep}{7pt}
+        \item A dominant direction adds a large shared term $a\,w$ to every vector.
+        \item \textbf{Cosine} is hurt by it wherever $w$ lies (rotation-invariant).
+        \item \textbf{Vector Spearman} only sees the \emph{order} of coordinates. If $w$ sits on $k \ll d$ coordinates, the other $d-k$ keep their order \textrightarrow{} ranks barely move.
+        \item If $w$ is spread over all $d$ coordinates, every rank is reshuffled.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Coordinate hypothesis}
+        Vector Spearman beats cosine when the dominant directions are \textbf{concentrated on a few coordinates}, not when they carry much variance.
+      \end{block}
+      \medskip
+      \small Two predictions we can test without retraining:
+      \begin{enumerate}\small
+        \item rotating the space removes the advantage;
+        \item adding a direction recreates it only if it is concentrated.
+      \end{enumerate}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Test 1: a random rotation removes the advantage}
+  \begin{columns}[c]
+    \begin{column}{0.6\textwidth}
+      \centering
+      \resizebox{\linewidth}{!}{\input{\tablepath/mech_rotation.tex}}\\[2pt]
+      {\scriptsize\muted{After: mean over 5 rotations. Change: 95\% paired bootstrap interval.}}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      \begin{itemize}\setlength{\itemsep}{6pt}
+        \item A rotation leaves \textbf{every cosine unchanged} but spreads each direction over all coordinates.
+        \item Gap falls from $+0.013$\dots$+0.140$ to $-0.015$\dots$+0.002$ in all 7 GloVe and wiki-news models.
+        \item Significant drop in 13 of 14 cells.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Test 2: an added direction recreates the gap only on few coordinates}
+  \begin{columns}[c]
+    \begin{column}{0.5\textwidth}
+      \small
+      Start from spaces with \textbf{no gap} (word2vec; GloVe 6B 300d with top 10 removed) and add a meaningless shared direction on $k$ random coordinates.\\[6pt]
+      \textbf{word2vec, SimLex-999, strength $c = 1$:}\\[3pt]
+      \begin{tabular}{lcccc}
+        \toprule
+        $k$ & 1 & 10 & 100 & 300 \\
+        \midrule
+        cosine & .188 & .189 & .191 & .189 \\
+        vec.\ Spearman & .432 & .429 & .232 & .205 \\
+        \midrule
+        gap & \textbf{+.24} & \textbf{+.24} & +.04 & +.02 \\
+        \bottomrule
+      \end{tabular}\\[3pt]
+      {\scriptsize\muted{No direction added: cosine .436, vec.\ Spearman .432.}}
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{itemize}\setlength{\itemsep}{6pt}
+        \item Cosine drops the same for every $k$.
+        \item Vector Spearman is untouched for $k \le 10$, and collapses for $k \ge 100$.
+        \item Same pattern for both spaces, both datasets, three strengths; graded rather than all-or-nothing.
+      \end{itemize}
+      \takeaway{Mechanism: a strong shared direction hurts cosine; vector Spearman ignores it only when it is concentrated.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Length}
+
+\begin{frame}{The more vector lengths vary, the more Euclidean distance loses}
+  \centering
+  \includegraphics[width=0.9\textwidth]{length.pdf}
+  \begin{itemize}\small
+    \item $\|u-v\|^2 = \|u\|^2 + \|v\|^2 - 2\|u\|\|v\|\cos(u,v)$: Euclidean and dot mix angle with length.
+    \item 8 models, one per family, both languages: Euclidean penalty $r = -0.83$ ($p = 0.015$); dot product $r = -0.69$ ($p = 0.07$).
+    \item After L2 normalisation both equal cosine exactly \textrightarrow{} the whole penalty is a length effect.
+  \end{itemize}
+\end{frame}
+
+% =====================================================================
+\section{Hindi}
+
+\begin{frame}{Hindi: the English pattern appears on Hin-WS353, more weakly}
+  \centering
+  \resizebox{0.95\textwidth}{!}{\input{\tablepath/hindi.tex}}\\[4pt]
+  {\scriptsize\muted{Gap with paired 95\% interval; last three columns: after centring, after removing the top component, after removing one random direction.}}
+  \begin{itemize}\small\setlength{\itemsep}{3pt}
+    \item Hin-WS353: vector Spearman beats cosine in both models ($+0.045$, $+0.022$).
+    \item \model{cc.hi.300}: removing the top component closes it ($-0.006$), a random direction does not ($+0.028$), as in English.
+    \item Hin-RG63 (63 pairs): no gap \textendash{} same as English RG-65; too small in either language.
+    \item Euclidean and Manhattan fail in both Hindi models ($\rho$ 0.09\textendash0.18) and recover exactly after L2.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The gap follows the vectors, not the ratings}
+  \small
+  \model{cc.en.300} has no gap in English; \model{cc.hi.300}, trained the same way, has one in Hindi. Is it the pairs, the ratings or the vectors?
+  \begin{center}
+    \resizebox{0.78\textwidth}{!}{\input{\tablepath/hindi_2x2.tex}}\\[2pt]
+    {\scriptsize\muted{Identical 235 WordSim-353 pairs in every row.}}
+  \end{center}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item Changing the \textbf{vectors} moves the gap by $\mathbf{+0.048}$.
+        \item Changing the \textbf{ratings} moves it by $+0.001$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \item Ratings change accuracy (.652 \textrightarrow{} .517), not which measure wins.
+        \item In all four cells, removing the top component closes the gap.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+\section{Conclusion}
+
+\begin{frame}{Status of the proposal's hypotheses}
+  \small
+  \begin{tabular}{p{0.3\textwidth}p{0.14\textwidth}p{0.48\textwidth}}
+    \toprule
+    Hypothesis & Status & Evidence \\
+    \midrule
+    H1 Measure choice (norm bias) & \textcolor{fgblue}{\textbf{Supported}} & Exact equivalences; Euclidean loses in 26/30 English and 4/4 Hindi cells; dot-product loss depends on the model. \\
+    H2 Measure families & \textcolor{fgblue}{\textbf{Supported}} (dense) & Cosine beats Manhattan (25/30) and Chebyshev (29/30); rank measures beat cosine on 4 of 6 families. Sparse part not tested. \\
+    H3 Algorithms vs.\ hyperparameters & \muted{Not tested} & Needs training on one corpus; among pretrained models, corpus and recipe matter more than the algorithm. \\
+    H4 Subwords help Hindi more & \textcolor{fgorange}{\textbf{Consistent, confounded}} & fastText beats word2vec by $+0.30$ / $+0.135$ in Hindi vs.\ $\le 0.067$ in English, but corpora differ hugely. \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Takeaways}
+  \begin{enumerate}\setlength{\itemsep}{9pt}
+    \item \textbf{Cosine is not a safe default on raw vectors.} Vector Spearman is never worse and significantly better on 6 of 9 English models.
+    \item \textbf{Postprocess, then use cosine.} After ABTT cosine ranks first; no measure beats it in more than 4 of 30 cells.
+    \item \textbf{The advantage comes from a few directions lying on a few coordinates} \textendash{} not from overall anisotropy, and outside GloVe 6B not from frequency.
+    \item \textbf{Check length spread before using Euclidean or dot.} The length CV is cheap and predicts the penalty.
+    \item \textbf{Hindi shows the same pattern} on Hin-WS353, and the 2$\times$2 shows it belongs to the vectors.
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Limitations and future work}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Limitations}
+      \begin{itemize}\small\setlength{\itemsep}{4pt}
+        \item Pretrained models only: H3 and sparse measures untested.
+        \item Few model families; the concentration number was found after looking.
+        \item Hindi: 63-pair Hin-RG63; Hin-WS353 construction undocumented; only 2 independent models (smaller sizes are PCA reductions).
+        \item Only the main gap test is Holm-corrected.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Next steps}
+      \begin{itemize}\small\setlength{\itemsep}{4pt}
+        \item A second published Hindi model (\model{wiki.hi}, IndicFastText) to separate language from model.
+        \item Test the concentration prediction on held-out models, incl.\ transformer input embeddings.
+        \item Why length helps Hindi word2vec; why GloVe lengths track relatedness.
+        \item PPMI vectors for sparse measures; WordNet measures.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[plain]
+  \centering
+  \vfill
+  {\Large\bfseries Thank you}\\[10pt]
+  {\large Questions?}\\[18pt]
+  \muted{\small Code, results and report: \texttt{github.com/avikmjd2/cl2}}
+  \vfill
+\end{frame}
+
+% =====================================================================
+% Backup slides (appendixnumberbeamer keeps them out of the main slide count)
+\appendix
+
+\begin{frame}{Backup: why the equivalences are exact}
+  \small
+  \begin{itemize}\setlength{\itemsep}{8pt}
+    \item \textbf{Monotone transforms.} Spearman $\rho$ uses only ranks; cosine distance $1-\cos$ and angular $\arccos(\cos)/\pi$ are strictly decreasing in cosine \textrightarrow{} identical $\rho$.
+    \item \textbf{After L2.} For unit vectors $u\cdot v = \cos(u,v)$ and $\|u-v\|^2 = 2 - 2\cos(u,v)$ \textrightarrow{} dot and Euclidean rank pairs exactly as cosine.
+    \item \textbf{Centring} leaves Euclidean distance unchanged: $\|(u-\mu)-(v-\mu)\| = \|u-v\|$ \textrightarrow{} reproduced exactly, which also checks the code.
+    \item \textbf{Pearson} between coordinates $=$ cosine of per-vector-centred vectors; largest $\rho$ difference 0.008.
+    \item \textbf{Dimension correction.} Isotropic space: top PC share $= 1/d$; multiplying by $d$ gives 1 in any dimension.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: removal experiment, per model}
+  \centering
+  \resizebox{0.8\textwidth}{!}{\input{\tablepath/removal_main.tex}}\\[4pt]
+  {\scriptsize\muted{Gap after each step (mean of SimLex-999 and WS-353); change in $\rho$ when the top 10 components are removed (mean over 5 datasets).}}
+\end{frame}
+
+\begin{frame}{Backup: Hindi dataset checks}
+  \small
+  \begin{itemize}\setlength{\itemsep}{7pt}
+    \item \textbf{Sources.} Hin-RG63: \texttt{github.com/ashwinivd/similarity\_hindi}. Hin-WS353: \texttt{Hindi-WS.txt} from\\
+      {\footnotesize\texttt{github.com/syedsarfarazakhtar/Word-Similarity-Datasets-for-Indian-Languages}};\\
+      its paper covers six other languages, so the Hindi file's construction is undocumented.
+    \item \textbf{Hindi vs.\ English ratings of the same pairs:} $\rho = 0.868$ [0.767, 0.925] (Hin-RG63), $0.766$ [0.685, 0.831] (Hin-WS353) \textrightarrow{} copying English scores onto translations would add noise the size of the effects we measure.
+    \item \textbf{Hin-WS353 keeps 235 of 353 pairs}; kept and dropped pairs have the same mean English score (5.85 vs 5.86); 76\% of kept pairs are relatedness pairs vs 62\% of dropped.
+    \item Three clear mistranslations (e.g.\ \emph{recovery} \textrightarrow{} debt recovery); removing them changes agreement only to 0.784.
+    \item \textbf{Pipeline check:} the English and Hindi pipelines agree to within 0.007 $\rho$ on the same model and data.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Backup: how much should length count? (norm sweep)}
+  \centering
+  \includegraphics[width=0.48\textwidth]{norm_sweep_simlex999.pdf}\hfill
+  \includegraphics[width=0.48\textwidth]{norm_sweep_ws353.pdf}\\[4pt]
+  \begin{itemize}\small
+    \item Score $= \cos(u,v)\cdot(\|u\|\|v\|)^\alpha$; $\alpha = 0$ is cosine, $\alpha = 1$ is dot product.
+    \item Falls steeply for high-CV models, nearly flat for the others; largest English gain $+0.065$ (GloVe 840B, relatedness, $\alpha = 1$).
+    \item Hindi word2vec is the clear exception: dot beats cosine by up to $+0.115$ on the similarity subset.
+  \end{itemize}
+\end{frame}
+
+\end{document}
